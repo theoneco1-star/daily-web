@@ -186,16 +186,18 @@
   // ── Language Retrieval & Global State ─────────────────────
   function getInitialLanguage() {
     try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramLang = urlParams.get('lang');
+      if (paramLang && String(paramLang).toLowerCase().trim() === 'en') return 'en';
+      if (paramLang && String(paramLang).toLowerCase().trim() === 'ko') return 'ko';
       const saved = localStorage.getItem('site_lang') ||
                     localStorage.getItem('dh_lang') ||
                     localStorage.getItem('lang') ||
                     localStorage.getItem('selectedLang');
-      if (saved) {
-        const s = String(saved).toLowerCase().trim();
-        if (s === 'en' || s === 'ko') return s;
+      if (saved && String(saved).toLowerCase().trim() === 'en') {
+        return 'en';
       }
-      const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-      return navLang.startsWith('ko') ? 'ko' : 'en';
+      return 'ko';
     } catch (_) {
       return 'ko';
     }

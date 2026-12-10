@@ -1988,10 +1988,15 @@ const translations = {
 };
 
 function getInitialLang() {
-  const savedLang = localStorage.getItem("site_lang") || localStorage.getItem("dh_lang") || localStorage.getItem("lang") || localStorage.getItem("selectedLang");
-  if (savedLang) return savedLang;
-  const navLang = (navigator.language || navigator.userLanguage || "").toLowerCase();
-  return navLang.startsWith("ko") ? "ko" : "en";
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLang = urlParams.get("lang");
+    if (paramLang && String(paramLang).toLowerCase().trim() === "en") return "en";
+    if (paramLang && String(paramLang).toLowerCase().trim() === "ko") return "ko";
+    const savedLang = localStorage.getItem("site_lang") || localStorage.getItem("dh_lang") || localStorage.getItem("lang") || localStorage.getItem("selectedLang");
+    if (savedLang && String(savedLang).toLowerCase().trim() === "en") return "en";
+  } catch (_) {}
+  return "ko";
 }
 
 let currentLang = getInitialLang();

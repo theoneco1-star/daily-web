@@ -5,29 +5,31 @@
   <meta charset="UTF-8" />
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>이미지 & PDF 색상 추출기 | 픽셀 스포이드 (Color Picker) - Daily Helper Hub</title>
+  <title>이미지 및 PDF 색상 추출기(컬러 피커) - 무설치 웹 스포이드 HEX·RGB 추출</title>
 
   <!-- SEO Meta Tags -->
   <meta name="description"
-    content="서버 업로드 없이 100% 브라우저 메모리에서 이미지나 PDF 파일을 업로드하거나 Ctrl+V로 붙여넣어 돋보기 스포이드로 정밀 픽셀 색상(HEX, RGB, HSL)을 즉시 추출하고 원클릭 복사하는 무료 웹 도구입니다." />
-  <meta name="keywords" content="이미지색상추출, PDF색상추출, 스포이드툴, 컬러피커, HEX코드, RGB, HSL, 무설치색상추출, Daily Helper" />
-  <meta name="author" content="Daily Helper" />
+    content="서버 업로드 없이 100% 브라우저 메모리에서 이미지나 PDF 파일을 열거나 Ctrl+V 캡처 붙여넣기로 원하는 픽셀의 HEX, RGB, HSL 색상 코드를 돋보기 스포이드로 즉시 추출하고 대표 팔레트를 복사하는 무료 웹 도구입니다." />
+  <meta name="keywords" content="이미지 색상 추출, PDF 색상 추출, 웹 스포이드, 컬러 피커, HEX 코드 추출, RGB 색상 코드, HSL 변환, 대표 색상 팔레트, 무설치 스포이드, 일상의도움" />
+  <meta name="author" content="일상의도움 (Daily Helper)" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.dailyhelperhub.com/color-picker" />
 
   <!-- Open Graph -->
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="일상의도움 (Daily Helper Hub)" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.dailyhelperhub.com/color-picker" />
-  <meta property="og:title" content="이미지 & PDF 색상 추출기 (Color Picker) - 일상의도움" />
-  <meta property="og:description" content="100% 브라우저 메모리 클라이언트 연산으로 안전한 무설치 정밀 색상 스포이드 도구" />
-  <meta property="og:image" content="https://dailyhelperhub.com/images/og-image.png" />
+  <meta property="og:title" content="이미지 및 PDF 색상 추출기(컬러 피커) - 무설치 웹 스포이드 HEX·RGB 추출" />
+  <meta property="og:description" content="100% 브라우저 처리로 안전한 무설치 이미지·PDF 정밀 스포이드 색상 코드(HEX·RGB·HSL) 추출기" />
+  <meta property="og:image" content="https://www.dailyhelperhub.com/images/og-image.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://www.dailyhelperhub.com/color-picker" />
-  <meta property="twitter:title" content="이미지 & PDF 색상 추출기 (Color Picker) - 일상의도움" />
-  <meta property="twitter:description" content="100% 브라우저 메모리 클라이언트 연산으로 안전한 무설치 정밀 색상 스포이드 도구" />
-  <meta property="twitter:image" content="https://dailyhelperhub.com/images/og-image.png" />
+  <meta property="twitter:title" content="이미지 및 PDF 색상 추출기(컬러 피커) - 무설치 웹 스포이드 HEX·RGB 추출" />
+  <meta property="twitter:description" content="100% 브라우저 처리로 안전한 무설치 이미지·PDF 정밀 스포이드 색상 코드(HEX·RGB·HSL) 추출기" />
+  <meta property="twitter:image" content="https://www.dailyhelperhub.com/images/og-image.png" />
 
   <!-- Early Theme & Language Sync to prevent FOUC -->
   <script>
@@ -50,6 +52,48 @@
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6278124637694502"
     crossorigin="anonymous"></script>
+
+  <!-- JSON-LD Structured Data: FAQPage for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "이미지 및 PDF 색상 추출 시 별도 프로그램을 설치해야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 포토샵이나 별도 스포이드 프로그램 설치 없이 웹 브라우저에서 이미지·PDF 파일을 불러오거나 화면 캡처(Win+Shift+S) 후 Ctrl+V로 즉시 붙여넣어 픽셀 색상을 추출할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "업로드한 디자인 시안이나 PDF 파일이 서버에 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "절대 저장되지 않습니다. 모든 픽셀 스캔 및 대표 색상 팔레트 분석은 100% 사용자의 브라우저 메모리(Client-Side Canvas)에서만 수행되며 외부 서버로 이미지나 PDF가 전송되지 않아 미공개 브랜드 시안도 안전합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "HEX, RGB, HSL 색상 코드의 차이점은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HEX(#6366F1)는 웹 개발(HTML/CSS)과 피그마·포토샵 등 디자인 툴에서 가장 널리 쓰이는 6자리 16진수 코드입니다. RGB는 파워포인트·한글 등 오피스 문서와 인쇄·프로그래밍 수치 입력에, HSL은 명도와 채도를 직관적으로 미세 조정할 때 유용합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "다중 페이지 PDF 문서에서도 원하는 페이지의 색상을 추출할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, PDF 파일을 열면 페이지 이동 컨트롤이 자동으로 표시되어 브랜드 가이드북이나 제안서 PDF의 원하는 페이지로 이동해 정밀 확대 돋보기 스포이드로 색상을 추출할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -417,35 +461,102 @@
 
     </div>
 
-    <!-- Frequently Asked Questions & Practical Usage Guide Section -->
-    <section class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 sm:p-7 flex flex-col gap-5 text-slate-300 shadow-md my-3">
-      <div class="flex items-center gap-2.5 font-bold text-base sm:text-lg text-white border-b border-slate-800/80 pb-3">
-        <span class="text-pink-400 text-lg sm:text-xl">💡</span>
-        <h2 class="text-base sm:text-lg font-bold text-white">정밀 색상 추출기 활용 팁 (FAQ)</h2>
+    <!-- Frequently Asked Questions & Comprehensive Korean SEO Guide Section -->
+    <section id="seo-detailed-guide" class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 sm:p-8 flex flex-col gap-6 text-slate-300 shadow-md my-3">
+      <div class="border-b border-slate-800/80 pb-4">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-pink-500/15 text-pink-300 border border-pink-500/30 mb-2">
+          🎨 디자이너·개발자 실무 활용 가이드
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+          이미지 및 PDF 색상 추출기(웹 스포이드) 완벽 가이드 — HEX·RGB·HSL 정밀 추출
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- FAQ Item 1 -->
-        <article class="p-4 sm:p-5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2.5">
-          <h3 class="text-sm sm:text-base font-bold text-pink-300 flex items-start gap-2">
-            <span class="text-xs px-2 py-0.5 rounded bg-pink-950 text-pink-400 border border-pink-800/60 font-mono font-bold shrink-0 mt-0.5">Q</span>
-            <span>별도 프로그램을 설치하지 않아도 되나요?</span>
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed pl-7 sm:pl-8 mb-0">
-            <strong class="text-slate-300">답변:</strong> 네, 포토샵이나 별도 캡처 툴 설치 없이 웹 브라우저에서 이미지/PDF 파일을 올리거나 Win+Shift+S 캡처 후 Ctrl+V 단축키로 붙여넣어 즉시 사용할 수 있습니다.
-          </p>
-        </article>
+      <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+        <h3 class="text-sm sm:text-base font-bold text-pink-300 flex items-center gap-2">
+          <span>1.</span> <span>도구 소개 및 핵심 장점 (100% 브라우저 메모리 스캔·미공개 시안 보안)</span>
+        </h3>
+        <p>
+          <strong>일상의도움 이미지 &amp; PDF 색상 추출기(컬러 피커)</strong>는 포토샵이나 일러스트레이터 같은 무거운 그래픽 소프트웨어를 켜지 않고도, 웹 브라우저에서 JPG·PNG·WebP 이미지는 물론 <strong>다중 페이지 PDF 문서</strong> 속 원하는 픽셀의 정확한 색상 코드(HEX, RGB, HSL)를 돋보기 확대 스포이드로 즉시 추출하고 원클릭 복사할 수 있는 무료 웹 도구입니다.
+        </p>
+        <p>
+          모든 이미지 렌더링과 픽셀 색상 분석은 <strong>100% 클라이언트 브라우저 캔버스(Client-Side Canvas)</strong> 메모리 내에서만 처리됩니다. 출시 전 신규 브랜드 로고, 미공개 UI/UX 시안, 건축·인테리어 컬러보드 PDF를 불러와도 외부 서버로 파일이 전혀 전송되지 않으므로 기업 디자인 팀과 프리랜서 디자이너가 기밀 유출 걱정 없이 안심하고 활용할 수 있습니다.
+        </p>
+      </div>
 
-        <!-- FAQ Item 2 -->
-        <article class="p-4 sm:p-5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2.5">
-          <h3 class="text-sm sm:text-base font-bold text-pink-300 flex items-start gap-2">
-            <span class="text-xs px-2 py-0.5 rounded bg-pink-950 text-pink-400 border border-pink-800/60 font-mono font-bold shrink-0 mt-0.5">Q</span>
-            <span>HEX, RGB, HSL 코드의 차이점은 무엇인가요?</span>
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed pl-7 sm:pl-8 mb-0">
-            <strong class="text-slate-300">답변:</strong> 웹/앱 개발 및 대부분의 디자인 툴에는 6자리 16진수 코드인 HEX(#000000)가 주로 사용되며, 오피스 프로그램 및 파이썬 등 수치 입력 환경에는 RGB, 명도·채도 미세 조절 시에는 HSL이 활용됩니다.
-          </p>
-        </article>
+      <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+        <h3 class="text-sm sm:text-base font-bold text-pink-300 flex items-center gap-2">
+          <span>2.</span> <span>단계별 사용 방법 (1~3단계)</span>
+        </h3>
+        <ol class="space-y-2.5 pl-0 list-none">
+          <li class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+            <strong class="text-white">1단계 — 파일 불러오기 또는 Ctrl+V 즉시 붙여넣기:</strong> 이미지(JPG, PNG, WebP)나 PDF 파일을 끌어다 놓거나, Windows 캡처 도구(Win+Shift+S) 또는 macOS 스크린샷으로 화면을 복사한 뒤 이 페이지에서 바로 <code class="text-pink-300">Ctrl + V</code>를 누르면 즉시 캔버스에 로드됩니다.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+            <strong class="text-white">2단계 — 돋보기 스포이드로 1픽셀 정밀 탐색:</strong> 마우스 커서를 이미지 위에 올리면 픽셀 단위로 확대된 원형 돋보기(Loupe)가 따라다니며 중심 픽셀의 실시간 색상을 보여줍니다. 원하는 지점을 클릭하면 해당 색상이 즉시 고정됩니다.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+            <strong class="text-white">3단계 — HEX/RGB/HSL 원클릭 복사 및 대표 팔레트 활용:</strong> 우측 패널에서 추출된 HEX, RGB, HSL 코드를 클릭 한 번으로 복사하고, 이미지 전체에서 자동 추출된 <strong>대표 컬러 팔레트</strong>와 최근 추출 히스토리를 디자인 시스템이나 보고서에 바로 적용합니다.
+          </li>
+        </ol>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+        <h3 class="text-sm sm:text-base font-bold text-pink-300 flex items-center gap-2">
+          <span>3.</span> <span>디자인·기획·프론트엔드 실무 활용 팁</span>
+        </h3>
+        <ul class="space-y-2 pl-4 list-disc text-slate-300">
+          <li><strong>PPT·제안서 브랜드 컬러 통일:</strong> 고객사의 CI/BI 가이드북 PDF를 바로 열어 대표 브랜드 색상의 RGB 값을 추출한 뒤 파워포인트(PPT)나 한글(HWP) 표·차트 색상에 적용하면 완성도 높은 맞춤형 제안서를 손쉽게 제작할 수 있습니다.</li>
+          <li><strong>웹·앱 프론트엔드 CSS 작업:</strong> 레퍼런스 화면을 캡처해 Ctrl+V로 붙여넣고 버튼·배경·테두리의 HEX 코드를 추출하면 Tailwind CSS나 CSS 변수에 오차 없이 즉각 반영할 수 있습니다.</li>
+          <li><strong>건축·인테리어·조경 자재 컬러 매칭:</strong> 마감재 샘플 사진이나 투시도 이미지에서 자동 생성되는 대표 팔레트 조합을 참고하면 공간 배색 비율을 잡는 데 큰 도움이 됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm sm:text-base font-bold text-pink-300 flex items-center gap-2">
+          <span>4.</span> <span>자주 묻는 질문 (FAQ)</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-pink-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-pink-950 text-pink-400 border border-pink-800/60 font-mono font-bold shrink-0">Q</span>
+              <span>별도 프로그램을 설치하지 않아도 되나요?</span>
+            </h4>
+            <p class="text-xs text-slate-400 leading-relaxed mb-0">
+              네, 포토샵이나 별도 캡처 툴 설치 없이 웹 브라우저에서 이미지/PDF 파일을 올리거나 Win+Shift+S 캡처 후 Ctrl+V 단축키로 붙여넣어 즉시 사용할 수 있습니다.
+            </p>
+          </article>
+
+          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-pink-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-pink-950 text-pink-400 border border-pink-800/60 font-mono font-bold shrink-0">Q</span>
+              <span>HEX, RGB, HSL 코드의 차이점은 무엇인가요?</span>
+            </h4>
+            <p class="text-xs text-slate-400 leading-relaxed mb-0">
+              웹/앱 개발 및 피그마·포토샵에는 6자리 16진수 코드인 HEX(#000000)가 주로 사용되며, PPT·한글 등 오피스 프로그램에는 RGB, 명도·채도 미세 조절 시에는 HSL이 활용됩니다.
+            </p>
+          </article>
+
+          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-pink-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-pink-950 text-pink-400 border border-pink-800/60 font-mono font-bold shrink-0">Q</span>
+              <span>업로드한 디자인 시안이나 PDF가 서버에 저장되나요?</span>
+            </h4>
+            <p class="text-xs text-slate-400 leading-relaxed mb-0">
+              아니요. 100% 브라우저 메모리에서 클라이언트 연산으로만 처리되며 외부 서버로 파일이 전혀 전송되지 않아 미공개 시안도 안전합니다.
+            </p>
+          </article>
+
+          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-pink-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-pink-950 text-pink-400 border border-pink-800/60 font-mono font-bold shrink-0">Q</span>
+              <span>여러 페이지로 된 PDF에서도 색상을 뽑을 수 있나요?</span>
+            </h4>
+            <p class="text-xs text-slate-400 leading-relaxed mb-0">
+              네, 다중 페이지 PDF를 불러오면 페이지 전환 버튼이 활성화되어 원하는 페이지로 이동한 뒤 정확하게 픽셀 색상을 추출할 수 있습니다.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -5,20 +5,97 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/guide/pdf-to-dxf",
+      "destination": "/pdf-to-dxf",
+      "permanent": true
+    },
+    {
+      "source": "/guide/pdf-image-converter",
+      "destination": "/pdf-image-converter",
+      "permanent": true
+    },
+    {
+      "source": "/guide/file-compressor",
+      "destination": "/file-compressor",
+      "permanent": true
+    },
+    {
+      "source": "/guide/color-picker",
+      "destination": "/color-picker",
+      "permanent": true
+    },
+    {
+      "source": "/guide/pdf-checker",
+      "destination": "/#pdf-checker",
+      "permanent": true
+    },
+    {
+      "source": "/guide/salary-calculator",
+      "destination": "/#wage-calc",
+      "permanent": true
+    },
+    {
+      "source": "/guide/annual-leave-calculator",
+      "destination": "/#annual-leave-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/guide/char-byte-counter",
+      "destination": "/#char-byte-counter",
+      "permanent": true
+    },
+    {
+      "source": "/guide/excel-converter",
+      "destination": "/#excel-delimiter-converter",
+      "permanent": true
+    },
+    {
+      "source": "/guide/timekeeper",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/bookspot",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/bake-merge",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/daycount",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/clipflow-mate",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/zoodoku",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guide",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/guide/",
-      "destination": "/guide",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:path*",
+      "destination": "/",
       "permanent": true
     }
   ],
   "rewrites": [
-    {
-      "source": "/guide",
-      "destination": "/guide/index.html"
-    },
-    {
-      "source": "/guide/:slug",
-      "destination": "/index.html"
-    },
     {
       "source": "/privacy",
       "destination": "/privacy.html"
