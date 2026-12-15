@@ -159,6 +159,23 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .editor-toolbar-btn {
+      min-inline-size: 32px;
+      min-block-size: 32px;
+    }
+    .editor-toolbar-btn:focus-visible {
+      outline: 2px solid var(--crop-brand);
+      outline-offset: 2px;
+    }
+    .editor-toolbar-sep {
+      inline-size: 1px;
+      block-size: 20px;
+      border-inline-start: 1px solid rgba(148, 163, 184, 0.45);
+      flex-shrink: 0;
     }
     .checkerboard-bg {
       background-image:
@@ -295,85 +312,94 @@
         </div>
       </div>
 
-      <!-- Main 2-Column Layout: Left Canvas Editor + Right Precision Controls -->
+      <!-- Main 2-Column Layout: Left Target-Frame Canvas Editor + Right Target Size & Export Panel -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- LEFT: Interactive Crop Canvas & Transform Bar (7 cols) -->
+        <!-- LEFT: Live Target-Frame Canvas Editor & Toolbar (7 cols) -->
         <div class="lg:col-span-7 flex flex-col gap-4">
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col gap-3 shadow-md">
-            <!-- Top Toolbar: Aspect Ratio Presets -->
-            <div class="flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="cropRatioLabel">✂️ 자르기 비율 프리셋</span>
-                <span class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-semibold" id="crop-box-info">
-                  선택 영역: 0 × 0 px
+            <!-- Top Header Bar -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100" data-i18n="frameEditorTitle">🖼️ 기준 틀 편집기 (Target Frame)</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700/60" data-i18n="liveSyncBadge">
+                  치수 실시간 연동
                 </span>
               </div>
-              <div class="flex items-center gap-1.5 flex-wrap" id="aspect-preset-group">
-                <button type="button" data-aspect="free" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer" data-i18n="ratioFree">자유 비율</button>
-                <button type="button" data-aspect="1:1" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" data-i18n="ratio1_1">1:1 (정방형)</button>
-                <button type="button" data-aspect="4:3" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">4:3</button>
-                <button type="button" data-aspect="16:9" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">16:9</button>
-                <button type="button" data-aspect="a4" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" data-i18n="ratioA4">A4 비율 (1:1.414)</button>
-                <button type="button" data-aspect="hwp" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" data-i18n="ratioHwp">한글(HWP) 표준 표 칸</button>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-mono text-cyan-700 dark:text-cyan-300 font-semibold hidden" id="trim-status-badge">
+                  여백 크롭 적용됨
+                </span>
+                <button type="button" id="btn-reset-trim" class="hidden px-2 py-1 rounded-lg bg-cyan-50 dark:bg-cyan-950/60 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60 text-[11px] font-bold transition-colors cursor-pointer" data-i18n="resetTrimBtn">
+                  ↺ 여백 크롭 해제
+                </button>
               </div>
             </div>
 
-            <!-- Interactive Canvas Container -->
-            <div id="canvas-stage" class="relative w-full h-[340px] sm:h-[460px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 checkerboard-bg flex items-center justify-center">
-              <canvas id="crop-canvas" class="block max-w-full max-h-full"></canvas>
+            <!-- Interactive Target-Frame Canvas Container -->
+            <div id="canvas-stage" class="relative w-full h-[380px] sm:h-[500px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200/80 dark:bg-slate-950 flex items-center justify-center">
+              <!-- Top Target Physical Size Badge -->
+              <div class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-10 max-w-[94%]">
+                <div id="frame-top-badge" class="px-3 py-1 rounded-full bg-slate-900/85 dark:bg-slate-900/90 text-white border border-indigo-400/60 shadow-md backdrop-blur-sm text-[11px] font-mono font-bold whitespace-nowrap truncate">
+                  출력 기준 틀: 0.0 × 0.0 mm @ 300 DPI
+                </div>
+              </div>
+
+              <canvas id="crop-canvas" aria-label="Target frame image editor canvas"></canvas>
+
+              <!-- Bottom Interactive Guide Pill -->
+              <div class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 max-w-[94%]">
+                <div class="px-3 py-1 rounded-full bg-slate-900/75 text-slate-100 border border-slate-700/70 backdrop-blur-sm text-[10px] sm:text-[11px] font-medium whitespace-nowrap truncate" data-i18n="canvasStageHint">
+                  드래그: 이동 · 마우스 휠: 확대/축소 · 청록 핸들: 외곽 여백 크롭
+                </div>
+              </div>
             </div>
 
-            <!-- Transform Controls: Rotate / Flip / Select All -->
-            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" id="btn-rotate-left" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="rotateLeftBtn">↺ 90° 좌회전</button>
-                <button type="button" id="btn-rotate-right" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="rotateRightBtn">↻ 90° 우회전</button>
-                <button type="button" id="btn-flip-h" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="flipHBtn">⇄ 좌우 반전</button>
-                <button type="button" id="btn-flip-v" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="flipVBtn">⇅ 상하 반전</button>
+            <!-- Zoom Slider Bar -->
+            <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300 shrink-0" data-i18n="zoomLabel">🔍 확대/축소</span>
+              <button type="button" id="btn-zoom-out" aria-label="Zoom out" title="축소 (-10%)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm flex items-center justify-center cursor-pointer shrink-0 transition-colors">−</button>
+              <input type="range" id="zoom-slider" min="10" max="300" step="1" value="100" aria-label="Image zoom level" class="flex-1 cursor-pointer" />
+              <button type="button" id="btn-zoom-in" aria-label="Zoom in" title="확대 (+10%)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm flex items-center justify-center cursor-pointer shrink-0 transition-colors">+</button>
+              <span id="zoom-value-label" class="font-mono font-bold text-xs text-indigo-600 dark:text-indigo-400 w-12 text-right shrink-0">100%</span>
+            </div>
+
+            <!-- Bottom Quick-Fit & Transform Toolbar -->
+            <div id="editor-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Image frame and transform controls" aria-controls="crop-canvas" class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <div role="group" aria-label="Quick Fit" class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="btn-fit-cover" class="editor-toolbar-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer" data-i18n="fitCoverBtn">⬛ 틀에 꽉 채우기 (Cover)</button>
+                <button type="button" id="btn-fit-contain" class="editor-toolbar-btn px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer" data-i18n="fitContainBtn">⬜ 틀 안에 전체 맞춤 (Contain)</button>
               </div>
-              <button type="button" id="btn-select-full" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold transition-colors cursor-pointer" data-i18n="selectFullBtn">⛶ 전체 영역</button>
+              <span role="separator" aria-orientation="vertical" class="editor-toolbar-sep hidden sm:inline-block"></span>
+              <div role="group" aria-label="Transform" class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="btn-rotate-left" class="editor-toolbar-btn px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="rotateLeftBtn">↺ 90° 좌회전</button>
+                <button type="button" id="btn-rotate-right" class="editor-toolbar-btn px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="rotateRightBtn">↻ 90° 우회전</button>
+                <button type="button" id="btn-flip-h" class="editor-toolbar-btn px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="flipHBtn">⇄ 좌우 반전</button>
+                <button type="button" id="btn-flip-v" class="editor-toolbar-btn px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="flipVBtn">⇅ 상하 반전</button>
+              </div>
+              <span role="separator" aria-orientation="vertical" class="editor-toolbar-sep hidden sm:inline-block"></span>
+              <div role="group" aria-label="Reset" class="flex items-center gap-1.5">
+                <button type="button" id="btn-toolbar-reset" class="editor-toolbar-btn px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="resetBtn">↺ 초기화</button>
+              </div>
             </div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="canvasTip">
-              💡 캔버스 위에서 드래그하여 영역을 이동하거나 8방향 모서리·변 핸들로 정밀하게 조절할 수 있습니다.
+              💡 오른쪽에서 목표 치수(예: 20×88 mm)를 입력하면 왼쪽 기준 틀이 즉시 변형됩니다. 틀 안에서 이미지를 드래그·확대하고 청록 핸들로 외곽 여백을 다듬으세요.
             </p>
           </div>
         </div>
 
-        <!-- RIGHT: Precision Resize (px/mm/cm + DPI) & Export Panel (5 cols) -->
+        <!-- RIGHT: Target Frame Dimensions (px/mm/cm + DPI) & Export Panel (5 cols) -->
         <div class="lg:col-span-5 flex flex-col gap-4">
 
-          <!-- Unit & DPI Precision Resize Card -->
+          <!-- Unit & DPI Precision Target Frame Card -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-md">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5" data-i18n="resizeSectionTitle">
-                📐 2단계 · 출력 치수 맞춤 (Resize)
+                📐 목표 출력 틀 치수 (Target Frame)
               </h2>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" data-i18n="independentBadge">
-                자르기 독립
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" data-i18n="wysiwygBadge">
+                화면 구도 그대로 저장
               </span>
-            </div>
-
-            <!-- Fit Mode Selector (Contain / Lock / Stretch) -->
-            <div class="flex flex-col gap-2">
-              <span class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="fitModeLabel">🧩 맞춤 방식 (Fit Mode)</span>
-              <div role="radiogroup" aria-label="Fit Mode" class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl">
-                <button type="button" role="radio" aria-checked="true" data-fit="contain" class="fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all leading-tight" data-i18n="fitContain">여백 포함 맞춤<br/>(도면 추천)</button>
-                <button type="button" role="radio" aria-checked="false" data-fit="lock" class="fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all leading-tight" data-i18n="fitLock">비율 유지<br/>기준 맞춤</button>
-                <button type="button" role="radio" aria-checked="false" data-fit="stretch" class="fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all leading-tight" data-i18n="fitStretch">강제 채움<br/>(Stretch)</button>
-              </div>
-              <p id="fit-mode-desc" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="fitContainDesc">
-                잘라낸 도면 전체가 목표 치수 안에 찌그러짐 없이 100% 들어가고, 남는 여백은 배경으로 자동 채워집니다.
-              </p>
-
-              <!-- Padding Background Option (Visible only in Contain mode) -->
-              <div id="contain-bg-wrap" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-                <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300" data-i18n="containBgLabel">여백 배경색</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-bg="white" class="contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all" data-i18n="bgWhite">흰색 (문서 추천)</button>
-                  <button type="button" data-bg="transparent" class="contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-all" data-i18n="bgTransparent">투명 (PNG)</button>
-                </div>
-              </div>
             </div>
 
             <!-- Unit Selector Tabs (px / mm / cm) -->
@@ -401,6 +427,15 @@
                   <span class="unit-suffix font-mono text-[11px] text-indigo-600 dark:text-indigo-400">px</span>
                 </label>
                 <input type="number" id="input-height" min="1" step="1" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <!-- Frame Margin Background Option -->
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="containBgLabel">틀 빈 여백 배경</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-bg="white" class="contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all" data-i18n="bgWhite">흰색 (문서 추천)</button>
+                <button type="button" data-bg="transparent" class="contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-all" data-i18n="bgTransparent">투명 (PNG)</button>
               </div>
             </div>
 
@@ -575,10 +610,13 @@
     </div>
   </footer>
 
+  <!-- Live Status Region for Screen Readers -->
+  <p id="editor-live-status" role="status" class="sr-only"></p>
+
   <!-- Toast Notification -->
   <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none"></div>
 
   <!-- Dedicated Page Script -->
-  <script src="/js/image-crop-resize.js?v=1.2"></script>
+  <script src="/js/image-crop-resize.js?v=2.0"></script>
 </body>
 </html>

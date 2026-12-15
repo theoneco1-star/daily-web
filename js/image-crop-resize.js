@@ -1,8 +1,12 @@
 /**
  * Daily Helper (일상의도움) — Image Crop & Precision Resize Tool
  * 100% Client-Side HTML5 Canvas Execution (Zero Server Upload)
- * Features: Interactive 8-handle Crop, Rotate/Flip, px/mm/cm + DPI (with PNG pHYs / JPEG JFIF metadata),
- *           Multi-step High-Quality Resampling, Clipboard Paste (Ctrl+V) & Copy.
+ * Features:
+ *  - Live Target-Frame (Artboard / HWP Picture Frame) WYSIWYG Editor
+ *  - Free Image Zoom (Mouse Wheel + Slider), Pan (Drag), and 4-Edge Outer Margin Trim Handles
+ *  - One-click Cover / Contain / Rotate / Flip / Reset toolbar with keyboard roving-tabindex fallback
+ *  - px / mm / cm + DPI (72/150/300/custom) with real PNG pHYs & JPEG JFIF DPI metadata
+ *  - Multi-step High-Quality Resampling, Clipboard Paste (Ctrl+V) & Copy (Ctrl+C)
  */
 
 (function () {
@@ -12,42 +16,37 @@
   const i18n = {
     ko: {
       docTitle: '이미지 자르기 & 맞춤 리사이즈 (px/mm/cm · 300DPI) - 100% 브라우저 처리 | 일상의도움',
-      metaDesc: '서버 업로드 없이 100% 브라우저에서 이미지를 자유롭게 자르고 px, mm, cm 및 DPI(72/150/300) 기준으로 정밀 리사이즈하는 무료 무설치 웹 도구입니다.',
+      metaDesc: '서버 업로드 없이 100% 브라우저에서 목표 치수 기준 틀 안에서 이미지를 자유롭게 확대·이동·여백 크롭하고 px, mm, cm 및 DPI(72/150/300) 규격으로 정밀 리사이즈하는 무료 무설치 웹 도구입니다.',
       brand: '일상의도움',
       headerTitle: '이미지 자르기 & 맞춤 리사이즈',
       mainHub: '메인 허브',
       badgeClientSide: '100% 브라우저 메모리 처리 (서버 전송 없음)',
       badgeFree: '무료 도구',
       heroTitle: '이미지 자르기 & 맞춤 리사이즈',
-      heroSubtitle: '서버 업로드 없이 이미지를 정밀하게 자르고 px·mm·cm 및 DPI(72/150/300) 규격으로 화질 저하 없이 리사이즈하세요. 한글(HWP)·A4 문서·SNS 프리셋 및 Ctrl+V 붙여넣기를 지원합니다.',
+      heroSubtitle: '목표 치수(px·mm·cm) 기준 틀 안에서 이미지를 직접 확대·이동·여백 크롭하며 최종 구도를 실시간으로 편집하세요. 300DPI 메타데이터 삽입과 한글(HWP)·SNS 프리셋, Ctrl+V/Ctrl+C를 지원합니다.',
       dropTitle: '편집할 이미지를 끌어다 놓거나 Ctrl+V로 붙여넣으세요',
       dropDesc: 'JPG, PNG, WEBP, BMP 지원 · 화면 캡처 후 바로 붙여넣기(Ctrl+V) 가능',
       selectImageBtn: '이미지 파일 선택',
       pasteHintPill: '📋 Ctrl+V 클립보드 붙여넣기 지원',
       resetBtn: '↺ 초기화',
       changeImageBtn: '🔄 다른 이미지 열기',
-      cropRatioLabel: '✂️ 1단계 · 자유 영역 자르기 (Crop)',
-      cropBoxInfo: '선택 영역: {w} × {h} px',
-      ratioFree: '자유 비율',
-      ratio1_1: '1:1 (정방형)',
-      ratioA4: 'A4 비율 (1:1.414)',
-      ratioHwp: '한글(HWP) 표준 표 칸',
+      frameEditorTitle: '🖼️ 기준 틀 편집기 (Target Frame)',
+      liveSyncBadge: '치수 실시간 연동',
+      resetTrimBtn: '↺ 여백 크롭 해제',
+      trimStatusText: '여백 크롭: {w} × {h} px',
+      frameTopBadge: '출력 기준 틀: {mmW} × {mmH} mm @ {dpi} DPI ({pxW} × {pxH} px)',
+      canvasStageHint: '드래그: 이동 · 마우스 휠: 확대/축소 · 청록 핸들: 외곽 여백 크롭',
+      zoomLabel: '🔍 확대/축소',
+      fitCoverBtn: '⬛ 틀에 꽉 채우기 (Cover)',
+      fitContainBtn: '⬜ 틀 안에 전체 맞춤 (Contain)',
       rotateLeftBtn: '↺ 90° 좌회전',
       rotateRightBtn: '↻ 90° 우회전',
       flipHBtn: '⇄ 좌우 반전',
       flipVBtn: '⇅ 상하 반전',
-      selectFullBtn: '⛶ 전체 영역',
-      canvasTip: '💡 캔버스 위에서 드래그하여 불필요한 외부 여백만 자유롭게 잘라내세요. (오른쪽 출력 치수와 독립 동작)',
-      resizeSectionTitle: '📐 2단계 · 출력 치수 맞춤 (Resize)',
-      independentBadge: '자르기 독립',
-      fitModeLabel: '🧩 맞춤 방식 (Fit Mode)',
-      fitContain: '여백 포함 맞춤<br/>(도면 추천)',
-      fitLock: '비율 유지<br/>기준 맞춤',
-      fitStretch: '강제 채움<br/>(Stretch)',
-      fitContainDesc: '잘라낸 도면 전체가 목표 치수 안에 찌그러짐 없이 100% 들어가고, 남는 여백은 배경으로 자동 채워집니다.',
-      fitLockDesc: '가로 또는 세로 한쪽 기준 치수만 입력하면 잘라낸 영역의 원래 비율대로 나머지 한쪽이 자동 계산됩니다.',
-      fitStretchDesc: '잘라낸 영역을 입력한 가로 × 세로 치수에 정확히 꽉 채워 리사이즈합니다.',
-      containBgLabel: '여백 배경색',
+      canvasTip: '💡 오른쪽에서 목표 치수(예: 20×88 mm)를 입력하면 왼쪽 기준 틀이 즉시 변형됩니다. 틀 안에서 이미지를 드래그·확대하고 청록 핸들로 외곽 여백을 다듬으세요.',
+      resizeSectionTitle: '📐 목표 출력 틀 치수 (Target Frame)',
+      wysiwygBadge: '화면 구도 그대로 저장',
+      containBgLabel: '틀 빈 여백 배경',
       bgWhite: '흰색 (문서 추천)',
       bgTransparent: '투명 (PNG)',
       unitLabel: '단위 선택',
@@ -75,11 +74,11 @@
       previewSizeLabel: '예상 출력 용량',
       calculatingSize: '계산 중...',
       downloadBtn: '고화질 이미지 다운로드',
-      copyClipboardBtn: '클립보드 복사 (한글/워드 바로 붙여넣기)',
+      copyClipboardBtn: '클립보드 복사 (Ctrl+C · 한글/워드 붙여넣기)',
       noticeTitle: '안내 및 보안 보증',
       notice1: '<strong>100% 브라우저 로컬 처리:</strong> 모든 이미지 자르기, 회전, 리사이즈 및 포맷 변환은 사용자의 기기 브라우저 메모리(HTML5 Canvas) 내에서만 실행되며 외부 서버로 절대 전송되지 않습니다.',
       notice2: '<strong>고품질 다단계 리샘플링 &amp; DPI 메타데이터:</strong> 축소 시 다단계 고품질 스무딩을 적용해 계단 현상을 방지하고, PNG(pHYs)·JPG(JFIF) 헤더에 실제 DPI 값을 기록하여 한글(HWP)·MS Word 삽입 시 정확한 mm 크기를 유지합니다.',
-      notice3: '<strong>초고속 클립보드 워크플로우:</strong> 화면 캡처 후 Ctrl+V로 즉시 불러오고, 편집 완료 후 [클립보드 복사] 버튼 한 번으로 보고서나 메신저에 바로 붙여넣을 수 있습니다.',
+      notice3: '<strong>초고속 클립보드 워크플로우:</strong> 화면 캡처 후 Ctrl+V로 즉시 불러오고, 편집 완료 후 Ctrl+C 또는 [클립보드 복사] 버튼 한 번으로 보고서나 메신저에 바로 붙여넣을 수 있습니다.',
       footerHome: '홈 (메인 허브)',
       footerAbout: '소개',
       footerPrivacy: '개인정보처리방침',
@@ -92,47 +91,45 @@
       toastDownloadOk: '이미지 다운로드가 시작되었습니다 ({w}×{h}px).',
       toastCopyOk: '클립보드에 복사되었습니다! 한글(HWP)·워드에서 Ctrl+V로 바로 붙여넣으세요.',
       toastCopyFail: '클립보드 복사가 지원되지 않는 브라우저입니다. 다운로드 버튼을 이용해 주세요.',
-      toastReset: '자르기 영역 및 변형을 원본 상태로 초기화했습니다.',
-      toastPresetApplied: '"{name}" 프리셋이 적용되었습니다.'
+      toastReset: '배치, 확대/축소, 여백 크롭 및 변형을 원본 상태로 초기화했습니다.',
+      toastTrimReset: '외곽 여백 크롭을 해제했습니다.',
+      toastFitCover: '기준 틀에 꽉 채우기(Cover)로 정렬했습니다.',
+      toastFitContain: '기준 틀 안에 전체 맞춤(Contain)으로 정렬했습니다.',
+      toastPresetApplied: '"{name}" 프리셋이 기준 틀에 적용되었습니다.'
     },
     en: {
       docTitle: 'Image Crop & Precision Resize (px/mm/cm · 300DPI) - 100% In-Browser | Daily Helper',
-      metaDesc: 'Crop and resize images precisely in px, mm, or cm with 72/150/300 DPI metadata directly in your browser. Zero server uploads, HWP/A4/SNS presets & Ctrl+V paste support.',
+      metaDesc: 'Edit images directly inside a live target output frame with zoom, pan, outer margin trim, and px/mm/cm + 72/150/300 DPI export. Zero server uploads.',
       brand: 'Daily Helper',
       headerTitle: 'Image Crop & Precision Resize',
       mainHub: 'Main Hub',
       badgeClientSide: '100% Client-Side In-Memory (Zero Server Upload)',
       badgeFree: 'Free Tool',
       heroTitle: 'Image Crop & Precision Resize',
-      heroSubtitle: 'Crop and resize images precisely in px, mm, or cm with 72/150/300 DPI metadata entirely in your browser. Includes document/SNS presets and Ctrl+V clipboard workflow.',
+      heroSubtitle: 'Compose your image directly inside a live target frame (px·mm·cm) with zoom, drag-to-pan, and outer margin trim. Supports 300DPI metadata, HWP/SNS presets, and Ctrl+V/Ctrl+C.',
       dropTitle: 'Drag & drop an image here or press Ctrl+V to paste',
       dropDesc: 'Supports JPG, PNG, WEBP, BMP · Instant screenshot paste via Ctrl+V',
       selectImageBtn: 'Select Image File',
       pasteHintPill: '📋 Ctrl+V Clipboard Paste Ready',
       resetBtn: '↺ Reset',
       changeImageBtn: '🔄 Open Another Image',
-      cropRatioLabel: '✂️ Step 1 · Freehand Crop',
-      cropBoxInfo: 'Selection: {w} × {h} px',
-      ratioFree: 'Free',
-      ratio1_1: '1:1 (Square)',
-      ratioA4: 'A4 (1:1.414)',
-      ratioHwp: 'HWP Table (3:2)',
+      frameEditorTitle: '🖼️ Target Frame Editor',
+      liveSyncBadge: 'Live Frame Sync',
+      resetTrimBtn: '↺ Reset Trim',
+      trimStatusText: 'Trimmed: {w} × {h} px',
+      frameTopBadge: 'Target Frame: {mmW} × {mmH} mm @ {dpi} DPI ({pxW} × {pxH} px)',
+      canvasStageHint: 'Drag: Pan · Mouse Wheel: Zoom · Cyan Handles: Trim Outer Margins',
+      zoomLabel: '🔍 Zoom',
+      fitCoverBtn: '⬛ Fill Frame (Cover)',
+      fitContainBtn: '⬜ Fit Inside (Contain)',
       rotateLeftBtn: '↺ Rotate -90°',
       rotateRightBtn: '↻ Rotate +90°',
       flipHBtn: '⇄ Flip H',
       flipVBtn: '⇅ Flip V',
-      selectFullBtn: '⛶ Select All',
-      canvasTip: '💡 Drag freely to trim outer margins. Your crop selection stays independent from target output dimensions.',
-      resizeSectionTitle: '📐 Step 2 · Target Output Size',
-      independentBadge: 'Decoupled',
-      fitModeLabel: '🧩 Fit Mode',
-      fitContain: 'Contain + Pad<br/>(CAD / Docs)',
-      fitLock: 'Keep Ratio<br/>(Auto Side)',
-      fitStretch: 'Stretch Fit<br/>(Exact Fill)',
-      fitContainDesc: 'Fits 100% of your cropped image inside the target size without distortion, filling leftover margins with background.',
-      fitLockDesc: 'Enter either width or height and the other side auto-calculates to preserve the cropped aspect ratio.',
-      fitStretchDesc: 'Stretches the cropped region to fill the exact target width × height dimensions.',
-      containBgLabel: 'Margin Fill',
+      canvasTip: '💡 Enter target dimensions (e.g., 20×88 mm) on the right to reshape the frame immediately. Zoom, pan, or drag the cyan edge handles to trim margins.',
+      resizeSectionTitle: '📐 Target Output Frame Size',
+      wysiwygBadge: 'WYSIWYG Export',
+      containBgLabel: 'Frame Margin Fill',
       bgWhite: 'White (Docs)',
       bgTransparent: 'Transparent (PNG)',
       unitLabel: 'Dimension Unit',
@@ -160,11 +157,11 @@
       previewSizeLabel: 'Estimated File Size',
       calculatingSize: 'Calculating...',
       downloadBtn: 'Download High-Res Image',
-      copyClipboardBtn: 'Copy to Clipboard (Paste into Word/HWP)',
+      copyClipboardBtn: 'Copy to Clipboard (Ctrl+C · Word/HWP)',
       noticeTitle: 'Security & Technical Notice',
       notice1: '<strong>100% Client-Side Local Processing:</strong> All cropping, rotation, resizing, and format conversions run strictly inside your browser memory (HTML5 Canvas) with zero server uploads.',
       notice2: '<strong>Multi-Step Resampling &amp; Real DPI Metadata:</strong> Multi-step high-quality smoothing prevents aliasing, while real PNG (pHYs) and JPG (JFIF) DPI headers preserve exact mm/cm dimensions in Word/HWP.',
-      notice3: '<strong>Fast Clipboard Workflow:</strong> Paste screenshots directly with Ctrl+V and copy the final resized image back to your clipboard in one click.',
+      notice3: '<strong>Fast Clipboard Workflow:</strong> Paste screenshots directly with Ctrl+V and copy the final framed image back to your clipboard with Ctrl+C or one click.',
       footerHome: 'Home (Main Hub)',
       footerAbout: 'About',
       footerPrivacy: 'Privacy Policy',
@@ -177,8 +174,11 @@
       toastDownloadOk: 'Image download started ({w}×{h}px).',
       toastCopyOk: 'Copied to clipboard! Press Ctrl+V to paste directly into your document.',
       toastCopyFail: 'Clipboard image copy is not supported in this browser. Please use Download.',
-      toastReset: 'Crop selection and transforms reset to original.',
-      toastPresetApplied: 'Preset "{name}" applied.'
+      toastReset: 'Position, zoom, trim, and transforms reset to original.',
+      toastTrimReset: 'Outer margin trim cleared.',
+      toastFitCover: 'Image scaled to fill frame (Cover).',
+      toastFitContain: 'Image scaled to fit inside frame (Contain).',
+      toastPresetApplied: 'Preset "{name}" applied to target frame.'
     }
   };
 
@@ -204,24 +204,54 @@
     origImg: null,
     origName: 'image.png',
     origFileSize: 0,
-    // Transforms
+    // Source transforms
     rotation: 0, // 0, 90, 180, 270
     flipH: false,
     flipV: false,
     workingCanvas: null, // transformed full-res image
-    // Crop rectangle in workingCanvas pixel coordinates
-    crop: { x: 0, y: 0, w: 0, h: 0 },
-    cropAspectKey: 'free', // 'free' | '1:1' | '4:3' | '16:9' | 'a4' | 'hwp' | 'custom'
-    cropAspectRatio: null, // number (w/h) or null
-    // Viewport mapping between workingCanvas and #crop-canvas
-    view: { offsetX: 0, offsetY: 0, scale: 1, dispW: 0, dispH: 0 },
+    // Source 4-edge outer margin trim (in workingCanvas pixel coordinates)
+    trim: { top: 0, right: 0, bottom: 0, left: 0 },
+    // Image placement inside Target Frame:
+    // zoom = 1.0 corresponds to baseScale = min(outPxW / W, outPxH / H)
+    // panX, panY = offset of full workingCanvas center from Target Frame center, normalized by (outPxW, outPxH)
+    zoom: 1.0,
+    maxZoom: 3.0,
+    panX: 0,
+    panY: 0,
+    // Computed screen geometry (updated on each drawEditorCanvas)
+    geom: {
+      stageW: 0,
+      stageH: 0,
+      fx: 0,
+      fy: 0,
+      fw: 0,
+      fh: 0,
+      frameScale: 1,
+      baseScale: 1,
+      outScale: 1,
+      fullScreenX: 0,
+      fullScreenY: 0,
+      fullScreenW: 0,
+      fullScreenH: 0,
+      trimScreenX: 0,
+      trimScreenY: 0,
+      trimScreenW: 0,
+      trimScreenH: 0
+    },
     // Pointer drag state
-    drag: { active: false, mode: null, startX: 0, startY: 0, origCrop: null },
-    // Output resize config
+    drag: {
+      active: false,
+      mode: null, // 'pan' | 'trim-n' | 'trim-s' | 'trim-e' | 'trim-w'
+      startX: 0,
+      startY: 0,
+      startPanX: 0,
+      startPanY: 0,
+      startTrim: null
+    },
+    // Target output dimensions & export settings
     unit: 'px', // 'px' | 'mm' | 'cm'
     dpi: 300,
-    fitMode: 'contain', // 'contain' | 'lock' | 'stretch'
-    containBg: 'white', // 'white' | 'transparent'
+    frameBg: 'white', // 'white' | 'transparent'
     hasCustomTargetSize: false,
     outPxW: 0,
     outPxH: 0,
@@ -237,6 +267,11 @@
       text = text.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
     }
     return text;
+  }
+
+  function announceStatus(msg) {
+    const live = document.getElementById('editor-live-status');
+    if (live) live.textContent = msg;
   }
 
   function formatBytes(bytes) {
@@ -275,6 +310,7 @@
 
   let toastTimer = null;
   function showToast(msg, isError = false) {
+    announceStatus(msg);
     const toast = document.getElementById('toast-notification');
     if (!toast) return;
     clearTimeout(toastTimer);
@@ -337,8 +373,8 @@
       }
     }
 
-    updateCropInfoLabel();
-    updateFitModeDesc();
+    updateFrameTopBadge();
+    updateTrimStatusUI();
   }
 
   function switchLanguage(lang) {
@@ -392,7 +428,6 @@
   }
 
   function injectPngDpi(pngBytes, dpi) {
-    // Check PNG signature
     if (pngBytes.length < 33 || pngBytes[0] !== 0x89 || pngBytes[1] !== 0x50) {
       return pngBytes;
     }
@@ -413,7 +448,6 @@
     physChunk.set(chunkData, 4);
     pdv.setUint32(17, crc32(chunkData), false);
 
-    // Strip any existing pHYs chunk and insert right after IHDR (offset 33)
     const chunks = [];
     chunks.push(pngBytes.slice(0, 8)); // signature
     let pos = 8;
@@ -446,7 +480,6 @@
   }
 
   function injectJpegDpi(jpgBytes, dpi) {
-    // Patch JFIF APP0 marker if present at offset 2
     if (jpgBytes.length < 20 || jpgBytes[0] !== 0xff || jpgBytes[1] !== 0xd8) {
       return jpgBytes;
     }
@@ -465,6 +498,138 @@
     return out;
   }
 
+  // ── Source Trim & Target Frame Math ───────────────────────
+  function getTrimmedSourceRect() {
+    if (!state.workingCanvas) return { sx: 0, sy: 0, sw: 1, sh: 1 };
+    const W = state.workingCanvas.width;
+    const H = state.workingCanvas.height;
+    const sx = Math.max(0, Math.min(W - 16, state.trim.left));
+    const sy = Math.max(0, Math.min(H - 16, state.trim.top));
+    const sw = Math.max(16, W - sx - Math.max(0, state.trim.right));
+    const sh = Math.max(16, H - sy - Math.max(0, state.trim.bottom));
+    return { sx, sy, sw, sh };
+  }
+
+  function isTrimActive() {
+    return state.trim.top > 0.5 || state.trim.right > 0.5 || state.trim.bottom > 0.5 || state.trim.left > 0.5;
+  }
+
+  function computeBaseScale() {
+    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return 1;
+    const W = state.workingCanvas.width;
+    const H = state.workingCanvas.height;
+    return Math.min(state.outPxW / W, state.outPxH / H);
+  }
+
+  function computeRequiredMaxZoom() {
+    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return 3.0;
+    const baseScale = computeBaseScale();
+    const { sw, sh } = getTrimmedSourceRect();
+    const coverScale = Math.max(state.outPxW / sw, state.outPxH / sh);
+    const coverZoom = coverScale / Math.max(1e-6, baseScale);
+    return Math.max(3.0, Math.ceil((coverZoom * 1.35) * 10) / 10);
+  }
+
+  function computeOutputPlacement() {
+    const W = state.workingCanvas ? state.workingCanvas.width : 1;
+    const H = state.workingCanvas ? state.workingCanvas.height : 1;
+    const baseScale = computeBaseScale();
+    const outScale = baseScale * state.zoom;
+    const imgCenterOutX = state.outPxW / 2 + state.panX * state.outPxW;
+    const imgCenterOutY = state.outPxH / 2 + state.panY * state.outPxH;
+    const fullOutW = W * outScale;
+    const fullOutH = H * outScale;
+    const fullOutX = imgCenterOutX - fullOutW / 2;
+    const fullOutY = imgCenterOutY - fullOutH / 2;
+
+    const { sx, sy, sw, sh } = getTrimmedSourceRect();
+    const trimOutX = fullOutX + sx * outScale;
+    const trimOutY = fullOutY + sy * outScale;
+    const trimOutW = sw * outScale;
+    const trimOutH = sh * outScale;
+
+    return {
+      baseScale,
+      outScale,
+      imgCenterOutX,
+      imgCenterOutY,
+      fullOutX,
+      fullOutY,
+      fullOutW,
+      fullOutH,
+      sx,
+      sy,
+      sw,
+      sh,
+      trimOutX,
+      trimOutY,
+      trimOutW,
+      trimOutH
+    };
+  }
+
+  function syncZoomSliderUI() {
+    const slider = document.getElementById('zoom-slider');
+    const label = document.getElementById('zoom-value-label');
+    state.maxZoom = computeRequiredMaxZoom();
+    const maxPct = Math.round(state.maxZoom * 100);
+    const curPct = Math.round(state.zoom * 100);
+
+    if (slider) {
+      slider.min = '10';
+      slider.max = String(maxPct);
+      slider.value = String(Math.max(10, Math.min(maxPct, curPct)));
+      if (!CSS.supports('accent-color', 'auto')) {
+        const pct = ((Number(slider.value) - 10) / Math.max(1, maxPct - 10)) * 100;
+        slider.style.setProperty('--progress', `${pct}%`);
+      }
+    }
+    if (label) {
+      label.textContent = `${curPct}%`;
+    }
+  }
+
+  function centerTrimmedImageAtZoom(targetZoom) {
+    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return;
+    const W = state.workingCanvas.width;
+    const H = state.workingCanvas.height;
+    const { sx, sy, sw, sh } = getTrimmedSourceRect();
+    const baseScale = computeBaseScale();
+
+    state.maxZoom = computeRequiredMaxZoom();
+    state.zoom = Math.max(0.1, Math.min(state.maxZoom, targetZoom));
+
+    const dTrimX = (sx + sw / 2) - W / 2;
+    const dTrimY = (sy + sh / 2) - H / 2;
+    const outScale = baseScale * state.zoom;
+
+    state.panX = (-dTrimX * outScale) / state.outPxW;
+    state.panY = (-dTrimY * outScale) / state.outPxH;
+    syncZoomSliderUI();
+  }
+
+  function applyFitContain(showNotification = false) {
+    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return;
+    const { sw, sh } = getTrimmedSourceRect();
+    const baseScale = computeBaseScale();
+    const desiredOutScale = Math.min(state.outPxW / sw, state.outPxH / sh);
+    centerTrimmedImageAtZoom(desiredOutScale / Math.max(1e-6, baseScale));
+    drawEditorCanvas();
+    scheduleEstimateUpdate();
+    if (showNotification) showToast(t('toastFitContain'));
+  }
+
+  function applyFitCover(showNotification = false) {
+    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return;
+    const { sw, sh } = getTrimmedSourceRect();
+    const baseScale = computeBaseScale();
+    const desiredOutScale = Math.max(state.outPxW / sw, state.outPxH / sh);
+    centerTrimmedImageAtZoom(desiredOutScale / Math.max(1e-6, baseScale));
+    drawEditorCanvas();
+    scheduleEstimateUpdate();
+    if (showNotification) showToast(t('toastFitCover'));
+  }
+
   // ── Image Loading (Drop, File Select, Ctrl+V Paste) ───────
   function loadImageFile(file, isFromPaste = false) {
     if (!file || !file.type.startsWith('image/')) {
@@ -481,15 +646,13 @@
         state.rotation = 0;
         state.flipH = false;
         state.flipV = false;
-        state.cropAspectKey = 'free';
-        state.cropAspectRatio = null;
+        state.trim = { top: 0, right: 0, bottom: 0, left: 0 };
         state.hasCustomTargetSize = false;
 
         document.getElementById('upload-zone').classList.add('hidden');
         document.getElementById('editor-workspace').classList.remove('hidden');
 
         updateOriginalMetaBar();
-        setAspectButtonUI('free');
         rebuildWorkingCanvas(true);
 
         showToast(
@@ -515,7 +678,7 @@
   }
 
   // ── Working Canvas (Applies Rotate & Flip) ────────────────
-  function rebuildWorkingCanvas(resetCropToFull = true) {
+  function rebuildWorkingCanvas(resetLayout = true) {
     if (!state.origImg) return;
     const img = state.origImg;
     const rot = ((state.rotation % 360) + 360) % 360;
@@ -536,166 +699,294 @@
 
     state.workingCanvas = wc;
 
-    if (resetCropToFull) {
-      state.crop = { x: 0, y: 0, w, h };
-      if (state.cropAspectRatio) {
-        applyAspectRatioToCrop(state.cropAspectRatio);
+    if (resetLayout) {
+      state.trim = { top: 0, right: 0, bottom: 0, left: 0 };
+      if (!state.hasCustomTargetSize) {
+        state.outPxW = Math.max(1, w);
+        state.outPxH = Math.max(1, h);
+        renderResizeInputs();
       }
-      syncOutputSizeFromCrop();
+      applyFitContain(false);
     } else {
-      clampCropToWorkingBounds();
+      syncZoomSliderUI();
+      drawEditorCanvas();
+      scheduleEstimateUpdate();
     }
 
-    drawEditorCanvas();
-    updateCropInfoLabel();
-    scheduleEstimateUpdate();
+    updatePreviewSummary();
+    updateFrameTopBadge();
+    updateTrimStatusUI();
   }
 
-  function clampCropToWorkingBounds() {
-    if (!state.workingCanvas) return;
-    const maxW = state.workingCanvas.width;
-    const maxH = state.workingCanvas.height;
-    const c = state.crop;
-    c.w = Math.max(10, Math.min(maxW, c.w));
-    c.h = Math.max(10, Math.min(maxH, c.h));
-    c.x = Math.max(0, Math.min(maxW - c.w, c.x));
-    c.y = Math.max(0, Math.min(maxH - c.h, c.y));
-  }
-
-  function applyAspectRatioToCrop(ratio) {
-    if (!state.workingCanvas || !ratio || !isFinite(ratio) || ratio <= 0) return;
-    const maxW = state.workingCanvas.width;
-    const maxH = state.workingCanvas.height;
-    const cx = state.crop.x + state.crop.w / 2;
-    const cy = state.crop.y + state.crop.h / 2;
-
-    let newW = state.crop.w;
-    let newH = newW / ratio;
-    if (newH > maxH) {
-      newH = maxH;
-      newW = newH * ratio;
+  // ── Target-Frame Interactive Canvas Rendering ─────────────
+  function drawCheckerboard(ctx, x, y, w, h, cell = 10) {
+    const isDark = document.documentElement.classList.contains('dark');
+    const c1 = isDark ? '#1e293b' : '#ffffff';
+    const c2 = isDark ? '#334155' : '#e2e8f0';
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.fillStyle = c1;
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = c2;
+    const startCol = Math.floor(x / cell);
+    const startRow = Math.floor(y / cell);
+    const endCol = Math.ceil((x + w) / cell);
+    const endRow = Math.ceil((y + h) / cell);
+    for (let r = startRow; r < endRow; r++) {
+      for (let c = startCol; c < endCol; c++) {
+        if ((r + c) % 2 === 0) {
+          ctx.fillRect(c * cell, r * cell, cell, cell);
+        }
+      }
     }
-    if (newW > maxW) {
-      newW = maxW;
-      newH = newW / ratio;
-    }
-    state.crop = {
-      x: Math.max(0, Math.min(maxW - newW, cx - newW / 2)),
-      y: Math.max(0, Math.min(maxH - newH, cy - newH / 2)),
-      w: Math.max(10, newW),
-      h: Math.max(10, newH)
-    };
+    ctx.restore();
   }
 
-  // ── Interactive Crop Canvas Rendering ─────────────────────
+  function getTrimHandlePoints(g) {
+    return [
+      { id: 'trim-n', x: g.trimScreenX + g.trimScreenW / 2, y: g.trimScreenY, cursor: 'ns-resize', horizontal: true },
+      { id: 'trim-s', x: g.trimScreenX + g.trimScreenW / 2, y: g.trimScreenY + g.trimScreenH, cursor: 'ns-resize', horizontal: true },
+      { id: 'trim-w', x: g.trimScreenX, y: g.trimScreenY + g.trimScreenH / 2, cursor: 'ew-resize', horizontal: false },
+      { id: 'trim-e', x: g.trimScreenX + g.trimScreenW, y: g.trimScreenY + g.trimScreenH / 2, cursor: 'ew-resize', horizontal: false }
+    ];
+  }
+
   function drawEditorCanvas() {
     const canvas = document.getElementById('crop-canvas');
     const stage = document.getElementById('canvas-stage');
     if (!canvas || !stage || !state.workingCanvas) return;
 
     const stageRect = stage.getBoundingClientRect();
-    const pad = 16;
-    const availW = Math.max(200, stageRect.width - pad * 2);
-    const availH = Math.max(200, stageRect.height - pad * 2);
-
-    const wcW = state.workingCanvas.width;
-    const wcH = state.workingCanvas.height;
-    const scale = Math.min(availW / wcW, availH / wcH);
-    const dispW = Math.round(wcW * scale);
-    const dispH = Math.round(wcH * scale);
-
+    const stageW = Math.max(260, Math.round(stageRect.width));
+    const stageH = Math.max(260, Math.round(stageRect.height));
     const dpr = window.devicePixelRatio || 1;
-    canvas.style.width = `${dispW + pad * 2}px`;
-    canvas.style.height = `${dispH + pad * 2}px`;
-    canvas.width = Math.round((dispW + pad * 2) * dpr);
-    canvas.height = Math.round((dispH + pad * 2) * dpr);
 
-    state.view = { offsetX: pad, offsetY: pad, scale, dispW, dispH };
+    if (canvas.width !== Math.round(stageW * dpr) || canvas.height !== Math.round(stageH * dpr)) {
+      canvas.width = Math.round(stageW * dpr);
+      canvas.height = Math.round(stageH * dpr);
+    }
+
+    const padTop = 46;
+    const padBottom = 42;
+    const padX = 44;
+    const availW = Math.max(60, stageW - padX * 2);
+    const availH = Math.max(60, stageH - padTop - padBottom);
+
+    const outW = Math.max(1, state.outPxW);
+    const outH = Math.max(1, state.outPxH);
+    const frameScale = Math.min(availW / outW, availH / outH);
+    const fw = Math.max(18, outW * frameScale);
+    const fh = Math.max(18, outH * frameScale);
+    const fx = (stageW - fw) / 2;
+    const fy = padTop + (availH - fh) / 2;
+
+    const p = computeOutputPlacement();
+    const fullScreenX = fx + p.fullOutX * frameScale;
+    const fullScreenY = fy + p.fullOutY * frameScale;
+    const fullScreenW = p.fullOutW * frameScale;
+    const fullScreenH = p.fullOutH * frameScale;
+
+    const trimScreenX = fx + p.trimOutX * frameScale;
+    const trimScreenY = fy + p.trimOutY * frameScale;
+    const trimScreenW = p.trimOutW * frameScale;
+    const trimScreenH = p.trimOutH * frameScale;
+
+    state.geom = {
+      stageW,
+      stageH,
+      fx,
+      fy,
+      fw,
+      fh,
+      frameScale,
+      baseScale: p.baseScale,
+      outScale: p.outScale,
+      fullScreenX,
+      fullScreenY,
+      fullScreenW,
+      fullScreenH,
+      trimScreenX,
+      trimScreenY,
+      trimScreenW,
+      trimScreenH
+    };
 
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, dispW + pad * 2, dispH + pad * 2);
+    const isDark = document.documentElement.classList.contains('dark');
 
-    // 1. Draw working image
+    // 1. Stage backdrop
+    ctx.fillStyle = isDark ? '#0b1120' : '#dde4ee';
+    ctx.fillRect(0, 0, stageW, stageH);
+
+    // 2. Target Frame interior background (White or Transparency Checkerboard)
+    const needsWhiteBg = state.format === 'image/jpeg' || state.frameBg === 'white';
+    if (needsWhiteBg) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(fx, fy, fw, fh);
+    } else {
+      drawCheckerboard(ctx, fx, fy, fw, fh, 10);
+    }
+
+    // 3. Optional ghost of full untrimmed image while actively dragging a trim handle
+    const isTrimming = state.drag.active && state.drag.mode && state.drag.mode.startsWith('trim-');
+    if (isTrimming && isTrimActive()) {
+      ctx.save();
+      ctx.globalAlpha = 0.25;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(state.workingCanvas, fullScreenX, fullScreenY, fullScreenW, fullScreenH);
+      ctx.restore();
+    }
+
+    // 4. Draw trimmed working image (full extent, including overflow outside Target Frame)
+    ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(state.workingCanvas, pad, pad, dispW, dispH);
+    ctx.drawImage(
+      state.workingCanvas,
+      p.sx,
+      p.sy,
+      p.sw,
+      p.sh,
+      trimScreenX,
+      trimScreenY,
+      trimScreenW,
+      trimScreenH
+    );
+    ctx.restore();
 
-    // 2. Compute crop box in display pixels
-    const cx = pad + state.crop.x * scale;
-    const cy = pad + state.crop.y * scale;
-    const cw = state.crop.w * scale;
-    const ch = state.crop.h * scale;
+    // 5. Dim overlay everywhere OUTSIDE the Target Frame (even-odd mask)
+    ctx.save();
+    ctx.fillStyle = isDark ? 'rgba(2, 6, 23, 0.68)' : 'rgba(15, 23, 42, 0.52)';
+    ctx.beginPath();
+    ctx.rect(0, 0, stageW, stageH);
+    ctx.rect(fx, fy, fw, fh);
+    ctx.fill('evenodd');
+    ctx.restore();
 
-    // 3. Darkened overlay outside crop box (4 strips)
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
-    ctx.fillRect(pad, pad, dispW, Math.max(0, cy - pad)); // top
-    ctx.fillRect(pad, cy + ch, dispW, Math.max(0, pad + dispH - (cy + ch))); // bottom
-    ctx.fillRect(pad, cy, Math.max(0, cx - pad), ch); // left
-    ctx.fillRect(cx + cw, cy, Math.max(0, pad + dispW - (cx + cw)), ch); // right
-
-    // 4. Rule of thirds guide lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    // 6. Subtle rule-of-thirds & center crosshair inside Target Frame
+    ctx.save();
+    ctx.strokeStyle = state.drag.active ? 'rgba(99, 102, 241, 0.35)' : 'rgba(99, 102, 241, 0.16)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(cx + cw / 3, cy);
-    ctx.lineTo(cx + cw / 3, cy + ch);
-    ctx.moveTo(cx + (2 * cw) / 3, cy);
-    ctx.lineTo(cx + (2 * cw) / 3, cy + ch);
-    ctx.moveTo(cx, cy + ch / 3);
-    ctx.lineTo(cx + cw, cy + ch / 3);
-    ctx.moveTo(cx, cy + (2 * ch) / 3);
-    ctx.lineTo(cx + cw, cy + (2 * ch) / 3);
+    ctx.moveTo(fx + fw / 3, fy);
+    ctx.lineTo(fx + fw / 3, fy + fh);
+    ctx.moveTo(fx + (2 * fw) / 3, fy);
+    ctx.lineTo(fx + (2 * fw) / 3, fy + fh);
+    ctx.moveTo(fx, fy + fh / 3);
+    ctx.lineTo(fx + fw, fy + fh / 3);
+    ctx.moveTo(fx, fy + (2 * fh) / 3);
+    ctx.lineTo(fx + fw, fy + (2 * fh) / 3);
     ctx.stroke();
+    ctx.restore();
 
-    // 5. Crisp crop border
+    // 7. Crisp Target Frame Border & Corner L-Brackets
+    ctx.save();
     ctx.strokeStyle = '#6366f1';
     ctx.lineWidth = 2;
-    ctx.strokeRect(cx, cy, cw, ch);
+    ctx.strokeRect(fx, fy, fw, fh);
 
-    // 6. 8 Resize Handles
-    const handles = getHandlePoints(cx, cy, cw, ch);
+    const bLen = Math.min(14, fw * 0.25, fh * 0.25);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    // Top-left
+    ctx.moveTo(fx, fy + bLen);
+    ctx.lineTo(fx, fy);
+    ctx.lineTo(fx + bLen, fy);
+    // Top-right
+    ctx.moveTo(fx + fw - bLen, fy);
+    ctx.lineTo(fx + fw, fy);
+    ctx.lineTo(fx + fw, fy + bLen);
+    // Bottom-right
+    ctx.moveTo(fx + fw, fy + fh - bLen);
+    ctx.lineTo(fx + fw, fy + fh);
+    ctx.lineTo(fx + fw - bLen, fy + fh);
+    // Bottom-left
+    ctx.moveTo(fx + bLen, fy + fh);
+    ctx.lineTo(fx, fy + fh);
+    ctx.lineTo(fx, fy + fh - bLen);
+    ctx.stroke();
+    ctx.restore();
+
+    // 8. Source Image Trim Outline & 4-Edge Pill Handles (Cyan)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(6, 182, 212, 0.85)';
+    ctx.lineWidth = 1.25;
+    ctx.setLineDash([5, 4]);
+    ctx.strokeRect(trimScreenX, trimScreenY, trimScreenW, trimScreenH);
+    ctx.setLineDash([]);
+
+    const handles = getTrimHandlePoints(state.geom);
     for (const h of handles) {
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#4f46e5';
+      // Skip drawing handles far outside canvas viewport
+      if (h.x < -20 || h.x > stageW + 20 || h.y < -20 || h.y > stageH + 20) continue;
+      const active = state.drag.active && state.drag.mode === h.id;
+      const rw = h.horizontal ? 24 : 8;
+      const rh = h.horizontal ? 8 : 24;
+      const rx = h.x - rw / 2;
+      const ry = h.y - rh / 2;
+
+      ctx.fillStyle = active ? '#06b6d4' : '#ffffff';
+      ctx.strokeStyle = '#0891b2';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.rect(h.x - 5, h.y - 5, 10, 10);
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(rx, ry, rw, rh, 4);
+      } else {
+        ctx.rect(rx, ry, rw, rh);
+      }
       ctx.fill();
       ctx.stroke();
     }
-  }
-
-  function getHandlePoints(cx, cy, cw, ch) {
-    return [
-      { id: 'nw', x: cx, y: cy, cursor: 'nwse-resize' },
-      { id: 'n', x: cx + cw / 2, y: cy, cursor: 'ns-resize' },
-      { id: 'ne', x: cx + cw, y: cy, cursor: 'nesw-resize' },
-      { id: 'e', x: cx + cw, y: cy + ch / 2, cursor: 'ew-resize' },
-      { id: 'se', x: cx + cw, y: cy + ch, cursor: 'nwse-resize' },
-      { id: 's', x: cx + cw / 2, y: cy + ch, cursor: 'ns-resize' },
-      { id: 'sw', x: cx, y: cy + ch, cursor: 'nesw-resize' },
-      { id: 'w', x: cx, y: cy + ch / 2, cursor: 'ew-resize' }
-    ];
+    ctx.restore();
   }
 
   function hitTestCanvas(px, py) {
-    const { offsetX, offsetY, scale } = state.view;
-    const cx = offsetX + state.crop.x * scale;
-    const cy = offsetY + state.crop.y * scale;
-    const cw = state.crop.w * scale;
-    const ch = state.crop.h * scale;
-
-    const hitRadius = 14;
-    for (const h of getHandlePoints(cx, cy, cw, ch)) {
-      if (Math.abs(px - h.x) <= hitRadius && Math.abs(py - h.y) <= hitRadius) {
+    const handles = getTrimHandlePoints(state.geom);
+    const hitRadius = 15;
+    for (const h of handles) {
+      const halfW = h.horizontal ? 18 : hitRadius;
+      const halfH = h.horizontal ? hitRadius : 18;
+      if (Math.abs(px - h.x) <= halfW && Math.abs(py - h.y) <= halfH) {
         return { mode: h.id, cursor: h.cursor };
       }
     }
-    if (px >= cx && px <= cx + cw && py >= cy && py <= cy + ch) {
-      return { mode: 'move', cursor: 'move' };
-    }
-    return { mode: 'new', cursor: 'crosshair' };
+    return { mode: 'pan', cursor: 'grab' };
+  }
+
+  function zoomAroundScreenPoint(newZoom, screenX, screenY) {
+    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return;
+    state.maxZoom = computeRequiredMaxZoom();
+    const clampedZoom = Math.max(0.1, Math.min(state.maxZoom, newZoom));
+    if (Math.abs(clampedZoom - state.zoom) < 1e-4) return;
+
+    const g = state.geom;
+    const oldOutScale = g.baseScale * state.zoom;
+    const newOutScale = g.baseScale * clampedZoom;
+
+    const ox = (screenX - g.fx) / Math.max(1e-6, g.frameScale);
+    const oy = (screenY - g.fy) / Math.max(1e-6, g.frameScale);
+
+    const oldCenterOutX = state.outPxW / 2 + state.panX * state.outPxW;
+    const oldCenterOutY = state.outPxH / 2 + state.panY * state.outPxH;
+
+    const wx = (ox - oldCenterOutX) / Math.max(1e-6, oldOutScale);
+    const wy = (oy - oldCenterOutY) / Math.max(1e-6, oldOutScale);
+
+    const newCenterOutX = ox - wx * newOutScale;
+    const newCenterOutY = oy - wy * newOutScale;
+
+    state.zoom = clampedZoom;
+    state.panX = (newCenterOutX - state.outPxW / 2) / state.outPxW;
+    state.panY = (newCenterOutY - state.outPxH / 2) / state.outPxH;
+
+    syncZoomSliderUI();
+    drawEditorCanvas();
+    scheduleEstimateUpdate();
   }
 
   function initCanvasInteraction() {
@@ -716,11 +1007,15 @@
         mode: hit.mode,
         startX: pos.x,
         startY: pos.y,
-        origCrop: { ...state.crop }
+        startPanX: state.panX,
+        startPanY: state.panY,
+        startTrim: { ...state.trim }
       };
+      canvas.style.cursor = hit.mode === 'pan' ? 'grabbing' : hit.cursor;
       try {
         canvas.setPointerCapture(e.pointerId);
       } catch (_) {}
+      drawEditorCanvas();
     });
 
     canvas.addEventListener('pointermove', (e) => {
@@ -733,173 +1028,108 @@
         return;
       }
 
-      const { offsetX, offsetY, scale } = state.view;
-      const maxW = state.workingCanvas.width;
-      const maxH = state.workingCanvas.height;
-      const dx = (pos.x - state.drag.startX) / scale;
-      const dy = (pos.y - state.drag.startY) / scale;
-      const orig = state.drag.origCrop;
+      const g = state.geom;
+      const dxScreen = pos.x - state.drag.startX;
+      const dyScreen = pos.y - state.drag.startY;
       const mode = state.drag.mode;
-      const ratio = state.cropAspectRatio;
-      const minSize = 16;
 
-      if (mode === 'move') {
-        state.crop.x = Math.max(0, Math.min(maxW - orig.w, orig.x + dx));
-        state.crop.y = Math.max(0, Math.min(maxH - orig.h, orig.y + dy));
-      } else if (mode === 'new') {
-        const sx = Math.max(0, Math.min(maxW, (state.drag.startX - offsetX) / scale));
-        const sy = Math.max(0, Math.min(maxH, (state.drag.startY - offsetY) / scale));
-        const ex = Math.max(0, Math.min(maxW, (pos.x - offsetX) / scale));
-        const ey = Math.max(0, Math.min(maxH, (pos.y - offsetY) / scale));
-        let nw = Math.max(minSize, Math.abs(ex - sx));
-        let nh = Math.max(minSize, Math.abs(ey - sy));
-        if (ratio) {
-          nh = nw / ratio;
+      if (mode === 'pan') {
+        state.panX = state.drag.startPanX + dxScreen / Math.max(1, g.fw);
+        state.panY = state.drag.startPanY + dyScreen / Math.max(1, g.fh);
+      } else if (mode && mode.startsWith('trim-')) {
+        const W = state.workingCanvas.width;
+        const H = state.workingCanvas.height;
+        const pxPerSrc = Math.max(1e-6, g.outScale * g.frameScale);
+        const dxSrc = dxScreen / pxPerSrc;
+        const dySrc = dyScreen / pxPerSrc;
+        const st = state.drag.startTrim;
+        const minRemain = 16;
+
+        if (mode === 'trim-n') {
+          state.trim.top = Math.max(0, Math.min(H - st.bottom - minRemain, st.top + dySrc));
+        } else if (mode === 'trim-s') {
+          state.trim.bottom = Math.max(0, Math.min(H - st.top - minRemain, st.bottom - dySrc));
+        } else if (mode === 'trim-w') {
+          state.trim.left = Math.max(0, Math.min(W - st.right - minRemain, st.left + dxSrc));
+        } else if (mode === 'trim-e') {
+          state.trim.right = Math.max(0, Math.min(W - st.left - minRemain, st.right - dxSrc));
         }
-        const nx = ex >= sx ? sx : Math.max(0, sx - nw);
-        const ny = ey >= sy ? sy : Math.max(0, sy - nh);
-        state.crop = { x: nx, y: ny, w: Math.min(nw, maxW - nx), h: Math.min(nh, maxH - ny) };
-      } else {
-        // 8-handle resizing
-        let x1 = orig.x;
-        let y1 = orig.y;
-        let x2 = orig.x + orig.w;
-        let y2 = orig.y + orig.h;
-
-        if (mode.includes('w')) x1 = Math.max(0, Math.min(x2 - minSize, orig.x + dx));
-        if (mode.includes('e')) x2 = Math.min(maxW, Math.max(x1 + minSize, orig.x + orig.w + dx));
-        if (mode.includes('n')) y1 = Math.max(0, Math.min(y2 - minSize, orig.y + dy));
-        if (mode.includes('s')) y2 = Math.min(maxH, Math.max(y1 + minSize, orig.y + orig.h + dy));
-
-        let nw = x2 - x1;
-        let nh = y2 - y1;
-
-        if (ratio) {
-          if (mode === 'n' || mode === 's') {
-            nw = nh * ratio;
-            const midX = (orig.x + orig.x + orig.w) / 2;
-            x1 = Math.max(0, Math.min(maxW - nw, midX - nw / 2));
-            x2 = x1 + nw;
-          } else {
-            nh = nw / ratio;
-            if (mode.includes('n')) {
-              y1 = y2 - nh;
-              if (y1 < 0) {
-                y1 = 0;
-                nh = y2;
-                nw = nh * ratio;
-                if (mode.includes('w')) x1 = x2 - nw;
-                else x2 = x1 + nw;
-              }
-            } else {
-              y2 = y1 + nh;
-              if (y2 > maxH) {
-                y2 = maxH;
-                nh = y2 - y1;
-                nw = nh * ratio;
-                if (mode.includes('w')) x1 = x2 - nw;
-                else x2 = x1 + nw;
-              }
-            }
-          }
-        }
-
-        state.crop = { x: x1, y: y1, w: Math.max(minSize, x2 - x1), h: Math.max(minSize, y2 - y1) };
-        clampCropToWorkingBounds();
+        updateTrimStatusUI();
+        syncZoomSliderUI();
       }
 
       drawEditorCanvas();
-      updateCropInfoLabel();
-      syncOutputSizeFromCrop();
       scheduleEstimateUpdate();
     });
 
     const endDrag = (e) => {
       if (!state.drag.active) return;
       state.drag.active = false;
+      const pos = getCanvasPos(e);
+      const hit = hitTestCanvas(pos.x, pos.y);
+      canvas.style.cursor = hit.cursor;
       try {
         canvas.releasePointerCapture(e.pointerId);
       } catch (_) {}
+      drawEditorCanvas();
     };
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
+
+    // Mouse Wheel Zoom (zoom-to-cursor)
+    canvas.addEventListener('wheel', (e) => {
+      if (!state.workingCanvas) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+      zoomAroundScreenPoint(state.zoom * factor, pos.x, pos.y);
+    }, { passive: false });
 
     window.addEventListener('resize', () => {
       if (state.workingCanvas) drawEditorCanvas();
     });
   }
 
-  function updateCropInfoLabel() {
-    const el = document.getElementById('crop-box-info');
-    if (!el) return;
-    el.textContent = t('cropBoxInfo', {
-      w: Math.round(state.crop.w),
-      h: Math.round(state.crop.h)
+  // ── UI Badges, Inputs, DPI, Background & Presets ──────────
+  function updateFrameTopBadge() {
+    const badge = document.getElementById('frame-top-badge');
+    if (!badge || state.outPxW <= 0 || state.outPxH <= 0) return;
+    const mmW = pxToUnit(state.outPxW, 'mm', state.dpi).toFixed(1);
+    const mmH = pxToUnit(state.outPxH, 'mm', state.dpi).toFixed(1);
+    badge.textContent = t('frameTopBadge', {
+      mmW,
+      mmH,
+      dpi: state.dpi,
+      pxW: state.outPxW,
+      pxH: state.outPxH
     });
   }
 
-  // ── Resize Inputs, Unit Tabs, Fit Mode, DPI, & Presets ────
-  function syncOutputSizeFromCrop() {
-    if (!state.hasCustomTargetSize) {
-      state.outPxW = Math.max(1, Math.round(state.crop.w));
-      state.outPxH = Math.max(1, Math.round(state.crop.h));
-      renderResizeInputs();
-      updatePreviewSummary();
-    } else if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0) {
-      const ratio = state.crop.w / state.crop.h;
-      state.outPxH = Math.max(1, Math.round(state.outPxW / ratio));
-      renderResizeInputs();
-      updatePreviewSummary();
+  function updateTrimStatusUI() {
+    const badge = document.getElementById('trim-status-badge');
+    const btn = document.getElementById('btn-reset-trim');
+    const active = isTrimActive();
+    if (badge) {
+      badge.classList.toggle('hidden', !active);
+      if (active && state.workingCanvas) {
+        const { sw, sh } = getTrimmedSourceRect();
+        badge.textContent = t('trimStatusText', { w: Math.round(sw), h: Math.round(sh) });
+      }
     }
-    // In 'contain' or 'stretch' with custom target size set, preserve user's target dimensions!
+    if (btn) {
+      btn.classList.toggle('hidden', !active);
+    }
   }
 
-  function updateFitModeDesc() {
-    const descEl = document.getElementById('fit-mode-desc');
-    if (!descEl) return;
-    const keyMap = {
-      contain: 'fitContainDesc',
-      lock: 'fitLockDesc',
-      stretch: 'fitStretchDesc'
-    };
-    descEl.textContent = t(keyMap[state.fitMode] || 'fitContainDesc');
-  }
-
-  function setFitModeUI(mode) {
-    state.fitMode = mode === 'lock' || mode === 'stretch' ? mode : 'contain';
-    document.querySelectorAll('.fit-mode-btn').forEach((btn) => {
-      const isSelected = btn.getAttribute('data-fit') === state.fitMode;
-      btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-      btn.className = isSelected
-        ? 'fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all leading-tight'
-        : 'fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all leading-tight';
-    });
-
-    const bgWrap = document.getElementById('contain-bg-wrap');
-    if (bgWrap) {
-      bgWrap.classList.toggle('hidden', state.fitMode !== 'contain');
-    }
-
-    // When switching into 'lock' mode, align height proportionally to current crop ratio without touching crop box
-    if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0 && state.outPxW > 0) {
-      const ratio = state.crop.w / state.crop.h;
-      state.outPxH = Math.max(1, Math.round(state.outPxW / ratio));
-      renderResizeInputs();
-      updatePreviewSummary();
-    }
-
-    updateFitModeDesc();
-    scheduleEstimateUpdate();
-  }
-
-  function setContainBgUI(bg) {
-    state.containBg = bg === 'transparent' ? 'transparent' : 'white';
+  function setFrameBgUI(bg) {
+    state.frameBg = bg === 'transparent' ? 'transparent' : 'white';
     document.querySelectorAll('.contain-bg-btn').forEach((btn) => {
-      const isSelected = btn.getAttribute('data-bg') === state.containBg;
+      const isSelected = btn.getAttribute('data-bg') === state.frameBg;
       btn.className = isSelected
         ? 'contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all'
         : 'contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-all';
     });
+    if (state.workingCanvas) drawEditorCanvas();
     scheduleEstimateUpdate();
   }
 
@@ -941,15 +1171,7 @@
       const mmH = pxToUnit(state.outPxH, 'mm', state.dpi).toFixed(1);
       mmEl.textContent = `${mmW} × ${mmH} mm (@ ${state.dpi} DPI)`;
     }
-  }
-
-  function setAspectButtonUI(activeKey) {
-    document.querySelectorAll('.aspect-btn').forEach((btn) => {
-      const isMatch = btn.getAttribute('data-aspect') === activeKey;
-      btn.className = isMatch
-        ? 'aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer'
-        : 'aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer';
-    });
+    updateFrameTopBadge();
   }
 
   function setUnitTabUI(unit) {
@@ -979,7 +1201,7 @@
         : 'dpi-preset-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer';
     });
 
-    // If user is working in mm/cm mode, keep physical mm/cm constant and recompute actual pixels!
+    // Keep physical mm/cm constant when changing DPI in mm/cm mode
     if (state.unit !== 'px' && state.workingCanvas) {
       const wInput = parseFloat(document.getElementById('input-width')?.value);
       const hInput = parseFloat(document.getElementById('input-height')?.value);
@@ -993,7 +1215,9 @@
       }
     }
 
+    syncZoomSliderUI();
     updatePreviewSummary();
+    if (state.workingCanvas) drawEditorCanvas();
     scheduleEstimateUpdate();
   }
 
@@ -1011,10 +1235,8 @@
     const p = presets[presetKey];
     if (!p) return;
 
-    // Decoupled: NEVER mutate the user's left-side crop selection when applying target size presets!
     state.hasCustomTargetSize = true;
     state.dpi = p.dpi;
-    setDpiUI(p.dpi);
     state.unit = p.unit;
     setUnitTabUI(p.unit);
 
@@ -1023,15 +1245,15 @@
     if (p.h !== null) {
       outH = unitToPx(p.h, p.unit, p.dpi);
     } else {
-      const cropRatio = state.crop.w / Math.max(1, state.crop.h);
-      outH = Math.max(1, Math.round(outW / cropRatio));
+      const { sw, sh } = getTrimmedSourceRect();
+      outH = Math.max(1, Math.round(outW / (sw / Math.max(1, sh))));
     }
 
     state.outPxW = outW;
     state.outPxH = outH;
     renderResizeInputs();
-    updatePreviewSummary();
-    scheduleEstimateUpdate();
+    setDpiUI(p.dpi);
+    applyFitContain(false);
     showToast(t('toastPresetApplied', { name: t(p.labelKey) }));
   }
 
@@ -1055,21 +1277,29 @@
 
   function renderOutputCanvas() {
     if (!state.workingCanvas) return null;
-    const src = state.workingCanvas;
-    const sx = Math.round(state.crop.x);
-    const sy = Math.round(state.crop.y);
-    const sw = Math.max(1, Math.round(state.crop.w));
-    const sh = Math.max(1, Math.round(state.crop.h));
     const targetW = Math.max(1, Math.min(12000, Math.round(state.outPxW)));
     const targetH = Math.max(1, Math.min(12000, Math.round(state.outPxH)));
+    const p = computeOutputPlacement();
 
-    // Step 1: Extract exact cropped region
-    const cropCanvas = document.createElement('canvas');
-    cropCanvas.width = sw;
-    cropCanvas.height = sh;
-    cropCanvas.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
+    const sx = Math.round(p.sx);
+    const sy = Math.round(p.sy);
+    const sw = Math.max(1, Math.round(p.sw));
+    const sh = Math.max(1, Math.round(p.sh));
 
-    // Step 2: Prepare final output canvas
+    // Step 1: Extract exact trimmed source region
+    const trimCanvas = document.createElement('canvas');
+    trimCanvas.width = sw;
+    trimCanvas.height = sh;
+    trimCanvas.getContext('2d').drawImage(state.workingCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+    // Step 2: Multi-step high-quality downscale if target draw size is significantly smaller
+    const drawW = Math.max(1, Math.round(p.trimOutW));
+    const drawH = Math.max(1, Math.round(p.trimOutH));
+    const stepped = (drawW < sw * 0.5 && drawH < sh * 0.5)
+      ? downscaleCanvasMultiStep(trimCanvas, drawW, drawH)
+      : trimCanvas;
+
+    // Step 3: Draw onto final Target Frame output canvas (WYSIWYG exact match!)
     const finalCanvas = document.createElement('canvas');
     finalCanvas.width = targetW;
     finalCanvas.height = targetH;
@@ -1077,27 +1307,23 @@
     fCtx.imageSmoothingEnabled = true;
     fCtx.imageSmoothingQuality = 'high';
 
-    const needsWhiteBg = state.format === 'image/jpeg' || (state.fitMode === 'contain' && state.containBg === 'white');
+    const needsWhiteBg = state.format === 'image/jpeg' || state.frameBg === 'white';
     if (needsWhiteBg) {
       fCtx.fillStyle = '#ffffff';
       fCtx.fillRect(0, 0, targetW, targetH);
     }
 
-    if (state.fitMode === 'contain') {
-      // Fit 100% of cropped region proportionally inside targetW × targetH with centered padding
-      const scale = Math.min(targetW / sw, targetH / sh);
-      const drawW = Math.max(1, Math.round(sw * scale));
-      const drawH = Math.max(1, Math.round(sh * scale));
-      const dx = Math.round((targetW - drawW) / 2);
-      const dy = Math.round((targetH - drawH) / 2);
-
-      const stepped = downscaleCanvasMultiStep(cropCanvas, drawW, drawH);
-      fCtx.drawImage(stepped, 0, 0, stepped.width, stepped.height, dx, dy, drawW, drawH);
-    } else {
-      // 'lock' (already proportional) or 'stretch' (exact fill)
-      const stepped = downscaleCanvasMultiStep(cropCanvas, targetW, targetH);
-      fCtx.drawImage(stepped, 0, 0, stepped.width, stepped.height, 0, 0, targetW, targetH);
-    }
+    fCtx.drawImage(
+      stepped,
+      0,
+      0,
+      stepped.width,
+      stepped.height,
+      p.trimOutX,
+      p.trimOutY,
+      p.trimOutW,
+      p.trimOutH
+    );
 
     return finalCanvas;
   }
@@ -1111,7 +1337,6 @@
     const rawBlob = await new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
     if (!rawBlob) return null;
 
-    // Inject real DPI metadata for PNG (pHYs) and JPEG (JFIF)
     if (mime === 'image/png' || mime === 'image/jpeg') {
       const buf = new Uint8Array(await rawBlob.arrayBuffer());
       const patched = mime === 'image/png' ? injectPngDpi(buf, state.dpi) : injectJpegDpi(buf, state.dpi);
@@ -1176,7 +1401,6 @@
     const btn = document.getElementById('btn-copy-clipboard');
     if (btn) btn.disabled = true;
     try {
-      // Clipboard API universally accepts image/png
       const pngBlob = await buildOutputBlob('image/png');
       await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': pngBlob })]);
       showToast(t('toastCopyOk'));
@@ -1188,16 +1412,66 @@
     }
   }
 
+  function handleFullReset() {
+    if (!state.origImg) return;
+    state.rotation = 0;
+    state.flipH = false;
+    state.flipV = false;
+    state.trim = { top: 0, right: 0, bottom: 0, left: 0 };
+    state.hasCustomTargetSize = false;
+    rebuildWorkingCanvas(true);
+    showToast(t('toastReset'));
+  }
+
+  // ── Toolbar Roving-Tabindex Fallback (when focusgroup is unsupported) ──
+  function initToolbarKeyboardFallback() {
+    const bar = document.getElementById('editor-toolbar');
+    if (!bar || 'focusGroup' in HTMLElement.prototype) return;
+
+    const items = Array.from(bar.querySelectorAll('button'));
+    if (!items.length) return;
+
+    items.forEach((b, i) => {
+      b.tabIndex = i === 0 ? 0 : -1;
+    });
+
+    bar.addEventListener('focusin', ({ target }) => {
+      if (items.includes(target)) {
+        items.forEach((b) => {
+          b.tabIndex = b === target ? 0 : -1;
+        });
+      }
+    });
+
+    bar.addEventListener('keydown', (e) => {
+      const idx = items.indexOf(document.activeElement);
+      if (idx === -1) return;
+      const rtl = getComputedStyle(bar).direction === 'rtl';
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + (rtl ? -1 : 1) + items.length) % items.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx + (rtl ? 1 : -1) + items.length) % items.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = items.length - 1;
+
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        items[nextIdx].focus();
+      }
+    });
+  }
+
   // ── Event Wiring & Initialization ─────────────────────────
   function initApp() {
     updateDarkToggleIcon(document.documentElement.classList.contains('dark'));
     switchLanguage(state.lang);
+    initToolbarKeyboardFallback();
 
     const uploadZone = document.getElementById('upload-zone');
     const fileInput = document.getElementById('image-file-input');
     const selectBtn = document.getElementById('select-image-btn');
     const changeBtn = document.getElementById('btn-change-image');
     const resetBtn = document.getElementById('btn-reset-editor');
+    const toolbarResetBtn = document.getElementById('btn-toolbar-reset');
 
     if (selectBtn && fileInput) {
       selectBtn.addEventListener('click', (e) => {
@@ -1254,74 +1528,86 @@
       }
     });
 
-    // Reset Editor
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (!state.origImg) return;
-        state.rotation = 0;
-        state.flipH = false;
-        state.flipV = false;
-        state.cropAspectKey = 'free';
-        state.cropAspectRatio = null;
-        state.hasCustomTargetSize = false;
-        setAspectButtonUI('free');
-        rebuildWorkingCanvas(true);
-        showToast(t('toastReset'));
-      });
-    }
-
-    // Aspect Ratio Presets
-    const aspectMap = {
-      free: null,
-      '1:1': 1,
-      '4:3': 4 / 3,
-      '16:9': 16 / 9,
-      a4: 1 / Math.SQRT2,
-      hwp: 3 / 2
-    };
-    document.querySelectorAll('.aspect-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-aspect');
-        state.cropAspectKey = key;
-        state.cropAspectRatio = aspectMap[key] || null;
-        setAspectButtonUI(key);
-        if (state.cropAspectRatio && state.workingCanvas) {
-          applyAspectRatioToCrop(state.cropAspectRatio);
-          drawEditorCanvas();
-          updateCropInfoLabel();
-          syncOutputSizeFromCrop();
-          scheduleEstimateUpdate();
-        }
-      });
+    // Global Ctrl+C / Cmd+C Clipboard Copy (when not editing text/inputs)
+    window.addEventListener('keydown', (e) => {
+      if (!state.workingCanvas) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && !e.shiftKey && !e.altKey) {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        const sel = window.getSelection ? window.getSelection().toString() : '';
+        if (sel) return;
+        e.preventDefault();
+        handleCopyClipboard();
+      }
     });
 
-    // Transform buttons
+    // Reset buttons
+    resetBtn?.addEventListener('click', handleFullReset);
+    toolbarResetBtn?.addEventListener('click', handleFullReset);
+
+    // Reset Trim button
+    document.getElementById('btn-reset-trim')?.addEventListener('click', () => {
+      if (!state.workingCanvas) return;
+      state.trim = { top: 0, right: 0, bottom: 0, left: 0 };
+      updateTrimStatusUI();
+      syncZoomSliderUI();
+      drawEditorCanvas();
+      scheduleEstimateUpdate();
+      showToast(t('toastTrimReset'));
+    });
+
+    // Zoom slider & -/+ buttons
+    const zoomSlider = document.getElementById('zoom-slider');
+    if (zoomSlider) {
+      zoomSlider.addEventListener('input', () => {
+        if (!state.workingCanvas) return;
+        const val = parseFloat(zoomSlider.value) || 100;
+        const g = state.geom;
+        zoomAroundScreenPoint(val / 100, g.fx + g.fw / 2, g.fy + g.fh / 2);
+      });
+    }
+    document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
+      if (!state.workingCanvas) return;
+      const g = state.geom;
+      zoomAroundScreenPoint(Math.round((state.zoom - 0.1) * 100) / 100, g.fx + g.fw / 2, g.fy + g.fh / 2);
+    });
+    document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
+      if (!state.workingCanvas) return;
+      const g = state.geom;
+      zoomAroundScreenPoint(Math.round((state.zoom + 0.1) * 100) / 100, g.fx + g.fw / 2, g.fy + g.fh / 2);
+    });
+
+    // Quick Fit & Transform Toolbar Buttons
+    document.getElementById('btn-fit-cover')?.addEventListener('click', () => applyFitCover(true));
+    document.getElementById('btn-fit-contain')?.addEventListener('click', () => applyFitContain(true));
+
     document.getElementById('btn-rotate-left')?.addEventListener('click', () => {
+      if (!state.origImg) return;
       state.rotation = (state.rotation + 270) % 360;
       rebuildWorkingCanvas(true);
     });
     document.getElementById('btn-rotate-right')?.addEventListener('click', () => {
+      if (!state.origImg) return;
       state.rotation = (state.rotation + 90) % 360;
       rebuildWorkingCanvas(true);
     });
     document.getElementById('btn-flip-h')?.addEventListener('click', () => {
+      if (!state.origImg) return;
       state.flipH = !state.flipH;
+      const prevLeft = state.trim.left;
+      state.trim.left = state.trim.right;
+      state.trim.right = prevLeft;
+      state.panX = -state.panX;
       rebuildWorkingCanvas(false);
     });
     document.getElementById('btn-flip-v')?.addEventListener('click', () => {
+      if (!state.origImg) return;
       state.flipV = !state.flipV;
+      const prevTop = state.trim.top;
+      state.trim.top = state.trim.bottom;
+      state.trim.bottom = prevTop;
+      state.panY = -state.panY;
       rebuildWorkingCanvas(false);
-    });
-    document.getElementById('btn-select-full')?.addEventListener('click', () => {
-      if (!state.workingCanvas) return;
-      state.cropAspectKey = 'free';
-      state.cropAspectRatio = null;
-      setAspectButtonUI('free');
-      state.crop = { x: 0, y: 0, w: state.workingCanvas.width, h: state.workingCanvas.height };
-      drawEditorCanvas();
-      updateCropInfoLabel();
-      syncOutputSizeFromCrop();
-      scheduleEstimateUpdate();
     });
 
     // Unit tabs
@@ -1331,19 +1617,14 @@
       });
     });
 
-    // Fit Mode & Contain Background controls
-    document.querySelectorAll('.fit-mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setFitModeUI(btn.getAttribute('data-fit'));
-      });
-    });
+    // Frame margin background buttons
     document.querySelectorAll('.contain-bg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setContainBgUI(btn.getAttribute('data-bg'));
+        setFrameBgUI(btn.getAttribute('data-bg'));
       });
     });
 
-    // Width / Height manual input (Decoupled from left crop box!)
+    // Width / Height manual input -> IMMEDIATELY updates Target Frame on left canvas!
     const wInput = document.getElementById('input-width');
     const hInput = document.getElementById('input-height');
 
@@ -1353,13 +1634,9 @@
         if (!val || val <= 0) return;
         state.hasCustomTargetSize = true;
         state.outPxW = unitToPx(val, state.unit, state.dpi);
-        if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0) {
-          const ratio = state.crop.w / state.crop.h;
-          state.outPxH = Math.max(1, Math.round(state.outPxW / ratio));
-          const hVal = pxToUnit(state.outPxH, state.unit, state.dpi);
-          hInput.value = state.unit === 'px' ? String(Math.round(hVal)) : hVal.toFixed(1);
-        }
+        syncZoomSliderUI();
         updatePreviewSummary();
+        if (state.workingCanvas) drawEditorCanvas();
         scheduleEstimateUpdate();
       });
     }
@@ -1370,13 +1647,9 @@
         if (!val || val <= 0) return;
         state.hasCustomTargetSize = true;
         state.outPxH = unitToPx(val, state.unit, state.dpi);
-        if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0) {
-          const ratio = state.crop.w / state.crop.h;
-          state.outPxW = Math.max(1, Math.round(state.outPxH * ratio));
-          const wVal = pxToUnit(state.outPxW, state.unit, state.dpi);
-          wInput.value = state.unit === 'px' ? String(Math.round(wVal)) : wVal.toFixed(1);
-        }
+        syncZoomSliderUI();
         updatePreviewSummary();
+        if (state.workingCanvas) drawEditorCanvas();
         scheduleEstimateUpdate();
       });
     }
@@ -1413,6 +1686,7 @@
         if (qualityWrap) {
           qualityWrap.classList.toggle('hidden', state.format === 'image/png');
         }
+        if (state.workingCanvas) drawEditorCanvas();
         scheduleEstimateUpdate();
       });
     }
@@ -1449,6 +1723,7 @@
         const isDark = e.newValue !== 'false';
         document.documentElement.classList.toggle('dark', isDark);
         updateDarkToggleIcon(isDark);
+        if (state.workingCanvas) drawEditorCanvas();
       }
     });
 
