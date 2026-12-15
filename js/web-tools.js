@@ -33,6 +33,29 @@ window.restoreDefaultTitle = restoreDefaultTitle;
 // ── Default Web Tools Data (Instant fallback & offline ready) ──
 let webToolsData = [
   {
+    id: "image-crop-resize",
+    nameKo: "이미지 자르기 & 맞춤 리사이즈 (px/mm/cm)",
+    nameEn: "Image Crop & Precision Resize (px/mm/cm · DPI)",
+    targetLang: "ALL",
+    isKrOnly: false,
+    category: "utility",
+    color: "from-emerald-500 via-teal-500 to-cyan-600",
+    iconEmoji: "✂️",
+    isHot: true,
+    isFree: true,
+    isNew: true,
+    badges: ["HOT", "NEW", "무료 도구", "Web Utility"],
+    descKo: "서버 업로드 없이 브라우저에서 이미지를 드래그 자르기(크롭)하고 px·mm·cm 및 300DPI 기준으로 정밀 리사이즈합니다. 한글(HWP) 표·A4·SNS 프리셋, 용량 미리보기, PNG/JPG 변환 및 Ctrl+V 지원.",
+    descEn: "Crop and resize images precisely in px, mm, or cm with 72/150/300 DPI metadata directly in your browser. Includes document/SNS presets, PNG/JPG/WEBP export, and Ctrl+V paste.",
+    tagsKo: ["이미지자르기", "크롭", "리사이즈", "사이즈조절", "mm", "한글", "300DPI", "PNG", "용량최적화"],
+    tagsEn: ["ImageCrop", "Resize", "PrecisionSize", "mm", "300DPI", "PNG", "NoInstall"],
+    ctaTextKo: "바로 사용하기",
+    ctaTextEn: "Use Tool Now",
+    actionType: "link",
+    targetUrl: "/image-crop-resize",
+    deepLink: "/image-crop-resize"
+  },
+  {
     id: "pdf-to-dxf",
     nameKo: "PDF 도면 ➔ CAD(DXF) 변환기",
     nameEn: "PDF Drawing to CAD (DXF) Converter",

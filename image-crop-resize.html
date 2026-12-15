@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이미지 자르기 &amp; 맞춤 리사이즈 (px/mm/cm · 300DPI) - 100% 브라우저 처리 | 일상의도움</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="서버 업로드 없이 100% 브라우저에서 이미지를 자유롭게 자르고 px, mm, cm 및 DPI(72/150/300) 기준으로 정밀 리사이즈하는 무료 무설치 웹 도구입니다. 한글(HWP) 표 삽입, A4 문서, 유튜브·인스타그램 규격 프리셋과 클립보드 복사(Ctrl+V)를 지원합니다." />
+  <meta name="keywords" content="이미지 자르기, 이미지 크롭, 이미지 리사이즈, 사진 크기 조절, mm 리사이즈, cm 리사이즈, 300DPI 변환, 한글 HWP 이미지 크기, A4 이미지 맞춤, PNG 변환, 무설치 이미지 편집, 일상의도움" />
+  <meta name="author" content="일상의도움 (Daily Helper)" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.dailyhelperhub.com/image-crop-resize" />
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="일상의도움 (Daily Helper Hub)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.dailyhelperhub.com/image-crop-resize" />
+  <meta property="og:title" content="이미지 자르기 &amp; 맞춤 리사이즈 (px/mm/cm · 300DPI) - 100% 브라우저 처리" />
+  <meta property="og:description" content="서버 전송 제로! 드래그 자르기, px/mm/cm 정밀 리사이즈, 300DPI 메타데이터 삽입, 한글(HWP)·SNS 프리셋, 원클릭 클립보드 복사까지 브라우저에서 즉시 처리하세요." />
+  <meta property="og:image" content="https://www.dailyhelperhub.com/images/og-image.png" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://www.dailyhelperhub.com/image-crop-resize" />
+  <meta property="twitter:title" content="이미지 자르기 &amp; 맞춤 리사이즈 (px/mm/cm · 300DPI) - 100% 브라우저 처리" />
+  <meta property="twitter:description" content="서버 전송 제로! 드래그 자르기, px/mm/cm 정밀 리사이즈, 300DPI 메타데이터 삽입, 한글(HWP)·SNS 프리셋을 무료로 이용하세요." />
+  <meta property="twitter:image" content="https://www.dailyhelperhub.com/images/og-image.png" />
+
+  <!-- Early Theme & Language Sync to prevent FOUC -->
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('dh_dark');
+        if (savedTheme === 'false') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+        var savedLang = localStorage.getItem('site_lang') || localStorage.getItem('dh_lang') || localStorage.getItem('lang') || localStorage.getItem('selectedLang');
+        if (savedLang && String(savedLang).toLowerCase().trim() === 'en') {
+          document.documentElement.lang = 'en';
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6278124637694502" crossorigin="anonymous"></script>
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { primary: '#6366f1', accent: '#06b6d4' }
+        }
+      }
+    }
+  </script>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "이미지 자르기 & 맞춤 리사이즈 도구 (px/mm/cm · DPI)",
+    "url": "https://www.dailyhelperhub.com/image-crop-resize",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "description": "서버 업로드 없이 브라우저에서 이미지를 자르고 px, mm, cm 및 DPI(72/150/300) 기준으로 화질 손실 없이 정밀 리사이즈하는 무료 웹 도구"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "이미지를 자르거나 리사이즈할 때 서버로 파일이 전송되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 모든 자르기, 회전, 반전, 리사이즈, DPI 메타데이터 기록 및 포맷 변환은 사용자의 웹 브라우저 메모리(HTML5 Canvas) 내에서만 100% 단독 처리됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "mm나 cm 단위로 크기를 지정하면 한글(HWP)이나 워드에 그대로 맞나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 입력한 mm/cm 치수를 선택한 DPI(예: 300DPI) 기준 픽셀로 정밀 환산할 뿐만 아니라, PNG(pHYs) 및 JPG(JFIF) 파일 헤더에 실제 DPI 해상도 메타데이터를 기록하여 한글(HWP)이나 MS Word 삽입 시 물리 크기가 정확히 유지됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "화면 캡처 이미지를 파일 저장 없이 바로 편집할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. Win+Shift+S나 PrintScreen 등으로 캡처한 이미지를 페이지 어디서든 Ctrl+V(Cmd+V)로 붙여넣으면 즉시 에디터에 불러와 자르고 리사이즈한 뒤 다시 클립보드로 복사할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts & Favicon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/css/custom.css?v=3.6" />
+
+  <style>
+    :root {
+      --crop-brand: #4f46e5;
+    }
+    html.dark {
+      --crop-brand: #818cf8;
+    }
+    /* Brand-consistent native form controls with safe contrast */
+    .crop-tool-controls {
+      accent-color: var(--crop-brand);
+    }
+    @supports not (accent-color: auto) {
+      .crop-tool-controls input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+      }
+      .crop-tool-controls input[type="range"]::-webkit-slider-runnable-track {
+        height: 8px;
+        border-radius: 9999px;
+        background: linear-gradient(to right, var(--crop-brand) var(--progress, 90%), #cbd5e1 var(--progress, 90%));
+      }
+      .crop-tool-controls input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--crop-brand);
+        margin-top: -4px;
+        cursor: pointer;
+      }
+    }
+    #crop-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .checkerboard-bg {
+      background-image:
+        linear-gradient(45deg, rgba(148, 163, 184, 0.16) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(148, 163, 184, 0.16) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.16) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.16) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-['Noto_Sans_KR',sans-serif] transition-colors duration-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <a href="/" class="flex items-center gap-2.5 text-slate-900 dark:text-white hover:opacity-90 transition-opacity shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center shadow-md">
+            <span class="text-xl">✂️</span>
+          </div>
+          <span class="font-extrabold text-base sm:text-lg tracking-tight" data-i18n="brand">일상의도움</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-600 hidden sm:inline">/</span>
+        <span class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hidden sm:flex items-center gap-1.5 truncate">
+          <span data-i18n="headerTitle">이미지 자르기 &amp; 맞춤 리사이즈</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Dark / Light Mode Toggle -->
+        <button type="button" id="theme-toggle-btn" onclick="toggleDarkMode()"
+          class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          aria-label="Toggle theme" title="다크/라이트 모드 전환">
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07-.71.71M6.34 17.66l-.71.71m12.73 0-.71-.71M6.34 6.34l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-slate-100 dark:bg-slate-950 p-1 rounded-lg border border-slate-200 dark:border-slate-800">
+          <button type="button" id="lang-btn-ko" onclick="switchLanguage('ko')" class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">KO</button>
+          <button type="button" id="lang-btn-en" onclick="switchLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">EN</button>
+        </div>
+
+        <a href="/#tools" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+          <span>←</span>
+          <span data-i18n="mainHub">메인 허브</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 sm:py-10 flex flex-col gap-7">
+
+    <!-- Hero Title -->
+    <div class="text-center flex flex-col items-center">
+      <div class="flex items-center gap-2 flex-wrap justify-center mb-3">
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm">✨ NEW</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/40 shadow-sm flex items-center gap-1">
+          <span>🔒</span>
+          <span data-i18n="badgeClientSide">100% 브라우저 메모리 처리 (서버 전송 없음)</span>
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-sm" data-i18n="badgeFree">
+          무료 도구
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2" data-i18n="heroTitle">
+        이미지 자르기 &amp; 맞춤 리사이즈
+      </h1>
+      <p class="text-xs sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+        서버 업로드 없이 이미지를 정밀하게 자르고 px·mm·cm 및 DPI(72/150/300) 규격으로 화질 저하 없이 리사이즈하세요. 한글(HWP)·A4 문서·SNS 프리셋 및 Ctrl+V 붙여넣기를 지원합니다.
+      </p>
+    </div>
+
+    <!-- Upload Zone (Shown when no image is loaded) -->
+    <div id="upload-zone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 sm:p-14 text-center bg-white dark:bg-slate-900/60 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all cursor-pointer flex flex-col items-center justify-center gap-4 shadow-sm dark:shadow-none">
+      <input type="file" id="image-file-input" accept="image/jpeg,image/png,image/webp,image/bmp" class="hidden" />
+      <div class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700/50 flex items-center justify-center text-3xl shadow-inner">
+        ✂️
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="dropTitle">
+          편집할 이미지를 끌어다 놓거나 Ctrl+V로 붙여넣으세요
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="dropDesc">
+          JPG, PNG, WEBP, BMP 지원 · 화면 캡처 후 바로 붙여넣기(Ctrl+V) 가능
+        </p>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap justify-center mt-1">
+        <button type="button" id="select-image-btn" class="py-2.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2 cursor-pointer">
+          <span>📁</span>
+          <span data-i18n="selectImageBtn">이미지 파일 선택</span>
+        </button>
+        <span class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-slate-600 dark:text-slate-300" data-i18n="pasteHintPill">
+          📋 Ctrl+V 클립보드 붙여넣기 지원
+        </span>
+      </div>
+    </div>
+
+    <!-- Editor Workspace (Shown when image is loaded) -->
+    <div id="editor-workspace" class="hidden flex flex-col gap-6 crop-tool-controls">
+
+      <!-- Original File Info Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2.5 flex-wrap text-xs">
+          <span class="px-2.5 py-1 rounded-lg font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700/60 truncate max-w-[220px] sm:max-w-[300px]" id="orig-filename">
+            image.png
+          </span>
+          <span class="px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" id="orig-resolution">
+            0 × 0 px
+          </span>
+          <span class="px-2.5 py-1 rounded-lg font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" id="orig-filesize">
+            0 KB
+          </span>
+          <span class="px-2.5 py-1 rounded-lg font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50" id="orig-ratio">
+            1:1
+          </span>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <button type="button" id="btn-reset-editor" class="py-1.5 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="resetBtn">
+            ↺ 초기화
+          </button>
+          <button type="button" id="btn-change-image" class="py-1.5 px-3 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700/60 text-xs font-semibold transition-colors cursor-pointer" data-i18n="changeImageBtn">
+            🔄 다른 이미지 열기
+          </button>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Layout: Left Canvas Editor + Right Precision Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT: Interactive Crop Canvas & Transform Bar (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col gap-3 shadow-md">
+            <!-- Top Toolbar: Aspect Ratio Presets -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="cropRatioLabel">✂️ 자르기 비율 프리셋</span>
+                <span class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-semibold" id="crop-box-info">
+                  선택 영역: 0 × 0 px
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap" id="aspect-preset-group">
+                <button type="button" data-aspect="free" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer" data-i18n="ratioFree">자유 비율</button>
+                <button type="button" data-aspect="1:1" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" data-i18n="ratio1_1">1:1 (정방형)</button>
+                <button type="button" data-aspect="4:3" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">4:3</button>
+                <button type="button" data-aspect="16:9" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">16:9</button>
+                <button type="button" data-aspect="a4" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" data-i18n="ratioA4">A4 비율 (1:1.414)</button>
+                <button type="button" data-aspect="hwp" class="aspect-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" data-i18n="ratioHwp">한글(HWP) 표준 표 칸</button>
+              </div>
+            </div>
+
+            <!-- Interactive Canvas Container -->
+            <div id="canvas-stage" class="relative w-full h-[340px] sm:h-[460px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 checkerboard-bg flex items-center justify-center">
+              <canvas id="crop-canvas" class="block max-w-full max-h-full"></canvas>
+            </div>
+
+            <!-- Transform Controls: Rotate / Flip / Select All -->
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="btn-rotate-left" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="rotateLeftBtn">↺ 90° 좌회전</button>
+                <button type="button" id="btn-rotate-right" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="rotateRightBtn">↻ 90° 우회전</button>
+                <button type="button" id="btn-flip-h" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="flipHBtn">⇄ 좌우 반전</button>
+                <button type="button" id="btn-flip-v" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer" data-i18n="flipVBtn">⇅ 상하 반전</button>
+              </div>
+              <button type="button" id="btn-select-full" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold transition-colors cursor-pointer" data-i18n="selectFullBtn">⛶ 전체 영역</button>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="canvasTip">
+              💡 캔버스 위에서 드래그하여 영역을 이동하거나 8방향 모서리·변 핸들로 정밀하게 조절할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT: Precision Resize (px/mm/cm + DPI) & Export Panel (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+
+          <!-- Unit & DPI Precision Resize Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-md">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5" data-i18n="resizeSectionTitle">
+                📐 단위별 정밀 사이즈 조절
+              </h2>
+              <!-- Aspect Lock Toggle -->
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+                <input type="checkbox" id="lock-aspect-checkbox" checked class="w-4 h-4 rounded cursor-pointer" />
+                <span data-i18n="lockAspectLabel">🔗 비율 잠금</span>
+              </label>
+            </div>
+
+            <!-- Unit Selector Tabs (px / mm / cm) -->
+            <div class="flex flex-col gap-1.5">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="unitLabel">단위 선택</span>
+              <div role="tablist" aria-label="Size Unit" class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <button type="button" role="tab" id="unit-tab-px" aria-selected="true" data-unit="px" class="unit-tab-btn py-2 px-2 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all" data-i18n="unitPx">px (픽셀)</button>
+                <button type="button" role="tab" id="unit-tab-mm" aria-selected="false" data-unit="mm" class="unit-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all" data-i18n="unitMm">mm (밀리미터)</button>
+                <button type="button" role="tab" id="unit-tab-cm" aria-selected="false" data-unit="cm" class="unit-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all" data-i18n="unitCm">cm (센티미터)</button>
+              </div>
+            </div>
+
+            <!-- Width & Height Inputs -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1">
+                <label for="input-width" class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                  <span data-i18n="widthLabel">가로 (Width)</span>
+                  <span class="unit-suffix font-mono text-[11px] text-indigo-600 dark:text-indigo-400">px</span>
+                </label>
+                <input type="number" id="input-width" min="1" step="1" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="input-height" class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                  <span data-i18n="heightLabel">세로 (Height)</span>
+                  <span class="unit-suffix font-mono text-[11px] text-indigo-600 dark:text-indigo-400">px</span>
+                </label>
+                <input type="number" id="input-height" min="1" step="1" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <!-- DPI Resolution Control -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label for="input-dpi" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="dpiLabel">해상도 (DPI)</label>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="dpiHint">mm/cm 입력 시 픽셀 자동 환산</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-dpi="72" class="dpi-preset-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">72 DPI</button>
+                <button type="button" data-dpi="150" class="dpi-preset-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">150 DPI</button>
+                <button type="button" data-dpi="300" class="dpi-preset-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">300 DPI</button>
+                <input type="number" id="input-dpi" value="300" min="36" max="1200" step="1" aria-label="Custom DPI" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 text-xs font-mono font-bold text-center text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <!-- Quick Document & SNS Presets -->
+            <div class="flex flex-col gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="quickPresetsLabel">⚡ 문서 · SNS 빠른 프리셋</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <button type="button" data-preset="hwp-small" class="size-preset-btn text-left px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all cursor-pointer">
+                  <div class="text-xs font-bold text-slate-800 dark:text-slate-200" data-i18n="presetHwpSmall">한글(HWP) 표 소형</div>
+                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">90 × 60 mm @ 300DPI</div>
+                </button>
+                <button type="button" data-preset="hwp-large" class="size-preset-btn text-left px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all cursor-pointer">
+                  <div class="text-xs font-bold text-slate-800 dark:text-slate-200" data-i18n="presetHwpLarge">한글(HWP) 표 대형</div>
+                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">140 × 90 mm @ 300DPI</div>
+                </button>
+                <button type="button" data-preset="a4-width" class="size-preset-btn text-left px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all cursor-pointer">
+                  <div class="text-xs font-bold text-slate-800 dark:text-slate-200" data-i18n="presetA4Width">A4 용지 폭 맞춤</div>
+                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">170 mm @ 300DPI</div>
+                </button>
+                <button type="button" data-preset="youtube" class="size-preset-btn text-left px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all cursor-pointer">
+                  <div class="text-xs font-bold text-slate-800 dark:text-slate-200" data-i18n="presetYoutube">유튜브 썸네일</div>
+                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">1280 × 720 px</div>
+                </button>
+                <button type="button" data-preset="instagram" class="size-preset-btn sm:col-span-2 text-left px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all cursor-pointer flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200" data-i18n="presetInstagram">인스타그램 정방형</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">1080 × 1080 px</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Settings & Action Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-md">
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-3" data-i18n="exportSectionTitle">
+              💾 고화질 내보내기 (Export)
+            </h2>
+
+            <!-- Format Selector -->
+            <div class="flex flex-col gap-1.5">
+              <label for="output-format" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="formatLabel">출력 포맷</label>
+              <select id="output-format" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
+                <option value="image/png" selected data-i18n="formatPng">PNG (무손실 원본 화질 - 도면/문서 추천)</option>
+                <option value="image/jpeg" data-i18n="formatJpg">JPG (용량 최적화, 품질 조절 가능)</option>
+                <option value="image/webp" data-i18n="formatWebp">WEBP (웹 최적화 고압축)</option>
+              </select>
+            </div>
+
+            <!-- Quality Slider (Shown for JPG / WEBP) -->
+            <div id="quality-control-wrap" class="hidden flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <label for="output-quality" class="font-bold text-slate-700 dark:text-slate-300" data-i18n="qualityLabel">압축 품질</label>
+                <span id="quality-value-label" class="font-mono font-bold text-indigo-600 dark:text-indigo-400">92%</span>
+              </div>
+              <input type="range" id="output-quality" min="10" max="100" value="92" class="w-full cursor-pointer" />
+            </div>
+
+            <!-- Output Summary Preview Box -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 flex flex-col gap-1.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400" data-i18n="previewPxLabel">최종 픽셀 규격</span>
+                <span id="preview-final-px" class="font-mono font-bold text-slate-900 dark:text-white">0 × 0 px</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400" data-i18n="previewMmLabel">인쇄/문서 물리 크기</span>
+                <span id="preview-final-mm" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">0 × 0 mm (@ 300 DPI)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400" data-i18n="previewSizeLabel">예상 출력 용량</span>
+                <span id="preview-est-size" class="font-mono font-bold text-indigo-600 dark:text-indigo-400">계산 중...</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-2.5">
+              <button type="button" id="btn-download-image" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>⬇</span>
+                <span data-i18n="downloadBtn">고화질 이미지 다운로드</span>
+              </button>
+              <button type="button" id="btn-copy-clipboard" class="w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>📋</span>
+                <span data-i18n="copyClipboardBtn">클립보드 복사 (한글/워드 바로 붙여넣기)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Security & Technical Notice Card -->
+    <div class="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 flex flex-col gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 shadow-sm dark:shadow-md">
+      <div class="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
+        <span class="text-indigo-500 dark:text-indigo-400">🛡️</span>
+        <span data-i18n="noticeTitle">안내 및 보안 보증</span>
+      </div>
+      <ul class="list-disc list-inside space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+        <li data-i18n="notice1"><strong>100% 브라우저 로컬 처리:</strong> 모든 이미지 자르기, 회전, 리사이즈 및 포맷 변환은 사용자의 기기 브라우저 메모리(HTML5 Canvas) 내에서만 실행되며 외부 서버로 절대 전송되지 않습니다.</li>
+        <li data-i18n="notice2"><strong>고품질 다단계 리샘플링 &amp; DPI 메타데이터:</strong> 축소 시 다단계 고품질 스무딩을 적용해 계단 현상을 방지하고, PNG(pHYs)·JPG(JFIF) 헤더에 실제 DPI 값을 기록하여 한글(HWP)·MS Word 삽입 시 정확한 mm 크기를 유지합니다.</li>
+        <li data-i18n="notice3"><strong>초고속 클립보드 워크플로우:</strong> 화면 캡처 후 Ctrl+V로 즉시 불러오고, 편집 완료 후 [클립보드 복사] 버튼 한 번으로 보고서나 메신저에 바로 붙여넣을 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <!-- SEO Detailed Guide Section -->
+    <section id="seo-detailed-guide" class="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 sm:p-8 flex flex-col gap-6 text-slate-700 dark:text-slate-300 shadow-sm dark:shadow-md">
+      <div class="border-b border-slate-200 dark:border-slate-800/80 pb-4">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 mb-2">
+          ✂️ 실무자용 정밀 이미지 편집 가이드
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          이미지 자르기 &amp; 맞춤 리사이즈 (px / mm / cm · 300DPI) 활용 가이드
+        </h2>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+        <h3 class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-300">1. 한글(HWP)·CAD 도면 삽입에 최적화된 mm/cm + DPI 정밀 변환</h3>
+        <p>
+          보고서나 관공서 공문서, 건축·설계 제안서를 작성할 때 가장 번거로운 작업은 도면이나 현장 사진을 <strong>한글(HWP) 표 칸(예: 90×60mm, 140×90mm)</strong>이나 <strong>A4 본문 폭(170mm)</strong>에 딱 맞게 자르고 크기를 맞추는 일입니다. 본 도구는 <strong>mm / cm 단위 입력과 300DPI 고해상도 환산</strong>을 지원하여, 문서에 삽입했을 때 글씨나 도면 선이 흐려지지 않고 인쇄 시 정확한 물리 치수로 출력됩니다.
+        </p>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+        <h3 class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-300">2. 자주 묻는 질문 (FAQ)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 flex flex-col gap-1.5">
+            <h4 class="text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300">Q. 어떤 포맷으로 저장하는 것이 가장 좋나요?</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
+              도면, 표, 텍스트 캡처 등 선명도가 중요한 문서용 이미지는 무손실 <strong>PNG</strong>를 권장하며, 사진 용량을 줄여야 할 때는 <strong>JPG (품질 85~92%)</strong> 또는 웹용 <strong>WEBP</strong>를 선택하면 효율적입니다.
+            </p>
+          </article>
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 flex flex-col gap-1.5">
+            <h4 class="text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300">Q. 300DPI와 72DPI의 차이는 무엇인가요?</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
+              같은 <code>100mm</code> 폭이라도 72DPI는 <code>283px</code>, 300DPI는 <code>1181px</code>로 렌더링됩니다. 인쇄물·한글(HWP)·PDF 제출 서류는 <strong>300DPI</strong>, 일반 모니터/웹 게시용은 <strong>72~150DPI</strong>가 적합합니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 mt-auto transition-colors">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col items-center gap-2">
+      <div class="flex items-center gap-4 text-slate-600 dark:text-slate-400 flex-wrap justify-center">
+        <a href="/" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerHome">홈 (메인 허브)</a>
+        <span>·</span>
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerAbout">소개</a>
+        <span>·</span>
+        <a href="/privacy" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerPrivacy">개인정보처리방침</a>
+        <span>·</span>
+        <a href="/terms" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerTerms">이용약관</a>
+        <span>·</span>
+        <a href="/contact" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerContact">문의하기</a>
+      </div>
+      <p data-i18n="footerCopyright">© 2026 일상의도움 (Daily Helper). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none"></div>
+
+  <!-- Dedicated Page Script -->
+  <script src="/js/image-crop-resize.js?v=1.0"></script>
+</body>
+</html>
