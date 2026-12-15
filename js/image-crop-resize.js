@@ -26,7 +26,7 @@
       pasteHintPill: '📋 Ctrl+V 클립보드 붙여넣기 지원',
       resetBtn: '↺ 초기화',
       changeImageBtn: '🔄 다른 이미지 열기',
-      cropRatioLabel: '✂️ 자르기 비율 프리셋',
+      cropRatioLabel: '✂️ 1단계 · 자유 영역 자르기 (Crop)',
       cropBoxInfo: '선택 영역: {w} × {h} px',
       ratioFree: '자유 비율',
       ratio1_1: '1:1 (정방형)',
@@ -37,9 +37,19 @@
       flipHBtn: '⇄ 좌우 반전',
       flipVBtn: '⇅ 상하 반전',
       selectFullBtn: '⛶ 전체 영역',
-      canvasTip: '💡 캔버스 위에서 드래그하여 영역을 이동하거나 8방향 모서리·변 핸들로 정밀하게 조절할 수 있습니다.',
-      resizeSectionTitle: '📐 단위별 정밀 사이즈 조절',
-      lockAspectLabel: '🔗 비율 잠금',
+      canvasTip: '💡 캔버스 위에서 드래그하여 불필요한 외부 여백만 자유롭게 잘라내세요. (오른쪽 출력 치수와 독립 동작)',
+      resizeSectionTitle: '📐 2단계 · 출력 치수 맞춤 (Resize)',
+      independentBadge: '자르기 독립',
+      fitModeLabel: '🧩 맞춤 방식 (Fit Mode)',
+      fitContain: '여백 포함 맞춤<br/>(도면 추천)',
+      fitLock: '비율 유지<br/>기준 맞춤',
+      fitStretch: '강제 채움<br/>(Stretch)',
+      fitContainDesc: '잘라낸 도면 전체가 목표 치수 안에 찌그러짐 없이 100% 들어가고, 남는 여백은 배경으로 자동 채워집니다.',
+      fitLockDesc: '가로 또는 세로 한쪽 기준 치수만 입력하면 잘라낸 영역의 원래 비율대로 나머지 한쪽이 자동 계산됩니다.',
+      fitStretchDesc: '잘라낸 영역을 입력한 가로 × 세로 치수에 정확히 꽉 채워 리사이즈합니다.',
+      containBgLabel: '여백 배경색',
+      bgWhite: '흰색 (문서 추천)',
+      bgTransparent: '투명 (PNG)',
       unitLabel: '단위 선택',
       unitPx: 'px (픽셀)',
       unitMm: 'mm (밀리미터)',
@@ -101,7 +111,7 @@
       pasteHintPill: '📋 Ctrl+V Clipboard Paste Ready',
       resetBtn: '↺ Reset',
       changeImageBtn: '🔄 Open Another Image',
-      cropRatioLabel: '✂️ Crop Aspect Presets',
+      cropRatioLabel: '✂️ Step 1 · Freehand Crop',
       cropBoxInfo: 'Selection: {w} × {h} px',
       ratioFree: 'Free',
       ratio1_1: '1:1 (Square)',
@@ -112,9 +122,19 @@
       flipHBtn: '⇄ Flip H',
       flipVBtn: '⇅ Flip V',
       selectFullBtn: '⛶ Select All',
-      canvasTip: '💡 Drag inside the selection to move, or pull any of the 8 edge/corner handles to crop precisely.',
-      resizeSectionTitle: '📐 Precision Resize (px / mm / cm)',
-      lockAspectLabel: '🔗 Lock Ratio',
+      canvasTip: '💡 Drag freely to trim outer margins. Your crop selection stays independent from target output dimensions.',
+      resizeSectionTitle: '📐 Step 2 · Target Output Size',
+      independentBadge: 'Decoupled',
+      fitModeLabel: '🧩 Fit Mode',
+      fitContain: 'Contain + Pad<br/>(CAD / Docs)',
+      fitLock: 'Keep Ratio<br/>(Auto Side)',
+      fitStretch: 'Stretch Fit<br/>(Exact Fill)',
+      fitContainDesc: 'Fits 100% of your cropped image inside the target size without distortion, filling leftover margins with background.',
+      fitLockDesc: 'Enter either width or height and the other side auto-calculates to preserve the cropped aspect ratio.',
+      fitStretchDesc: 'Stretches the cropped region to fill the exact target width × height dimensions.',
+      containBgLabel: 'Margin Fill',
+      bgWhite: 'White (Docs)',
+      bgTransparent: 'Transparent (PNG)',
       unitLabel: 'Dimension Unit',
       unitPx: 'px (Pixels)',
       unitMm: 'mm (Millimeters)',
@@ -200,7 +220,9 @@
     // Output resize config
     unit: 'px', // 'px' | 'mm' | 'cm'
     dpi: 300,
-    lockAspect: true,
+    fitMode: 'contain', // 'contain' | 'lock' | 'stretch'
+    containBg: 'white', // 'white' | 'transparent'
+    hasCustomTargetSize: false,
     outPxW: 0,
     outPxH: 0,
     format: 'image/png',
@@ -316,6 +338,7 @@
     }
 
     updateCropInfoLabel();
+    updateFitModeDesc();
   }
 
   function switchLanguage(lang) {
@@ -460,6 +483,7 @@
         state.flipV = false;
         state.cropAspectKey = 'free';
         state.cropAspectRatio = null;
+        state.hasCustomTargetSize = false;
 
         document.getElementById('upload-zone').classList.add('hidden');
         document.getElementById('editor-workspace').classList.remove('hidden');
@@ -538,27 +562,10 @@
     c.y = Math.max(0, Math.min(maxH - c.h, c.y));
   }
 
-  function applyAspectRatioToCrop(ratio, centerOnCanvas = false) {
+  function applyAspectRatioToCrop(ratio) {
     if (!state.workingCanvas || !ratio || !isFinite(ratio) || ratio <= 0) return;
     const maxW = state.workingCanvas.width;
     const maxH = state.workingCanvas.height;
-
-    if (centerOnCanvas) {
-      let newW = maxW;
-      let newH = newW / ratio;
-      if (newH > maxH) {
-        newH = maxH;
-        newW = newH * ratio;
-      }
-      state.crop = {
-        x: Math.max(0, (maxW - newW) / 2),
-        y: Math.max(0, (maxH - newH) / 2),
-        w: Math.max(10, newW),
-        h: Math.max(10, newH)
-      };
-      return;
-    }
-
     const cx = state.crop.x + state.crop.w / 2;
     const cy = state.crop.y + state.crop.h / 2;
 
@@ -578,16 +585,6 @@
       w: Math.max(10, newW),
       h: Math.max(10, newH)
     };
-  }
-
-  function syncCropBoxFromOutputRatio() {
-    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return;
-    const targetRatio = state.outPxW / state.outPxH;
-    if (!isFinite(targetRatio) || targetRatio <= 0) return;
-
-    applyAspectRatioToCrop(targetRatio, true);
-    drawEditorCanvas();
-    updateCropInfoLabel();
   }
 
   // ── Interactive Crop Canvas Rendering ─────────────────────
@@ -841,12 +838,69 @@
     });
   }
 
-  // ── Resize Inputs, Unit Tabs, DPI, & Presets ──────────────
+  // ── Resize Inputs, Unit Tabs, Fit Mode, DPI, & Presets ────
   function syncOutputSizeFromCrop() {
-    state.outPxW = Math.max(1, Math.round(state.crop.w));
-    state.outPxH = Math.max(1, Math.round(state.crop.h));
-    renderResizeInputs();
-    updatePreviewSummary();
+    if (!state.hasCustomTargetSize) {
+      state.outPxW = Math.max(1, Math.round(state.crop.w));
+      state.outPxH = Math.max(1, Math.round(state.crop.h));
+      renderResizeInputs();
+      updatePreviewSummary();
+    } else if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0) {
+      const ratio = state.crop.w / state.crop.h;
+      state.outPxH = Math.max(1, Math.round(state.outPxW / ratio));
+      renderResizeInputs();
+      updatePreviewSummary();
+    }
+    // In 'contain' or 'stretch' with custom target size set, preserve user's target dimensions!
+  }
+
+  function updateFitModeDesc() {
+    const descEl = document.getElementById('fit-mode-desc');
+    if (!descEl) return;
+    const keyMap = {
+      contain: 'fitContainDesc',
+      lock: 'fitLockDesc',
+      stretch: 'fitStretchDesc'
+    };
+    descEl.textContent = t(keyMap[state.fitMode] || 'fitContainDesc');
+  }
+
+  function setFitModeUI(mode) {
+    state.fitMode = mode === 'lock' || mode === 'stretch' ? mode : 'contain';
+    document.querySelectorAll('.fit-mode-btn').forEach((btn) => {
+      const isSelected = btn.getAttribute('data-fit') === state.fitMode;
+      btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      btn.className = isSelected
+        ? 'fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all leading-tight'
+        : 'fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all leading-tight';
+    });
+
+    const bgWrap = document.getElementById('contain-bg-wrap');
+    if (bgWrap) {
+      bgWrap.classList.toggle('hidden', state.fitMode !== 'contain');
+    }
+
+    // When switching into 'lock' mode, align height proportionally to current crop ratio without touching crop box
+    if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0 && state.outPxW > 0) {
+      const ratio = state.crop.w / state.crop.h;
+      state.outPxH = Math.max(1, Math.round(state.outPxW / ratio));
+      renderResizeInputs();
+      updatePreviewSummary();
+    }
+
+    updateFitModeDesc();
+    scheduleEstimateUpdate();
+  }
+
+  function setContainBgUI(bg) {
+    state.containBg = bg === 'transparent' ? 'transparent' : 'white';
+    document.querySelectorAll('.contain-bg-btn').forEach((btn) => {
+      const isSelected = btn.getAttribute('data-bg') === state.containBg;
+      btn.className = isSelected
+        ? 'contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all'
+        : 'contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-all';
+    });
+    scheduleEstimateUpdate();
   }
 
   function renderResizeInputs() {
@@ -947,25 +1001,18 @@
     if (!state.workingCanvas) return;
 
     const presets = {
-      'hwp-small': { unit: 'mm', dpi: 300, w: 90, h: 60, ratio: 90 / 60, aspectKey: 'hwp', labelKey: 'presetHwpSmall' },
-      'hwp-large': { unit: 'mm', dpi: 300, w: 140, h: 90, ratio: 140 / 90, aspectKey: 'custom', labelKey: 'presetHwpLarge' },
-      'a4-width': { unit: 'mm', dpi: 300, w: 170, h: null, ratio: null, aspectKey: 'free', labelKey: 'presetA4Width' },
-      youtube: { unit: 'px', dpi: 72, w: 1280, h: 720, ratio: 16 / 9, aspectKey: '16:9', labelKey: 'presetYoutube' },
-      instagram: { unit: 'px', dpi: 72, w: 1080, h: 1080, ratio: 1, aspectKey: '1:1', labelKey: 'presetInstagram' }
+      'hwp-small': { unit: 'mm', dpi: 300, w: 90, h: 60, labelKey: 'presetHwpSmall' },
+      'hwp-large': { unit: 'mm', dpi: 300, w: 140, h: 90, labelKey: 'presetHwpLarge' },
+      'a4-width': { unit: 'mm', dpi: 300, w: 170, h: null, labelKey: 'presetA4Width' },
+      youtube: { unit: 'px', dpi: 72, w: 1280, h: 720, labelKey: 'presetYoutube' },
+      instagram: { unit: 'px', dpi: 72, w: 1080, h: 1080, labelKey: 'presetInstagram' }
     };
 
     const p = presets[presetKey];
     if (!p) return;
 
-    state.cropAspectKey = p.aspectKey;
-    state.cropAspectRatio = p.ratio;
-    setAspectButtonUI(p.aspectKey);
-    if (p.ratio) {
-      applyAspectRatioToCrop(p.ratio, true);
-      drawEditorCanvas();
-      updateCropInfoLabel();
-    }
-
+    // Decoupled: NEVER mutate the user's left-side crop selection when applying target size presets!
+    state.hasCustomTargetSize = true;
     state.dpi = p.dpi;
     setDpiUI(p.dpi);
     state.unit = p.unit;
@@ -989,24 +1036,8 @@
   }
 
   // ── High-Quality Multi-Step Canvas Resampling & Export ────
-  function renderOutputCanvas() {
-    if (!state.workingCanvas) return null;
-    const src = state.workingCanvas;
-    const sx = Math.round(state.crop.x);
-    const sy = Math.round(state.crop.y);
-    const sw = Math.max(1, Math.round(state.crop.w));
-    const sh = Math.max(1, Math.round(state.crop.h));
-    const targetW = Math.max(1, Math.min(12000, Math.round(state.outPxW)));
-    const targetH = Math.max(1, Math.min(12000, Math.round(state.outPxH)));
-
-    // Step 1: Extract exact cropped region
-    let curCanvas = document.createElement('canvas');
-    curCanvas.width = sw;
-    curCanvas.height = sh;
-    let curCtx = curCanvas.getContext('2d');
-    curCtx.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
-
-    // Step 2: Multi-step downscaling (halving steps) to avoid aliasing / staircasing
+  function downscaleCanvasMultiStep(sourceCanvas, targetW, targetH) {
+    let curCanvas = sourceCanvas;
     while (curCanvas.width * 0.5 > targetW && curCanvas.height * 0.5 > targetH) {
       const nextW = Math.max(targetW, Math.round(curCanvas.width * 0.5));
       const nextH = Math.max(targetH, Math.round(curCanvas.height * 0.5));
@@ -1019,19 +1050,55 @@
       nextCtx.drawImage(curCanvas, 0, 0, curCanvas.width, curCanvas.height, 0, 0, nextW, nextH);
       curCanvas = nextCanvas;
     }
+    return curCanvas;
+  }
 
-    // Step 3: Final exact resize
+  function renderOutputCanvas() {
+    if (!state.workingCanvas) return null;
+    const src = state.workingCanvas;
+    const sx = Math.round(state.crop.x);
+    const sy = Math.round(state.crop.y);
+    const sw = Math.max(1, Math.round(state.crop.w));
+    const sh = Math.max(1, Math.round(state.crop.h));
+    const targetW = Math.max(1, Math.min(12000, Math.round(state.outPxW)));
+    const targetH = Math.max(1, Math.min(12000, Math.round(state.outPxH)));
+
+    // Step 1: Extract exact cropped region
+    const cropCanvas = document.createElement('canvas');
+    cropCanvas.width = sw;
+    cropCanvas.height = sh;
+    cropCanvas.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
+
+    // Step 2: Prepare final output canvas
     const finalCanvas = document.createElement('canvas');
     finalCanvas.width = targetW;
     finalCanvas.height = targetH;
     const fCtx = finalCanvas.getContext('2d');
-    if (state.format === 'image/jpeg') {
+    fCtx.imageSmoothingEnabled = true;
+    fCtx.imageSmoothingQuality = 'high';
+
+    const needsWhiteBg = state.format === 'image/jpeg' || (state.fitMode === 'contain' && state.containBg === 'white');
+    if (needsWhiteBg) {
       fCtx.fillStyle = '#ffffff';
       fCtx.fillRect(0, 0, targetW, targetH);
     }
-    fCtx.imageSmoothingEnabled = true;
-    fCtx.imageSmoothingQuality = 'high';
-    fCtx.drawImage(curCanvas, 0, 0, curCanvas.width, curCanvas.height, 0, 0, targetW, targetH);
+
+    if (state.fitMode === 'contain') {
+      // Fit 100% of cropped region proportionally inside targetW × targetH with centered padding
+      const scale = Math.min(targetW / sw, targetH / sh);
+      const drawW = Math.max(1, Math.round(sw * scale));
+      const drawH = Math.max(1, Math.round(sh * scale));
+      const dx = Math.round((targetW - drawW) / 2);
+      const dy = Math.round((targetH - drawH) / 2);
+
+      const stepped = downscaleCanvasMultiStep(cropCanvas, drawW, drawH);
+      fCtx.drawImage(stepped, 0, 0, stepped.width, stepped.height, dx, dy, drawW, drawH);
+    } else {
+      // 'lock' (already proportional) or 'stretch' (exact fill)
+      const stepped = downscaleCanvasMultiStep(cropCanvas, targetW, targetH);
+      fCtx.drawImage(stepped, 0, 0, stepped.width, stepped.height, 0, 0, targetW, targetH);
+    }
+
     return finalCanvas;
   }
 
@@ -1196,6 +1263,7 @@
         state.flipV = false;
         state.cropAspectKey = 'free';
         state.cropAspectRatio = null;
+        state.hasCustomTargetSize = false;
         setAspectButtonUI('free');
         rebuildWorkingCanvas(true);
         showToast(t('toastReset'));
@@ -1263,30 +1331,33 @@
       });
     });
 
-    // Width / Height manual input
+    // Fit Mode & Contain Background controls
+    document.querySelectorAll('.fit-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setFitModeUI(btn.getAttribute('data-fit'));
+      });
+    });
+    document.querySelectorAll('.contain-bg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setContainBgUI(btn.getAttribute('data-bg'));
+      });
+    });
+
+    // Width / Height manual input (Decoupled from left crop box!)
     const wInput = document.getElementById('input-width');
     const hInput = document.getElementById('input-height');
-    const lockCheckbox = document.getElementById('lock-aspect-checkbox');
-
-    if (lockCheckbox) {
-      lockCheckbox.addEventListener('change', () => {
-        state.lockAspect = lockCheckbox.checked;
-      });
-    }
 
     if (wInput) {
       wInput.addEventListener('input', () => {
         const val = parseFloat(wInput.value);
         if (!val || val <= 0) return;
+        state.hasCustomTargetSize = true;
         state.outPxW = unitToPx(val, state.unit, state.dpi);
-        if (state.lockAspect && state.crop.w > 0 && state.crop.h > 0) {
+        if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0) {
           const ratio = state.crop.w / state.crop.h;
           state.outPxH = Math.max(1, Math.round(state.outPxW / ratio));
           const hVal = pxToUnit(state.outPxH, state.unit, state.dpi);
           hInput.value = state.unit === 'px' ? String(Math.round(hVal)) : hVal.toFixed(1);
-        } else {
-          // Sync left crop box ratio to match manually entered Width : Height (prevents stretching)
-          syncCropBoxFromOutputRatio();
         }
         updatePreviewSummary();
         scheduleEstimateUpdate();
@@ -1297,15 +1368,13 @@
       hInput.addEventListener('input', () => {
         const val = parseFloat(hInput.value);
         if (!val || val <= 0) return;
+        state.hasCustomTargetSize = true;
         state.outPxH = unitToPx(val, state.unit, state.dpi);
-        if (state.lockAspect && state.crop.w > 0 && state.crop.h > 0) {
+        if (state.fitMode === 'lock' && state.crop.w > 0 && state.crop.h > 0) {
           const ratio = state.crop.w / state.crop.h;
           state.outPxW = Math.max(1, Math.round(state.outPxH * ratio));
           const wVal = pxToUnit(state.outPxW, state.unit, state.dpi);
           wInput.value = state.unit === 'px' ? String(Math.round(wVal)) : wVal.toFixed(1);
-        } else {
-          // Sync left crop box ratio to match manually entered Width : Height (prevents stretching)
-          syncCropBoxFromOutputRatio();
         }
         updatePreviewSummary();
         scheduleEstimateUpdate();

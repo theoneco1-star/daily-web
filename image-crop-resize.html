@@ -347,13 +347,33 @@
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-md">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5" data-i18n="resizeSectionTitle">
-                📐 단위별 정밀 사이즈 조절
+                📐 2단계 · 출력 치수 맞춤 (Resize)
               </h2>
-              <!-- Aspect Lock Toggle -->
-              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
-                <input type="checkbox" id="lock-aspect-checkbox" checked class="w-4 h-4 rounded cursor-pointer" />
-                <span data-i18n="lockAspectLabel">🔗 비율 잠금</span>
-              </label>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" data-i18n="independentBadge">
+                자르기 독립
+              </span>
+            </div>
+
+            <!-- Fit Mode Selector (Contain / Lock / Stretch) -->
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="fitModeLabel">🧩 맞춤 방식 (Fit Mode)</span>
+              <div role="radiogroup" aria-label="Fit Mode" class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <button type="button" role="radio" aria-checked="true" data-fit="contain" class="fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all leading-tight" data-i18n="fitContain">여백 포함 맞춤<br/>(도면 추천)</button>
+                <button type="button" role="radio" aria-checked="false" data-fit="lock" class="fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all leading-tight" data-i18n="fitLock">비율 유지<br/>기준 맞춤</button>
+                <button type="button" role="radio" aria-checked="false" data-fit="stretch" class="fit-mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all leading-tight" data-i18n="fitStretch">강제 채움<br/>(Stretch)</button>
+              </div>
+              <p id="fit-mode-desc" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="fitContainDesc">
+                잘라낸 도면 전체가 목표 치수 안에 찌그러짐 없이 100% 들어가고, 남는 여백은 배경으로 자동 채워집니다.
+              </p>
+
+              <!-- Padding Background Option (Visible only in Contain mode) -->
+              <div id="contain-bg-wrap" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300" data-i18n="containBgLabel">여백 배경색</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-bg="white" class="contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-all" data-i18n="bgWhite">흰색 (문서 추천)</button>
+                  <button type="button" data-bg="transparent" class="contain-bg-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-all" data-i18n="bgTransparent">투명 (PNG)</button>
+                </div>
+              </div>
             </div>
 
             <!-- Unit Selector Tabs (px / mm / cm) -->
@@ -559,6 +579,6 @@
   <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none"></div>
 
   <!-- Dedicated Page Script -->
-  <script src="/js/image-crop-resize.js?v=1.1"></script>
+  <script src="/js/image-crop-resize.js?v=1.2"></script>
 </body>
 </html>
