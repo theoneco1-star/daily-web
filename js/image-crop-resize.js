@@ -538,10 +538,27 @@
     c.y = Math.max(0, Math.min(maxH - c.h, c.y));
   }
 
-  function applyAspectRatioToCrop(ratio) {
-    if (!state.workingCanvas || !ratio) return;
+  function applyAspectRatioToCrop(ratio, centerOnCanvas = false) {
+    if (!state.workingCanvas || !ratio || !isFinite(ratio) || ratio <= 0) return;
     const maxW = state.workingCanvas.width;
     const maxH = state.workingCanvas.height;
+
+    if (centerOnCanvas) {
+      let newW = maxW;
+      let newH = newW / ratio;
+      if (newH > maxH) {
+        newH = maxH;
+        newW = newH * ratio;
+      }
+      state.crop = {
+        x: Math.max(0, (maxW - newW) / 2),
+        y: Math.max(0, (maxH - newH) / 2),
+        w: Math.max(10, newW),
+        h: Math.max(10, newH)
+      };
+      return;
+    }
+
     const cx = state.crop.x + state.crop.w / 2;
     const cy = state.crop.y + state.crop.h / 2;
 
@@ -561,6 +578,16 @@
       w: Math.max(10, newW),
       h: Math.max(10, newH)
     };
+  }
+
+  function syncCropBoxFromOutputRatio() {
+    if (!state.workingCanvas || state.outPxW <= 0 || state.outPxH <= 0) return;
+    const targetRatio = state.outPxW / state.outPxH;
+    if (!isFinite(targetRatio) || targetRatio <= 0) return;
+
+    applyAspectRatioToCrop(targetRatio, true);
+    drawEditorCanvas();
+    updateCropInfoLabel();
   }
 
   // ── Interactive Crop Canvas Rendering ─────────────────────
@@ -934,7 +961,7 @@
     state.cropAspectRatio = p.ratio;
     setAspectButtonUI(p.aspectKey);
     if (p.ratio) {
-      applyAspectRatioToCrop(p.ratio);
+      applyAspectRatioToCrop(p.ratio, true);
       drawEditorCanvas();
       updateCropInfoLabel();
     }
@@ -1257,6 +1284,9 @@
           state.outPxH = Math.max(1, Math.round(state.outPxW / ratio));
           const hVal = pxToUnit(state.outPxH, state.unit, state.dpi);
           hInput.value = state.unit === 'px' ? String(Math.round(hVal)) : hVal.toFixed(1);
+        } else {
+          // Sync left crop box ratio to match manually entered Width : Height (prevents stretching)
+          syncCropBoxFromOutputRatio();
         }
         updatePreviewSummary();
         scheduleEstimateUpdate();
@@ -1273,6 +1303,9 @@
           state.outPxW = Math.max(1, Math.round(state.outPxH * ratio));
           const wVal = pxToUnit(state.outPxW, state.unit, state.dpi);
           wInput.value = state.unit === 'px' ? String(Math.round(wVal)) : wVal.toFixed(1);
+        } else {
+          // Sync left crop box ratio to match manually entered Width : Height (prevents stretching)
+          syncCropBoxFromOutputRatio();
         }
         updatePreviewSummary();
         scheduleEstimateUpdate();
