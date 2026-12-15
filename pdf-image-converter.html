@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF 이미지 변환기(JPG/PNG 일괄 변환 및 병합) - 100% 브라우저 처리</title>
+  <title>PDF 이미지 변환기 · PDF 합치기(병합·이미지 묶기·분리) - 100% 브라우저 처리</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="서버 전송 없이 100% 브라우저 메모리에서 여러 JPG·PNG 사진을 하나의 고화질 PDF로 병합하거나, 다중 페이지 PDF 문서를 고해상도 이미지(ZIP)로 일괄 변환하는 무료 무설치 웹 도구입니다." />
-  <meta name="keywords" content="PDF 이미지 변환기, PDF JPG 변환, PDF PNG 변환, 이미지 PDF 병합, 사진 PDF 묶기, PDF 페이지 분리, 무설치 PDF 변환, 보안 PDF 변환기, 일상의도움" />
+  <meta name="description" content="서버 전송 없이 100% 브라우저 메모리에서 여러 PDF 파일을 하나로 병합하거나, JPG·PNG 사진을 PDF로 묶고, 다중 페이지 PDF 문서를 고해상도 이미지(ZIP)로 일괄 변환하는 무료 무설치 웹 도구입니다." />
+  <meta name="keywords" content="PDF 합치기, PDF 병합, 여러 PDF 하나로 묶기, PDF 이미지 변환기, PDF JPG 변환, PDF PNG 변환, 이미지 PDF 병합, 사진 PDF 묶기, PDF 페이지 분리, 무설치 PDF 변환, 보안 PDF 변환기, 일상의도움" />
   <meta name="author" content="일상의도움 (Daily Helper)" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.dailyhelperhub.com/pdf-image-converter" />
@@ -18,21 +18,28 @@
   <meta property="og:site_name" content="일상의도움 (Daily Helper Hub)" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.dailyhelperhub.com/pdf-image-converter" />
-  <meta property="og:title" content="PDF 이미지 변환기(JPG/PNG 일괄 변환 및 병합) - 100% 브라우저 처리" />
-  <meta property="og:description" content="서버 업로드 제로! 여러 이미지를 PDF로 묶거나 다중 페이지 PDF를 고화질 JPG/PNG(ZIP)로 즉시 일괄 변환하세요." />
+  <meta property="og:title" content="PDF 이미지 변환기 · PDF 합치기(병합·이미지 묶기·분리) - 100% 브라우저 처리" />
+  <meta property="og:description" content="서버 업로드 제로! 여러 PDF 파일을 하나로 병합하거나, 이미지를 PDF로 묶고 다중 페이지 PDF를 고화질 JPG/PNG(ZIP)로 즉시 일괄 변환하세요." />
   <meta property="og:image" content="https://www.dailyhelperhub.com/images/og-image.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://www.dailyhelperhub.com/pdf-image-converter" />
-  <meta property="twitter:title" content="PDF 이미지 변환기(JPG/PNG 일괄 변환 및 병합) - 100% 브라우저 처리" />
-  <meta property="twitter:description" content="서버 업로드 제로! 여러 이미지를 PDF로 묶거나 다중 페이지 PDF를 고화질 JPG/PNG(ZIP)로 즉시 일괄 변환하세요." />
+  <meta property="twitter:title" content="PDF 이미지 변환기 · PDF 합치기(병합·이미지 묶기·분리) - 100% 브라우저 처리" />
+  <meta property="twitter:description" content="서버 업로드 제로! 여러 PDF 파일을 하나로 병합하거나, 이미지를 PDF로 묶고 다중 페이지 PDF를 고화질 JPG/PNG(ZIP)로 즉시 일괄 변환하세요." />
   <meta property="twitter:image" content="https://www.dailyhelperhub.com/images/og-image.png" />
 
-  <!-- Early Language Sync to prevent FOUC -->
+  <!-- Early Theme & Language Sync to prevent FOUC -->
+  <meta name="color-scheme" content="light dark" />
   <script>
     (function () {
       try {
+        var savedTheme = localStorage.getItem('dh_dark');
+        if (savedTheme === 'false') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
         var saved = localStorage.getItem('site_lang') || localStorage.getItem('dh_lang') || localStorage.getItem('lang') || localStorage.getItem('selectedLang');
         if (saved && String(saved).toLowerCase().trim() === 'en') {
           document.documentElement.lang = 'en';
@@ -98,6 +105,14 @@
           "@type": "Answer",
           "text": "네, 브라우저 네이티브 캔버스 엔진을 통해 JPG, PNG, WebP, BMP, GIF 등 대부분의 이미지 포맷을 자동으로 표준화하여 깨짐 없는 단일 PDF 문서로 깔끔하게 병합해 드립니다."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "여러 개의 PDF 파일을 하나로 합칠 때 화질이나 벡터 데이터가 손실되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. pdf-lib 엔진으로 원본 PDF 페이지를 그대로 복사하여 병합하므로 텍스트 선택 가능 상태, 도면 벡터 선, 해상도가 100% 무손실로 유지됩니다."
+        }
       }
     ]
   }
@@ -113,31 +128,66 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/css/custom.css?v=3.6" />
+  <style>
+    /* Accessible non-color active tab underline (WCAG 1.4.1 & forced-colors safe) */
+    [role="tablist"] {
+      scrollbar-width: none;
+    }
+    [role="tablist"]::-webkit-scrollbar {
+      display: none;
+    }
+    [role="tab"] {
+      position: relative;
+      flex: none;
+    }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.75rem 0.25rem;
+      border-block-end: 3px solid currentColor;
+      border-radius: 9999px;
+      opacity: 0.9;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-['Noto_Sans_KR',sans-serif]">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-['Noto_Sans_KR',sans-serif] transition-colors duration-200">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5 text-white hover:opacity-90 transition-opacity">
+        <a href="/" class="flex items-center gap-2.5 text-slate-900 dark:text-white hover:opacity-90 transition-opacity">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-md">
             <span class="text-xl">🔄</span>
           </div>
           <span class="font-extrabold text-lg tracking-tight" data-i18n="brand">일상의도움</span>
         </a>
-        <span class="text-slate-600">/</span>
-        <span class="text-xs sm:text-sm font-semibold text-indigo-400 flex items-center gap-1.5">
+        <span class="text-slate-300 dark:text-slate-600">/</span>
+        <span class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
           <span>📑</span>
-          <span data-i18n="heroTitle">PDF ↔ 이미지 변환기</span>
+          <span data-i18n="heroTitle">PDF ↔ 이미지 변환기 · 병합</span>
         </span>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Dark / Light Mode Toggle -->
+        <button type="button" id="theme-toggle-btn" onclick="toggleDarkMode()"
+          class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          aria-label="Toggle theme" title="다크/라이트 모드 전환">
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07-.71.71M6.34 17.66l-.71.71m12.73 0-.71-.71M6.34 6.34l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
         <!-- Language Switcher -->
-        <div class="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-950 p-1 rounded-lg border border-slate-200 dark:border-slate-800">
           <button type="button" id="lang-btn-ko" onclick="typeof switchLanguage === 'function' ? switchLanguage('ko') : (typeof setLanguage === 'function' && setLanguage('ko'))" class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">KO</button>
-          <button type="button" id="lang-btn-en" onclick="typeof switchLanguage === 'function' ? switchLanguage('en') : (typeof setLanguage === 'function' && setLanguage('en'))" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer">EN</button>
+          <button type="button" id="lang-btn-en" onclick="typeof switchLanguage === 'function' ? switchLanguage('en') : (typeof setLanguage === 'function' && setLanguage('en'))" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">EN</button>
         </div>
         <script>
           (function () {
@@ -147,7 +197,7 @@
                 var bKo = document.getElementById('lang-btn-ko');
                 var bEn = document.getElementById('lang-btn-en');
                 if (bKo && bEn) {
-                  bKo.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer';
+                  bKo.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer';
                   bEn.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer';
                 }
               }
@@ -155,7 +205,7 @@
           })();
         </script>
 
-        <a href="/#tools" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+        <a href="/#tools" class="px-3.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
           <span>←</span>
           <span data-i18n="mainHub">메인 허브</span>
         </a>
@@ -170,46 +220,49 @@
     <div class="text-center flex flex-col items-center">
       <div class="flex items-center gap-2 flex-wrap justify-center mb-3">
         <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm">✨ NEW</span>
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-950 text-indigo-300 border border-indigo-500/40 shadow-sm flex items-center gap-1">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/40 shadow-sm flex items-center gap-1">
           <span>🔒</span>
           <span data-i18n="badgeClientSide">100% 브라우저 메모리 처리 (서버 전송 없음)</span>
         </span>
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 shadow-sm" data-i18n="badgeFree">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-sm" data-i18n="badgeFree">
           무료 도구
         </span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-3" data-i18n="heroTitle">
-        PDF ↔ 이미지 변환기
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2 sm:mb-3" data-i18n="heroTitle">
+        PDF ↔ 이미지 변환기 · 병합
       </h1>
-      <p class="text-xs sm:text-base text-slate-400 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
-        서버 업로드 없이 브라우저에서 여러 이미지를 하나의 PDF로 묶거나, 다중 페이지 PDF를 고해상도 이미지(ZIP)로 즉시 분리·변환합니다.
+      <p class="text-xs sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+        서버 업로드 없이 브라우저에서 여러 이미지를 하나의 PDF로 묶거나, 다중 페이지 PDF를 고해상도 이미지(ZIP)로 분리하고, 여러 PDF 파일을 하나로 무손실 병합합니다.
       </p>
     </div>
 
     <!-- Mode Selector Tabs -->
-    <div class="flex items-center gap-2 p-1.5 bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full mx-auto shadow-inner">
-      <button type="button" id="tab-btn-img-to-pdf" onclick="switchTab('img-to-pdf')" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
+    <div role="tablist" aria-label="PDF 변환 및 병합 모드" class="flex items-center gap-2 p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full mx-auto shadow-sm dark:shadow-inner overflow-x-auto scroll-smooth">
+      <button type="button" role="tab" id="tab-btn-img-to-pdf" aria-selected="true" onclick="switchTab('img-to-pdf')" class="sm:flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm md:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 cursor-pointer">
         <span data-i18n="tabImgToPdf">📷 이미지 여러 장 → 단일 PDF 묶기</span>
       </button>
-      <button type="button" id="tab-btn-pdf-to-img" onclick="switchTab('pdf-to-img')" class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800">
+      <button type="button" role="tab" id="tab-btn-pdf-to-img" aria-selected="false" onclick="switchTab('pdf-to-img')" class="sm:flex-1 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm md:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-800 cursor-pointer">
         <span data-i18n="tabPdfToImg">📄 PDF 문서 → 개별 이미지 분리</span>
+      </button>
+      <button type="button" role="tab" id="tab-btn-merge-pdf" aria-selected="false" onclick="switchTab('merge-pdf')" class="sm:flex-1 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm md:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-800 cursor-pointer">
+        <span data-i18n="tabMergePdf">📑 여러 PDF → 단일 PDF 병합</span>
       </button>
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════ -->
     <!-- PANEL 1: IMAGE TO SINGLE PDF (이미지 여러 장 -> 단일 PDF 묶음) -->
     <!-- ══════════════════════════════════════════════════════════════ -->
-    <div id="panel-img-to-pdf" class="flex flex-col gap-6">
+    <div id="panel-img-to-pdf" role="tabpanel" aria-labelledby="tab-btn-img-to-pdf" class="flex flex-col gap-6">
 
       <!-- Upload Zone (Shown when 0 images) -->
-      <div id="img-dropzone" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-2xl p-8 sm:p-14 text-center bg-slate-900/60 hover:bg-indigo-950/20 transition-all cursor-pointer flex flex-col items-center justify-center gap-4">
+      <div id="img-dropzone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 sm:p-14 text-center bg-white dark:bg-slate-900/60 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20 transition-all cursor-pointer flex flex-col items-center justify-center gap-4 shadow-sm dark:shadow-none">
         <input type="file" id="img-file-input" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" class="hidden" />
-        <div class="w-16 h-16 rounded-2xl bg-indigo-900/40 border border-indigo-700/50 flex items-center justify-center text-3xl shadow-inner">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-900/40 border border-indigo-200 dark:border-indigo-700/50 flex items-center justify-center text-3xl shadow-inner">
           📷
         </div>
         <div class="flex flex-col gap-1">
-          <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="dropImgTitle">이미지 파일들을 여기에 끌어다 놓으세요</h3>
-          <p class="text-xs sm:text-sm text-slate-400" data-i18n="dropImgDesc">또는 클릭하여 파일을 선택하세요 (JPG, PNG, WEBP, GIF, BMP 등 다중 선택 가능)</p>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="dropImgTitle">이미지 파일들을 여기에 끌어다 놓으세요</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="dropImgDesc">또는 클릭하여 파일을 선택하세요 (JPG, PNG, WEBP, GIF, BMP 등 다중 선택 가능)</p>
         </div>
         <button type="button" id="img-select-btn" class="mt-2 py-2.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2 cursor-pointer">
           <span>📁</span>
@@ -221,22 +274,22 @@
       <div id="img-content-area" class="hidden flex flex-col gap-6">
         
         <!-- Options & Action Bar -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-md dark:shadow-xl">
           
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div class="flex items-center gap-2 flex-wrap">
-              <span id="img-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-700/60 font-mono">
+              <span id="img-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700/60 font-mono">
                 선택된 이미지: 0개
               </span>
-              <span class="text-xs text-slate-400" data-i18n="dragHint">
+              <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="dragHint">
                 💡 마우스로 드래그하여 페이지 순서를 변경할 수 있습니다.
               </span>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" id="img-add-more-btn" class="py-1.5 px-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
+              <button type="button" id="img-add-more-btn" class="py-1.5 px-3.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
                 <span data-i18n="addMoreImgBtn">＋ 이미지 추가</span>
               </button>
-              <button type="button" id="img-clear-all-btn" class="py-1.5 px-3 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-400 hover:text-rose-200 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer">
+              <button type="button" id="img-clear-all-btn" class="py-1.5 px-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-200 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer">
                 <span data-i18n="clearAllImgBtn">전체 비우기</span>
               </button>
             </div>
@@ -246,8 +299,8 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <!-- Page Size Layout -->
             <div class="flex flex-col gap-1.5">
-              <label for="img-page-size" class="text-xs font-bold text-slate-300" data-i18n="pageSizeLabel">용지 규격 / 맞춤</label>
-              <select id="img-page-size" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
+              <label for="img-page-size" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="pageSizeLabel">용지 규격 / 맞춤</label>
+              <select id="img-page-size" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
                 <option value="a4-portrait" data-i18n="pageA4Portrait">A4 세로 맞춤 (210×297mm)</option>
                 <option value="a4-landscape" data-i18n="pageA4Landscape">A4 가로 맞춤 (297×210mm)</option>
                 <option value="fit-image" data-i18n="pageFitImage">원본 이미지 크기·비율 유지 (여백 없음)</option>
@@ -257,8 +310,8 @@
 
             <!-- Margins -->
             <div class="flex flex-col gap-1.5">
-              <label for="img-margin" class="text-xs font-bold text-slate-300" data-i18n="marginLabel">용지 여백</label>
-              <select id="img-margin" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
+              <label for="img-margin" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="marginLabel">용지 여백</label>
+              <select id="img-margin" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
                 <option value="none" data-i18n="marginNone">여백 없음 (0mm)</option>
                 <option value="small" data-i18n="marginSmall">좁은 여백 (5mm)</option>
                 <option value="normal" data-i18n="marginNormal">보통 여백 (10mm)</option>
@@ -267,8 +320,8 @@
 
             <!-- PDF Filename -->
             <div class="flex flex-col gap-1.5">
-              <label for="img-pdf-filename" class="text-xs font-bold text-slate-300" data-i18n="filenameLabel">PDF 저장 파일명</label>
-              <input type="text" id="img-pdf-filename" placeholder="combined_images.pdf" value="combined_images.pdf" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 font-mono focus:outline-none focus:border-indigo-500" />
+              <label for="img-pdf-filename" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="filenameLabel">PDF 저장 파일명</label>
+              <input type="text" id="img-pdf-filename" placeholder="combined_images.pdf" value="combined_images.pdf" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-mono focus:outline-none focus:border-indigo-500" />
             </div>
           </div>
 
@@ -280,11 +333,11 @@
         </div>
 
         <!-- Progress Container -->
-        <div id="img-progress-container" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-2">
-          <div class="flex items-center justify-between text-xs text-slate-300">
+        <div id="img-progress-container" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
             <span id="img-progress-text" class="font-medium" data-i18n="imgProgressInitial">PDF 생성 중...</span>
           </div>
-          <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden">
+          <div class="w-full bg-slate-200 dark:bg-slate-950 rounded-full h-2.5 overflow-hidden">
             <div id="img-progress-bar" class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-2.5 rounded-full transition-all duration-200" style="width: 0%"></div>
           </div>
         </div>
@@ -304,17 +357,17 @@
     <!-- ══════════════════════════════════════════════════════════════ -->
     <!-- PANEL 2: PDF TO IMAGES (다중 페이지 PDF -> 개별 이미지 분리) -->
     <!-- ══════════════════════════════════════════════════════════════ -->
-    <div id="panel-pdf-to-img" class="hidden flex flex-col gap-6">
+    <div id="panel-pdf-to-img" role="tabpanel" aria-labelledby="tab-btn-pdf-to-img" class="hidden flex flex-col gap-6">
 
       <!-- Upload Zone (Shown when 0 PDF) -->
-      <div id="pdf-dropzone" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-2xl p-8 sm:p-14 text-center bg-slate-900/60 hover:bg-indigo-950/20 transition-all cursor-pointer flex flex-col items-center justify-center gap-4">
+      <div id="pdf-dropzone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-teal-500 rounded-2xl p-8 sm:p-14 text-center bg-white dark:bg-slate-900/60 hover:bg-teal-50/50 dark:hover:bg-teal-950/20 transition-all cursor-pointer flex flex-col items-center justify-center gap-4 shadow-sm dark:shadow-none">
         <input type="file" id="pdf-file-input" accept="application/pdf" class="hidden" />
-        <div class="w-16 h-16 rounded-2xl bg-teal-900/40 border border-teal-700/50 flex items-center justify-center text-3xl shadow-inner">
+        <div class="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-teal-900/40 border border-teal-200 dark:border-teal-700/50 flex items-center justify-center text-3xl shadow-inner">
           📄
         </div>
         <div class="flex flex-col gap-1">
-          <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="dropPdfTitle">PDF 문서를 여기에 끌어다 놓으세요</h3>
-          <p class="text-xs sm:text-sm text-slate-400" data-i18n="dropPdfDesc">또는 클릭하여 PDF 파일을 선택하세요 (다중 페이지 지원)</p>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="dropPdfTitle">PDF 문서를 여기에 끌어다 놓으세요</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="dropPdfDesc">또는 클릭하여 PDF 파일을 선택하세요 (다중 페이지 지원)</p>
         </div>
         <button type="button" id="pdf-select-btn" class="mt-2 py-2.5 px-6 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow-lg shadow-teal-600/30 transition-all flex items-center gap-2 cursor-pointer">
           <span>📁</span>
@@ -326,14 +379,14 @@
       <div id="pdf-content-area" class="hidden flex flex-col gap-6">
 
         <!-- Options & Action Bar -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-md dark:shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div class="flex items-center gap-2">
-              <span id="pdf-info-badge" class="px-3.5 py-1 rounded-full text-xs font-bold bg-teal-950 text-teal-300 border border-teal-700/60 font-mono" data-i18n="pdfDocLoading">
+              <span id="pdf-info-badge" class="px-3.5 py-1 rounded-full text-xs font-bold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700/60 font-mono" data-i18n="pdfDocLoading">
                 문서 로딩 중...
               </span>
             </div>
-            <button type="button" id="pdf-change-btn" class="py-1.5 px-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
+            <button type="button" id="pdf-change-btn" class="py-1.5 px-3.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
               <span>🔄</span>
               <span data-i18n="changePdfBtn">다른 PDF 선택</span>
             </button>
@@ -343,8 +396,8 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Output Format -->
             <div class="flex flex-col gap-1.5">
-              <label for="pdf-format" class="text-xs font-bold text-slate-300" data-i18n="outFormatLabel">출력 이미지 포맷</label>
-              <select id="pdf-format" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
+              <label for="pdf-format" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="outFormatLabel">출력 이미지 포맷</label>
+              <select id="pdf-format" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-500">
                 <option value="png" selected data-i18n="formatPng">PNG (무손실 고화질, 도면/텍스트 선명)</option>
                 <option value="jpg" data-i18n="formatJpg">JPG (고압축, 사진 최적화)</option>
               </select>
@@ -352,8 +405,8 @@
 
             <!-- Resolution Scale -->
             <div class="flex flex-col gap-1.5">
-              <label for="pdf-scale" class="text-xs font-bold text-slate-300" data-i18n="resolutionLabel">해상도 / 선명도 (DPI 배율)</label>
-              <select id="pdf-scale" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
+              <label for="pdf-scale" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="resolutionLabel">해상도 / 선명도 (DPI 배율)</label>
+              <select id="pdf-scale" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-500">
                 <option value="2.0" selected data-i18n="scale2">2.0x 고해상도 (FHD급 선명도 - 권장)</option>
                 <option value="1.0" data-i18n="scale1">1.0x 일반 해상도 (빠른 처리, 기본 크기)</option>
                 <option value="3.0" data-i18n="scale3">3.0x 초고해상도 (인쇄/정밀 도면용)</option>
@@ -368,11 +421,11 @@
         </div>
 
         <!-- Progress Container -->
-        <div id="pdf-progress-container" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-2">
-          <div class="flex items-center justify-between text-xs text-slate-300">
+        <div id="pdf-progress-container" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
             <span id="pdf-progress-text" class="font-medium" data-i18n="pdfProgressInitial">렌더링 중...</span>
           </div>
-          <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden">
+          <div class="w-full bg-slate-200 dark:bg-slate-950 rounded-full h-2.5 overflow-hidden">
             <div id="pdf-progress-bar" class="bg-gradient-to-r from-teal-500 to-indigo-500 h-2.5 rounded-full transition-all duration-200" style="width: 0%"></div>
           </div>
         </div>
@@ -389,112 +442,199 @@
 
     </div>
 
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- PANEL 3: MERGE MULTIPLE PDFS (여러 PDF 파일 -> 단일 PDF 병합) -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div id="panel-merge-pdf" role="tabpanel" aria-labelledby="tab-btn-merge-pdf" class="hidden flex flex-col gap-6">
+
+      <!-- Upload Zone (Shown when 0 PDFs in merge queue) -->
+      <div id="merge-pdf-dropzone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-violet-500 rounded-2xl p-8 sm:p-14 text-center bg-white dark:bg-slate-900/60 hover:bg-violet-50/50 dark:hover:bg-violet-950/20 transition-all cursor-pointer flex flex-col items-center justify-center gap-4 shadow-sm dark:shadow-none">
+        <input type="file" id="merge-pdf-file-input" multiple accept="application/pdf" class="hidden" />
+        <div class="w-16 h-16 rounded-2xl bg-violet-50 dark:bg-violet-900/40 border border-violet-200 dark:border-violet-700/50 flex items-center justify-center text-3xl shadow-inner">
+          📑
+        </div>
+        <div class="flex flex-col gap-1">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="dropMergePdfTitle">병합할 PDF 파일들을 여기에 끌어다 놓으세요</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="dropMergePdfDesc">또는 클릭하여 여러 PDF 파일을 선택하세요 (원본 화질·벡터 100% 무손실 병합)</p>
+        </div>
+        <button type="button" id="merge-pdf-select-btn" class="mt-2 py-2.5 px-6 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm shadow-lg shadow-violet-600/30 transition-all flex items-center gap-2 cursor-pointer">
+          <span>📁</span>
+          <span data-i18n="selectMergePdfBtn">PDF 파일 여러 개 선택</span>
+        </button>
+      </div>
+
+      <!-- Content Area (Shown when merge queue > 0) -->
+      <div id="merge-pdf-content-area" class="hidden flex flex-col gap-6">
+
+        <!-- Options & Action Bar -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 shadow-md dark:shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="merge-pdf-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-700/60 font-mono">
+                선택된 PDF: 0개 (총 0페이지)
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="mergeDragHint">
+                💡 드래그하거나 [위로 ▲ / 아래로 ▼] 버튼으로 병합 순서를 변경할 수 있습니다.
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="merge-pdf-add-more-btn" class="py-1.5 px-3.5 rounded-lg bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/60 text-violet-700 dark:text-violet-200 border border-violet-200 dark:border-violet-700/60 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
+                <span data-i18n="addMorePdfBtn">+ PDF 파일 추가</span>
+              </button>
+              <button type="button" id="merge-pdf-clear-all-btn" class="py-1.5 px-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-200 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer">
+                <span data-i18n="clearAllPdfBtn">전체 초기화</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Output Filename Control -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+            <div class="flex flex-col gap-1.5">
+              <label for="merge-pdf-filename" class="text-xs font-bold text-slate-700 dark:text-slate-300" data-i18n="mergeFilenameLabel">병합 PDF 저장 파일명</label>
+              <input type="text" id="merge-pdf-filename" placeholder="merged_document_20261215.pdf" value="merged_document.pdf" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-mono focus:outline-none focus:border-violet-500" />
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 rounded-xl px-3.5 py-2.5">
+              <span>✨</span>
+              <span data-i18n="mergeLosslessHint">원본 텍스트·도면 벡터·해상도 손실 없이 지정된 순서대로 결합됩니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sortable PDF File List -->
+        <div id="merge-pdf-list" class="flex flex-col gap-2.5">
+          <!-- Dynamically populated PDF cards -->
+        </div>
+
+        <!-- Progress Container -->
+        <div id="merge-pdf-progress-container" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+            <span id="merge-pdf-progress-text" class="font-medium" data-i18n="mergeProgressInitial">PDF 병합 중...</span>
+          </div>
+          <div class="w-full bg-slate-200 dark:bg-slate-950 rounded-full h-2.5 overflow-hidden">
+            <div id="merge-pdf-progress-bar" class="bg-gradient-to-r from-violet-500 via-indigo-500 to-cyan-400 h-2.5 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Main Action Button -->
+        <button type="button" id="btn-merge-pdfs" onclick="mergePdfFiles()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-violet-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:pointer-events-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span data-i18n="mergePdfBtn">📑 PDF 하나로 병합 및 다운로드</span>
+        </button>
+
+      </div>
+
+    </div>
+
     <!-- Security & Technical Notice Card -->
-    <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 sm:p-6 flex flex-col gap-3 text-xs sm:text-sm text-slate-400 shadow-md">
-      <div class="flex items-center gap-2 font-bold text-slate-200">
-        <span class="text-indigo-400">🛡️</span>
+    <div class="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 flex flex-col gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 shadow-sm dark:shadow-md">
+      <div class="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
+        <span class="text-indigo-500 dark:text-indigo-400">🛡️</span>
         <span data-i18n="noticeTitle">안내 및 보안 보증</span>
       </div>
-      <ul class="list-disc list-inside space-y-2 text-xs leading-relaxed text-slate-400">
-        <li data-i18n="notice1"><strong>100% 브라우저 로컬 처리:</strong> 모든 변환은 사용자의 PC/스마트폰 브라우저 메모리 안에서 단독 실행되며, 서버로 파일이 전혀 업로드되지 않습니다.</li>
+      <ul class="list-disc list-inside space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+        <li data-i18n="notice1"><strong>100% 브라우저 로컬 처리:</strong> 모든 변환 및 PDF 병합은 사용자의 PC/스마트폰 브라우저 메모리 안에서 단독 실행되며, 서버로 파일이 전혀 업로드되지 않습니다.</li>
         <li data-i18n="notice2"><strong>다양한 포맷 완벽 지원:</strong> JPG, PNG는 물론 최신 웹 규격인 WEBP, GIF, BMP 등도 브라우저 캔버스 엔진을 통해 손실 없이 고화질 PDF로 묶을 수 있습니다.</li>
         <li data-i18n="notice3"><strong>초고해상도 렌더링:</strong> 다중 페이지 PDF를 변환할 때 scale 2.0 이상의 고해상도 캔버스로 렌더링하여 작은 글씨와 도면 선도 흐려짐 없이 선명하게 유지됩니다.</li>
+        <li data-i18n="notice4"><strong>원본 무손실 PDF 병합:</strong> 여러 개의 PDF 문서를 하나로 합칠 때 pdf-lib 엔진으로 원본 페이지를 직접 복사하므로 화질 저하나 벡터·텍스트 데이터 손실이 전혀 없습니다.</li>
       </ul>
     </div>
 
     <!-- Frequently Asked Questions & Comprehensive Korean SEO Guide Section -->
-    <section id="seo-detailed-guide" class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 sm:p-8 flex flex-col gap-6 text-slate-300 shadow-md">
-      <div class="border-b border-slate-800/80 pb-4">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 mb-2">
+    <section id="seo-detailed-guide" class="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 sm:p-8 flex flex-col gap-6 text-slate-700 dark:text-slate-300 shadow-sm dark:shadow-md">
+      <div class="border-b border-slate-200 dark:border-slate-800/80 pb-4">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 mb-2">
           🔄 실무자용 상세 활용 가이드
         </span>
-        <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-          PDF 이미지 변환기(JPG/PNG 일괄 변환 및 병합) 완벽 가이드
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          PDF 이미지 변환기 · PDF 합치기(병합·일괄 변환) 완벽 가이드
         </h2>
       </div>
 
       <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
-        <h3 class="text-sm sm:text-base font-bold text-indigo-300 flex items-center gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-2">
           <span>1.</span> <span>도구 소개 및 핵심 장점 (100% 브라우저 처리·서버 전송 제로)</span>
         </h3>
         <p>
-          <strong>일상의도움 PDF ↔ 이미지 변환기</strong>는 프로그램 설치나 회원가입 없이 웹 브라우저에서 곧바로 여러 장의 사진(JPG, PNG, WebP 등)을 하나의 깔끔한 PDF 문서로 합치거나, 반대로 수십 페이지짜리 PDF 문서를 고해상도 개별 JPG/PNG 이미지(ZIP 일괄 다운로드)로 분리해 주는 양방향 무료 변환 도구입니다.
+          <strong>일상의도움 PDF ↔ 이미지 변환기 · PDF 병합기</strong>는 프로그램 설치나 회원가입 없이 웹 브라우저에서 곧바로 여러 장의 사진(JPG, PNG, WebP 등)을 하나의 깔끔한 PDF 문서로 합치거나, 수십 페이지짜리 PDF 문서를 고해상도 개별 JPG/PNG 이미지(ZIP 일괄 다운로드)로 분리하고, <strong>여러 개의 PDF 문서를 원하는 순서대로 하나의 PDF로 무손실 병합(묶음)</strong>할 수 있는 올인원 무료 웹 도구입니다.
         </p>
         <p>
-          무엇보다 가장 큰 강점은 <strong>100% 클라이언트 브라우저 메모리 연산</strong> 기반의 철통 보안입니다. 실무에서 PDF로 묶거나 이미지로 변환해야 하는 파일들은 대부분 통장 사본, 신분증, 부동산 계약서, 사업자등록증, 입찰 제안서, 건축 설계도면 등 민감한 개인정보와 기업 기밀을 포함하고 있습니다. 본 도구는 파일을 외부 클라우드 서버로 절대 업로드하지 않고 사용자 기기 내부 메모리에서만 즉시 변환을 마치고 페이지를 닫으면 모든 데이터가 자동 소멸하므로 정보 유출 우려가 전혀 없습니다.
+          무엇보다 가장 큰 강점은 <strong>100% 클라이언트 브라우저 메모리 연산</strong> 기반의 철통 보안입니다. 실무에서 PDF로 병합하거나 이미지로 변환해야 하는 파일들은 대부분 통장 사본, 신분증, 부동산 계약서, 사업자등록증, 입찰 제안서, 건축 설계도면 등 민감한 개인정보와 기업 기밀을 포함하고 있습니다. 본 도구는 파일을 외부 클라우드 서버로 절대 업로드하지 않고 사용자 기기 내부 메모리에서만 즉시 처리를 마치고 페이지를 닫으면 모든 데이터가 자동 소멸하므로 정보 유출 우려가 전혀 없습니다.
         </p>
       </div>
 
       <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
-        <h3 class="text-sm sm:text-base font-bold text-indigo-300 flex items-center gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-2">
           <span>2.</span> <span>단계별 사용 방법 (1~3단계)</span>
         </h3>
         <ol class="space-y-2.5 pl-0 list-none">
-          <li class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-            <strong class="text-white">1단계 — 변환 모드 선택:</strong> 상단 탭에서 여러 사진을 하나의 문서로 묶으려면 <strong>'이미지 → PDF 합치기'</strong>를, PDF의 각 페이지를 이미지 파일로 추출하려면 <strong>'PDF → 이미지 분리'</strong> 탭을 선택합니다.
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80">
+            <strong class="text-slate-900 dark:text-white">1단계 — 변환·병합 모드 선택:</strong> 상단 탭에서 여러 사진을 PDF로 묶으려면 <strong>'이미지 여러 장 → 단일 PDF 묶기'</strong>를, PDF의 각 페이지를 이미지로 추출하려면 <strong>'PDF 문서 → 개별 이미지 분리'</strong>를, 여러 PDF 파일을 하나로 합치려면 <strong>'여러 PDF → 단일 PDF 병합'</strong> 탭을 선택합니다.
           </li>
-          <li class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-            <strong class="text-white">2단계 — 파일 추가 및 순서·회전 편집:</strong> 드래그 앤 드롭으로 파일을 불러옵니다. 이미지 병합 모드에서는 썸네일을 끌어다 놓아 페이지 순서를 직관적으로 조정하고, 가로로 누운 스캔 이미지는 90도 회전 버튼으로 방향을 맞출 수 있습니다.
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80">
+            <strong class="text-slate-900 dark:text-white">2단계 — 파일 추가 및 순서·회전 편집:</strong> 드래그 앤 드롭으로 파일을 불러옵니다. 이미지 묶기 및 PDF 병합 모드에서는 마우스 드래그나 위/아래 이동 버튼으로 결합 순서를 직관적으로 조정하고, 필요 시 추가 파일을 이어 붙일 수 있습니다.
           </li>
-          <li class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-            <strong class="text-white">3단계 — 즉시 변환 및 결과 파일 저장:</strong> 변환 버튼을 클릭하면 브라우저에서 수 초 내에 고화질 결과물이 생성됩니다. 병합된 PDF는 단일 파일로, 분리된 다중 이미지는 깔끔하게 번호가 매겨진 ZIP 압축 파일로 한 번에 내려받을 수 있습니다.
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80">
+            <strong class="text-slate-900 dark:text-white">3단계 — 즉시 처리 및 결과 파일 저장:</strong> 변환/병합 버튼을 클릭하면 브라우저에서 수 초 내에 고화질 결과물이 생성됩니다. 병합된 PDF는 원본 화질과 벡터가 그대로 보존된 단일 파일로, 분리된 다중 이미지는 번호가 매겨진 ZIP 파일로 한 번에 내려받을 수 있습니다.
           </li>
         </ol>
       </div>
 
       <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
-        <h3 class="text-sm sm:text-base font-bold text-indigo-300 flex items-center gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-2">
           <span>3.</span> <span>현업 실무 활용 팁</span>
         </h3>
-        <ul class="space-y-2 pl-4 list-disc text-slate-300">
-          <li><strong>행정·관공서·세무 증빙 제출:</strong> 스마트폰으로 촬영한 여러 장의 영수증, 계약서, 자격증 사본을 순서대로 정렬해 하나의 PDF로 묶어 제출하면 서류 누락을 방지하고 깔끔한 증빙 자료를 만들 수 있습니다.</li>
+        <ul class="space-y-2 pl-4 list-disc text-slate-700 dark:text-slate-300">
+          <li><strong>행정·관공서·입찰 서류 일괄 병합:</strong> 여러 부서에서 따로 작성한 견적서, 사업자등록증, 계약서 PDF 파일들을 <strong>'여러 PDF → 단일 PDF 병합'</strong> 탭에서 순서대로 정렬해 단 하나의 제출용 PDF로 깔끔하게 묶어 제출하세요.</li>
+          <li><strong>영수증·증빙 사진 PDF 묶기:</strong> 스마트폰으로 촬영한 여러 장의 영수증, 자격증 사본을 순서대로 정렬해 하나의 PDF로 묶어 제출하면 서류 누락을 방지할 수 있습니다.</li>
           <li><strong>건축·설계·시공 보고서 작성:</strong> CAD에서 출력한 PDF 도면이나 제안서를 고해상도 JPG/PNG로 추출하면 한글(HWP), 파워포인트(PPT), 엑셀 보고서에 깨짐 없이 바로 삽입하여 브리핑 자료를 신속하게 완성할 수 있습니다.</li>
-          <li><strong>대용량 파일 최적화 연계:</strong> 이미지 여러 장을 합친 뒤 생성된 PDF 파일 용량이 이메일 첨부 제한(10MB 등)을 초과한다면, <a href="/file-compressor" class="text-indigo-400 hover:underline font-semibold">PDF 및 이미지 용량 줄이기 압축기</a>로 바로 넘겨 화질 손실 없이 용량을 절반 이하로 줄여 활용해 보세요.</li>
+          <li><strong>대용량 파일 최적화 연계:</strong> 여러 PDF나 이미지를 합친 뒤 생성된 파일 용량이 이메일 첨부 제한(10MB 등)을 초과한다면, <a href="/file-compressor" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">PDF 및 이미지 용량 줄이기 압축기</a>로 바로 넘겨 화질 손실 없이 용량을 절반 이하로 줄여 활용해 보세요.</li>
         </ul>
       </div>
 
       <div class="space-y-3">
-        <h3 class="text-sm sm:text-base font-bold text-indigo-300 flex items-center gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-2">
           <span>4.</span> <span>자주 묻는 질문 (FAQ)</span>
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
-            <h4 class="text-xs sm:text-sm font-bold text-indigo-300 flex items-start gap-2">
-              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-400 border border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
               <span>서버로 파일이 업로드되나요?</span>
             </h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-0">
-              아닙니다. 모든 변환 과정은 사용자의 웹 브라우저 로컬 메모리(Client-side In-Memory) 내에서만 처리되며, 파일이 외부 서버로 절대 전송되지 않아 관공서 서류나 계약서도 안심하고 변환할 수 있습니다.
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
+              아닙니다. 모든 변환 및 PDF 병합 과정은 사용자의 웹 브라우저 로컬 메모리(Client-side In-Memory) 내에서만 처리되며, 파일이 외부 서버로 절대 전송되지 않아 관공서 서류나 계약서도 안심하고 처리할 수 있습니다.
             </p>
           </article>
 
-          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
-            <h4 class="text-xs sm:text-sm font-bold text-indigo-300 flex items-start gap-2">
-              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-400 border border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
+              <span>여러 PDF 파일을 합칠 때 화질이나 벡터가 손상되나요?</span>
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
+              아니요. pdf-lib 엔진이 원본 PDF의 페이지를 재압축 없이 그대로 복사하여 합치므로 텍스트 복사 기능, CAD 벡터 선, 이미지 화질이 100% 원본 그대로 유지됩니다.
+            </p>
+          </article>
+
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
               <span>다중 페이지 PDF를 이미지로 바꿀 때 화질 손실이 있나요?</span>
             </h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-0">
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
               원본 PDF 문서를 2.0배 이상의 고해상도 캔버스로 렌더링하여 작은 글씨나 도면 선도 선명하게 유지하며, 여러 페이지를 한 번에 ZIP 파일로 묶어 제공합니다.
             </p>
           </article>
 
-          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
-            <h4 class="text-xs sm:text-sm font-bold text-indigo-300 flex items-start gap-2">
-              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-400 border border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
-              <span>여러 장의 이미지를 합칠 때 순서를 바꿀 수 있나요?</span>
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 flex flex-col gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 flex items-start gap-2">
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
+              <span>여러 장의 이미지나 PDF를 합칠 때 순서를 바꿀 수 있나요?</span>
             </h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-0">
-              네! 업로드된 썸네일 카드를 드래그 앤 드롭하여 원하는 순서로 자유롭게 변경할 수 있으며, 기울어진 사진은 개별 회전 버튼으로 즉시 바로잡을 수 있습니다.
-            </p>
-          </article>
-
-          <article class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col gap-2">
-            <h4 class="text-xs sm:text-sm font-bold text-indigo-300 flex items-start gap-2">
-              <span class="text-[11px] px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-400 border border-indigo-800/60 font-mono font-bold shrink-0">Q</span>
-              <span>JPG, PNG 외에 WebP 이미지도 지원하나요?</span>
-            </h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-0">
-              네, JPG, PNG뿐만 아니라 WebP, BMP, GIF 등 최신 웹 이미지 포맷도 브라우저 캔버스 엔진이 자동 변환하여 하나의 PDF로 깔끔하게 병합해 드립니다.
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
+              네! 업로드된 카드 목록을 드래그 앤 드롭하거나 이동 버튼으로 원하는 순서대로 자유롭게 변경할 수 있으며, 추가 파일을 이어 붙여 한 번에 병합할 수 있습니다.
             </p>
           </article>
         </div>
@@ -504,18 +644,18 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 border-t border-slate-800 py-8 text-center text-xs text-slate-500 mt-auto">
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 mt-auto transition-colors">
     <div class="max-w-4xl mx-auto px-4 flex flex-col items-center gap-2">
-      <div class="flex items-center gap-4 text-slate-400 flex-wrap justify-center">
-        <a href="/" class="hover:text-white transition-colors" data-i18n="footerHome">홈 (메인 허브)</a>
+      <div class="flex items-center gap-4 text-slate-600 dark:text-slate-400 flex-wrap justify-center">
+        <a href="/" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerHome">홈 (메인 허브)</a>
         <span>·</span>
-        <a href="/about" class="hover:text-white transition-colors" data-i18n="footerAbout">소개</a>
+        <a href="/about" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerAbout">소개</a>
         <span>·</span>
-        <a href="/privacy" class="hover:text-white transition-colors" data-i18n="footerPrivacy">개인정보처리방침</a>
+        <a href="/privacy" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerPrivacy">개인정보처리방침</a>
         <span>·</span>
-        <a href="/terms" class="hover:text-white transition-colors" data-i18n="footerTerms">이용약관</a>
+        <a href="/terms" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerTerms">이용약관</a>
         <span>·</span>
-        <a href="/contact" class="hover:text-white transition-colors" data-i18n="footerContact">문의하기</a>
+        <a href="/contact" class="hover:text-indigo-600 dark:hover:text-white transition-colors" data-i18n="footerContact">문의하기</a>
       </div>
       <p data-i18n="footerCopyright">© 2026 일상의도움 (Daily Helper). All rights reserved.</p>
     </div>
@@ -525,6 +665,6 @@
   <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none"></div>
 
   <!-- Page Logic Script -->
-  <script src="/js/pdf-image-converter.js?v=1.2"></script>
+  <script src="/js/pdf-image-converter.js?v=1.3"></script>
 </body>
 </html>

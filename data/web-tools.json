@@ -59,8 +59,8 @@
     },
     {
       "id": "pdf-image-converter",
-      "nameKo": "PDF ↔ 이미지 변환기 (일괄 묶음·분리)",
-      "nameEn": "PDF ↔ Image Converter",
+      "nameKo": "PDF ↔ 이미지 변환기 · PDF 병합",
+      "nameEn": "PDF ↔ Image Converter & PDF Merger",
       "targetLang": "ALL",
       "isKrOnly": false,
       "category": "utility",
@@ -74,16 +74,18 @@
         "무료 도구",
         "Web Utility"
       ],
-      "descKo": "서버 업로드 없이 브라우저에서 여러 이미지를 하나의 PDF로 묶거나, 다중 페이지 PDF를 고해상도 이미지(ZIP)로 즉시 분리·변환합니다.",
-      "descEn": "Convert multiple images into a single PDF, or split multi-page PDFs into high-resolution images (ZIP) entirely in your browser with zero server uploads.",
+      "descKo": "서버 업로드 없이 브라우저에서 여러 PDF 파일을 하나로 무손실 병합하거나, 여러 이미지를 PDF로 묶고 다중 페이지 PDF를 고해상도 이미지(ZIP)로 즉시 분리·변환합니다.",
+      "descEn": "Merge multiple PDFs losslessly, combine images into a single PDF, or split multi-page PDFs into high-resolution images (ZIP) entirely in your browser with zero server uploads.",
       "tagsKo": [
+        "PDF병합",
+        "PDF합치기",
         "PDF변환",
         "이미지PDF",
         "PDFJPG변환",
-        "무설치",
-        "보안변환"
+        "무설치"
       ],
       "tagsEn": [
+        "MergePDF",
         "PDFtoImage",
         "ImageToPDF",
         "PDFJPG",

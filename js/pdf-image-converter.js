@@ -16,17 +16,18 @@
   // ── Translation Dictionary ────────────────────────────────
   const i18n = {
     ko: {
-      docTitle: 'PDF ↔ 이미지(JPG/PNG) 변환기 (일괄 묶음·분리) | 일상의도움 (Daily Helper)',
-      metaDesc: '서버 업로드 없이 브라우저 메모리 안에서 여러 이미지를 하나의 PDF로 묶거나, 다중 페이지 PDF를 고해상도 이미지(ZIP)로 즉시 분리·변환합니다. 100% 무료 무설치 웹 도구.',
+      docTitle: 'PDF ↔ 이미지 변환기 · PDF 합치기(병합·묶음·분리) | 일상의도움 (Daily Helper)',
+      metaDesc: '서버 업로드 없이 브라우저 메모리 안에서 여러 PDF 파일을 하나로 병합하거나, 여러 이미지를 PDF로 묶고, 다중 페이지 PDF를 고해상도 이미지(ZIP)로 즉시 분리·변환합니다. 100% 무료 무설치 웹 도구.',
       brand: '일상의도움',
       mainHub: '메인 허브',
       badgeNew: 'NEW',
       badgeFree: '무료 도구',
       badgeClientSide: '100% 브라우저 메모리 처리 (서버 전송 없음)',
-      heroTitle: 'PDF ↔ 이미지 변환기',
-      heroSubtitle: '서버 업로드 없이 브라우저에서 여러 이미지를 하나의 PDF로 묶거나, 다중 페이지 PDF를 고해상도 이미지(ZIP)로 즉시 분리·변환합니다.',
+      heroTitle: 'PDF ↔ 이미지 변환기 · 병합',
+      heroSubtitle: '서버 업로드 없이 브라우저에서 여러 이미지를 하나의 PDF로 묶거나, 다중 페이지 PDF를 고해상도 이미지(ZIP)로 분리하고, 여러 PDF 파일을 하나로 무손실 병합합니다.',
       tabImgToPdf: '📷 이미지 여러 장 → 단일 PDF 묶기',
       tabPdfToImg: '📄 PDF 문서 → 개별 이미지 분리',
+      tabMergePdf: '📑 여러 PDF → 단일 PDF 병합',
 
       // Feature 1: Image to PDF
       dropImgTitle: '이미지 파일들을 여기에 끌어다 놓으세요',
@@ -84,11 +85,34 @@
       errorImgBatch: '이미지 일괄 다운로드 오류: ',
       errorPdfLibNotLoaded: 'PDF-lib 라이브러리가 로드되지 않았습니다.',
 
+      // Feature 3: Merge Multiple PDFs
+      dropMergePdfTitle: '병합할 PDF 파일들을 여기에 끌어다 놓으세요',
+      dropMergePdfDesc: '또는 클릭하여 여러 PDF 파일을 선택하세요 (원본 화질·벡터 100% 무손실 병합)',
+      selectMergePdfBtn: 'PDF 파일 여러 개 선택',
+      addMorePdfBtn: '+ PDF 파일 추가',
+      clearAllPdfBtn: '전체 초기화',
+      mergeCountLabel: '선택된 PDF: {count}개 (총 {pages}페이지)',
+      mergeDragHint: '💡 드래그하거나 [위로 ▲ / 아래로 ▼] 버튼으로 병합 순서를 변경할 수 있습니다.',
+      mergeFilenameLabel: '병합 PDF 저장 파일명',
+      mergeLosslessHint: '원본 텍스트·도면 벡터·해상도 손실 없이 지정된 순서대로 결합됩니다.',
+      mergePdfBtn: '📑 PDF 하나로 병합 및 다운로드',
+      mergeProgressInitial: 'PDF 병합 중...',
+      mergingPdfStep: 'PDF 병합 중... ({current}/{total} 파일 처리)',
+      mergeSavingPdf: '병합된 PDF 파일 생성 중...',
+      mergeSuccessDownload: 'PDF 병합 완료! 총 {pages}페이지 문서 다운로드가 시작되었습니다.',
+      mergeNoPdfWarning: '병합할 PDF 파일을 먼저 1개 이상 추가해 주세요.',
+      mergeInvalidPdfError: '"{name}" 파일을 읽을 수 없습니다 (손상되었거나 암호화된 PDF).',
+      mergePagesUnit: '{pages}페이지',
+      moveUpBtn: '위로 ▲',
+      moveDownBtn: '아래로 ▼',
+      loadingPdfMeta: 'PDF 파일 분석 중...',
+
       // Notices
       noticeTitle: '안내 및 보안 보증',
-      notice1: '<strong>100% 브라우저 로컬 처리:</strong> 모든 변환은 사용자의 PC/스마트폰 브라우저 메모리 안에서 단독 실행되며, 서버로 파일이 전혀 업로드되지 않습니다.',
+      notice1: '<strong>100% 브라우저 로컬 처리:</strong> 모든 변환 및 PDF 병합은 사용자의 PC/스마트폰 브라우저 메모리 안에서 단독 실행되며, 서버로 파일이 전혀 업로드되지 않습니다.',
       notice2: '<strong>다양한 포맷 완벽 지원:</strong> JPG, PNG는 물론 최신 웹 규격인 WEBP, GIF, BMP 등도 브라우저 캔버스 엔진을 통해 손실 없이 고화질 PDF로 묶을 수 있습니다.',
       notice3: '<strong>초고해상도 렌더링:</strong> 다중 페이지 PDF를 변환할 때 scale 2.0 이상의 고해상도 캔버스로 렌더링하여 작은 글씨와 도면 선도 흐려짐 없이 선명하게 유지됩니다.',
+      notice4: '<strong>원본 무손실 PDF 병합:</strong> 여러 개의 PDF 문서를 하나로 합칠 때 pdf-lib 엔진으로 원본 페이지를 직접 복사하므로 화질 저하나 벡터·텍스트 데이터 손실이 전혀 없습니다.',
 
       // Footer
       footerHome: '홈 (메인 허브)',
@@ -99,17 +123,18 @@
       footerCopyright: '© 2026 일상의도움 (Daily Helper). All rights reserved.'
     },
     en: {
-      docTitle: 'PDF ↔ Image Converter (Batch Combine & Extract) | Daily Helper',
-      metaDesc: 'Combine multiple images into a single PDF or extract multi-page PDFs into high-resolution images (ZIP) right in your browser with zero server uploads.',
+      docTitle: 'PDF ↔ Image Converter & PDF Merger (Combine & Extract) | Daily Helper',
+      metaDesc: 'Merge multiple PDF files into one lossless document, combine images into a single PDF, or extract multi-page PDFs into high-resolution images (ZIP) right in your browser with zero server uploads.',
       brand: 'Daily Helper',
       mainHub: 'Main Hub',
       badgeNew: 'NEW',
       badgeFree: 'Free Tool',
       badgeClientSide: '100% Client-Side In-Memory (Zero Server Upload)',
-      heroTitle: 'PDF ↔ Image Converter',
-      heroSubtitle: 'Combine multiple images into a single PDF or extract multi-page PDFs into high-resolution images (ZIP) right in your browser with zero server uploads.',
+      heroTitle: 'PDF ↔ Image Converter & Merger',
+      heroSubtitle: 'Combine multiple images into a single PDF, extract multi-page PDFs into high-resolution images (ZIP), or merge multiple PDF files losslessly right in your browser.',
       tabImgToPdf: '📷 Multiple Images to Single PDF',
       tabPdfToImg: '📄 Multi-page PDF to Images',
+      tabMergePdf: '📑 Merge Multiple PDFs',
 
       // Feature 1: Image to PDF
       dropImgTitle: 'Drag & drop image files here',
@@ -167,11 +192,34 @@
       errorImgBatch: 'Image batch download error: ',
       errorPdfLibNotLoaded: 'PDF-lib library failed to load.',
 
+      // Feature 3: Merge Multiple PDFs
+      dropMergePdfTitle: 'Drag & drop PDF files to merge here',
+      dropMergePdfDesc: 'or click to select multiple PDF files (100% lossless vector & quality preservation)',
+      selectMergePdfBtn: 'Select Multiple PDFs',
+      addMorePdfBtn: '+ Add More PDFs',
+      clearAllPdfBtn: 'Clear All',
+      mergeCountLabel: 'Selected PDFs: {count} ({pages} pages total)',
+      mergeDragHint: '💡 Drag cards or use [Up ▲ / Down ▼] buttons to reorder PDFs before merging.',
+      mergeFilenameLabel: 'Merged PDF Filename',
+      mergeLosslessHint: 'Pages are copied directly in order with zero loss of text, vector lines, or image quality.',
+      mergePdfBtn: '📑 Merge & Download Single PDF',
+      mergeProgressInitial: 'Merging PDFs...',
+      mergingPdfStep: 'Merging PDFs... ({current}/{total} files)',
+      mergeSavingPdf: 'Finalizing merged PDF...',
+      mergeSuccessDownload: 'PDF merge complete! Downloading {pages}-page document.',
+      mergeNoPdfWarning: 'Please add at least one PDF file to merge.',
+      mergeInvalidPdfError: 'Could not read "{name}" (corrupted or password-protected PDF).',
+      mergePagesUnit: '{pages} pages',
+      moveUpBtn: 'Up ▲',
+      moveDownBtn: 'Down ▼',
+      loadingPdfMeta: 'Analyzing PDF files...',
+
       // Notices
       noticeTitle: 'Security & Info Guide',
-      notice1: '<strong>100% Client-side Local Processing:</strong> All tasks run entirely inside your device\'s browser memory. Your files are never uploaded to any server.',
+      notice1: '<strong>100% Client-side Local Processing:</strong> All conversions and PDF merges run entirely inside your device\'s browser memory. Your files are never uploaded to any server.',
       notice2: '<strong>Universal Format Support:</strong> JPG, PNG, WEBP, GIF, and BMP can all be converted and combined into high-quality PDFs with zero compression loss.',
       notice3: '<strong>Ultra-clear Rendering:</strong> Multi-page PDFs are rendered on high-density canvases (scale 2.0+) ensuring crisp text and fine CAD line-art.',
+      notice4: '<strong>Lossless PDF Merging:</strong> Multiple PDF documents are combined directly at the page level using pdf-lib, preserving 100% of original quality, selectable text, and vector graphics.',
 
       // Footer
       footerHome: 'Home (Main Hub)',
@@ -205,7 +253,7 @@
 
   const state = {
     lang: getInitialLanguage(),
-    activeTab: 'img-to-pdf', // 'img-to-pdf' | 'pdf-to-img'
+    activeTab: 'img-to-pdf', // 'img-to-pdf' | 'pdf-to-img' | 'merge-pdf'
     
     // Feature 1: Image to PDF
     images: [], // { id, file, name, size, width, height, rotation, dataUrl }
@@ -215,11 +263,36 @@
     pdfFile: null,
     pdfDoc: null,
     pdfPages: [], // { pageNum, width, height, canvas, dataUrl, blob }
+
+    // Feature 3: Merge Multiple PDFs
+    mergePdfs: [], // { id, file, name, size, pageCount, arrayBuffer }
+    mergeSortableInstance: null,
     
     isProcessing: false
   };
 
   // ── Helpers ───────────────────────────────────────────────
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getTodayDateString() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}${m}${d}`;
+  }
+
+  function ensurePdfExtension(name) {
+    if (!name) return `merged_document_${getTodayDateString()}.pdf`;
+    return name.toLowerCase().endsWith('.pdf') ? name : `${name}.pdf`;
+  }
   function formatBytes(bytes) {
     if (!bytes || bytes === 0) return '0 B';
     const k = 1024;
@@ -298,10 +371,10 @@
     if (btnKo && btnEn) {
       if (state.lang === 'ko') {
         btnKo.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer';
-        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer';
+        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer';
       } else {
         btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer';
-        btnKo.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer';
+        btnKo.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer';
       }
     }
 
@@ -310,6 +383,10 @@
     updateDownloadBtnLabel();
     if (state.images.length > 0) {
       renderImageGrid();
+    }
+    renderMergePdfCount();
+    if (state.mergePdfs.length > 0) {
+      renderMergePdfList();
     }
   }
 
@@ -329,26 +406,92 @@
   window.switchLanguage = switchLanguage;
   window.setLanguage = switchLanguage;
 
+  // ── Dark / Light Mode Toggle ───────────────────────────────
+  function updateDarkToggleIcon(isDark) {
+    const iconSun = document.getElementById('theme-icon-sun');
+    const iconMoon = document.getElementById('theme-icon-moon');
+    if (iconSun && iconMoon) {
+      if (isDark) {
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      } else {
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      }
+    }
+  }
+
+  window.toggleDarkMode = function () {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('dh_dark', isDark ? 'true' : 'false');
+    } catch (_) {}
+    updateDarkToggleIcon(isDark);
+  };
+
   // ── Tab Switching ──────────────────────────────────────────
   window.switchTab = function (tabName) {
-    state.activeTab = tabName;
-    const tabBtnImg = document.getElementById('tab-btn-img-to-pdf');
-    const tabBtnPdf = document.getElementById('tab-btn-pdf-to-img');
-    const panelImg = document.getElementById('panel-img-to-pdf');
-    const panelPdf = document.getElementById('panel-pdf-to-img');
+    const validTabs = ['img-to-pdf', 'pdf-to-img', 'merge-pdf'];
+    const target = validTabs.includes(tabName) ? tabName : 'img-to-pdf';
+    state.activeTab = target;
 
-    if (tabName === 'img-to-pdf') {
-      tabBtnImg.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30';
-      tabBtnPdf.className = 'flex-1 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800';
-      panelImg.classList.remove('hidden');
-      panelPdf.classList.add('hidden');
-    } else {
-      tabBtnPdf.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-teal-600 text-white shadow-lg shadow-teal-600/30';
-      tabBtnImg.className = 'flex-1 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800';
-      panelPdf.classList.remove('hidden');
-      panelImg.classList.add('hidden');
+    const inactiveCls = 'sm:flex-1 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm md:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-800 cursor-pointer';
+    const activeStyles = {
+      'img-to-pdf': 'sm:flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm md:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 cursor-pointer',
+      'pdf-to-img': 'sm:flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm md:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all bg-teal-600 text-white shadow-lg shadow-teal-600/30 cursor-pointer',
+      'merge-pdf': 'sm:flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm md:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all bg-violet-600 text-white shadow-lg shadow-violet-600/30 cursor-pointer'
+    };
+
+    const tabMap = {
+      'img-to-pdf': { btn: document.getElementById('tab-btn-img-to-pdf'), panel: document.getElementById('panel-img-to-pdf') },
+      'pdf-to-img': { btn: document.getElementById('tab-btn-pdf-to-img'), panel: document.getElementById('panel-pdf-to-img') },
+      'merge-pdf': { btn: document.getElementById('tab-btn-merge-pdf'), panel: document.getElementById('panel-merge-pdf') }
+    };
+
+    for (const key of validTabs) {
+      const entry = tabMap[key];
+      const isSelected = key === target;
+      if (entry.btn) {
+        entry.btn.className = isSelected ? activeStyles[key] : inactiveCls;
+        entry.btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected && typeof entry.btn.scrollIntoView === 'function') {
+          try {
+            entry.btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          } catch (_) {}
+        }
+      }
+      if (entry.panel) {
+        entry.panel.classList.toggle('hidden', !isSelected);
+      }
     }
   };
+
+  function initTabKeyboardNav() {
+    const tablist = document.querySelector('[role="tablist"]');
+    if (!tablist) return;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const idToKey = {
+      'tab-btn-img-to-pdf': 'img-to-pdf',
+      'tab-btn-pdf-to-img': 'pdf-to-img',
+      'tab-btn-merge-pdf': 'merge-pdf'
+    };
+    tablist.addEventListener('keydown', (e) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let nextIdx = idx;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      else return;
+
+      e.preventDefault();
+      const nextTab = tabs[nextIdx];
+      nextTab.focus();
+      const tabKey = idToKey[nextTab.id];
+      if (tabKey) window.switchTab(tabKey);
+    });
+  }
 
   // ═════════════════════════════════════════════════════════════
   // FEATURE 1: IMAGE TO SINGLE PDF (묶음 변환)
@@ -1060,8 +1203,351 @@
     }
   };
 
+  // ═════════════════════════════════════════════════════════════
+  // FEATURE 3: MERGE MULTIPLE PDFS (여러 PDF -> 단일 PDF 병합)
+  // ═════════════════════════════════════════════════════════════
+
+  function initMergePdfDropZone() {
+    const dropZone = document.getElementById('merge-pdf-dropzone');
+    const fileInput = document.getElementById('merge-pdf-file-input');
+    const selectBtn = document.getElementById('merge-pdf-select-btn');
+    const addMoreBtn = document.getElementById('merge-pdf-add-more-btn');
+    const clearAllBtn = document.getElementById('merge-pdf-clear-all-btn');
+    const filenameInput = document.getElementById('merge-pdf-filename');
+
+    if (filenameInput) {
+      const defaultName = `merged_document_${getTodayDateString()}.pdf`;
+      filenameInput.value = defaultName;
+      filenameInput.placeholder = defaultName;
+    }
+
+    if (selectBtn && fileInput) {
+      selectBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+    }
+    if (dropZone && fileInput) {
+      dropZone.addEventListener('click', () => fileInput.click());
+    }
+    if (addMoreBtn && fileInput) {
+      addMoreBtn.addEventListener('click', () => fileInput.click());
+    }
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener('click', clearAllMergePdfs);
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          handleMergePdfFiles(Array.from(e.target.files));
+          fileInput.value = '';
+        }
+      });
+    }
+
+    if (dropZone) {
+      ['dragenter', 'dragover'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('border-violet-500', 'bg-violet-50/60', 'dark:bg-violet-950/20');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('border-violet-500', 'bg-violet-50/60', 'dark:bg-violet-950/20');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const files = Array.from(e.dataTransfer.files).filter(
+          (f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+        );
+        if (files.length > 0) {
+          handleMergePdfFiles(files);
+        } else {
+          showToast(t('onlyPdfWarning'), true);
+        }
+      });
+    }
+  }
+
+  async function handleMergePdfFiles(files) {
+    const validFiles = files.filter(
+      (f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+    );
+    if (validFiles.length === 0) {
+      showToast(t('onlyPdfWarning'), true);
+      return;
+    }
+
+    const PDFLib = window.PDFLib;
+    if (!PDFLib || !PDFLib.PDFDocument) {
+      showToast(t('errorPdfLibNotLoaded'), true);
+      return;
+    }
+
+    const progressContainer = document.getElementById('merge-pdf-progress-container');
+    const progressBar = document.getElementById('merge-pdf-progress-bar');
+    const progressText = document.getElementById('merge-pdf-progress-text');
+
+    if (progressContainer && state.mergePdfs.length > 0) {
+      progressContainer.classList.remove('hidden');
+      if (progressText) progressText.textContent = t('loadingPdfMeta');
+      if (progressBar) progressBar.style.width = '30%';
+    }
+
+    let addedCount = 0;
+    for (let i = 0; i < validFiles.length; i++) {
+      const file = validFiles[i];
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+        const pageCount = pdfDoc.getPageCount();
+        state.mergePdfs.push({
+          id: 'mpdf_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9),
+          file,
+          name: file.name,
+          size: file.size,
+          pageCount,
+          arrayBuffer
+        });
+        addedCount++;
+      } catch (err) {
+        console.error('Failed to load PDF for merge:', file.name, err);
+        showToast(t('mergeInvalidPdfError', { name: file.name }), true);
+      }
+      if (progressBar && state.mergePdfs.length > 0) {
+        progressBar.style.width = Math.round(((i + 1) / validFiles.length) * 100) + '%';
+      }
+    }
+
+    if (progressContainer) {
+      setTimeout(() => {
+        progressContainer.classList.add('hidden');
+        if (progressBar) progressBar.style.width = '0%';
+      }, 300);
+    }
+
+    if (addedCount > 0) {
+      updateMergePdfSectionVisibility();
+      renderMergePdfList();
+      renderMergePdfCount();
+    }
+  }
+
+  function updateMergePdfSectionVisibility() {
+    const emptyZone = document.getElementById('merge-pdf-dropzone');
+    const contentArea = document.getElementById('merge-pdf-content-area');
+    if (!emptyZone || !contentArea) return;
+
+    if (state.mergePdfs.length === 0) {
+      emptyZone.classList.remove('hidden');
+      contentArea.classList.add('hidden');
+    } else {
+      emptyZone.classList.add('hidden');
+      contentArea.classList.remove('hidden');
+    }
+  }
+
+  function renderMergePdfCount() {
+    const badge = document.getElementById('merge-pdf-count-badge');
+    if (!badge) return;
+    const totalPages = state.mergePdfs.reduce((sum, item) => sum + (item.pageCount || 0), 0);
+    badge.textContent = t('mergeCountLabel', {
+      count: state.mergePdfs.length,
+      pages: totalPages
+    });
+  }
+
+  function clearAllMergePdfs() {
+    state.mergePdfs = [];
+    updateMergePdfSectionVisibility();
+    renderMergePdfList();
+    renderMergePdfCount();
+  }
+
+  function renderMergePdfList() {
+    const listEl = document.getElementById('merge-pdf-list');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    state.mergePdfs.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-600/70 rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm transition-all';
+      card.setAttribute('data-id', item.id);
+
+      const safeName = escapeHtml(item.name);
+      const isFirst = index === 0;
+      const isLast = index === state.mergePdfs.length - 1;
+
+      card.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="merge-drag-handle cursor-grab active:cursor-grabbing text-slate-400 hover:text-violet-500 dark:text-slate-500 dark:hover:text-violet-400 px-1 select-none text-base shrink-0" title="${t('mergeDragHint')}">
+            ⋮⋮
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800/60 font-mono shrink-0">
+            #${index + 1}
+          </span>
+          <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 flex items-center justify-center text-lg shrink-0">
+            📄
+          </div>
+          <div class="flex flex-col min-w-0 flex-1">
+            <span class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate" title="${safeName}">${safeName}</span>
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5 flex-wrap">
+              <span>${formatBytes(item.size)}</span>
+              <span>·</span>
+              <span class="text-violet-600 dark:text-violet-400 font-semibold">${t('mergePagesUnit', { pages: item.pageCount })}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
+          <button type="button" class="btn-move-up px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors disabled:opacity-35 disabled:pointer-events-none cursor-pointer" ${isFirst ? 'disabled' : ''} title="${t('moveUpBtn')}">
+            ${t('moveUpBtn')}
+          </button>
+          <button type="button" class="btn-move-down px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors disabled:opacity-35 disabled:pointer-events-none cursor-pointer" ${isLast ? 'disabled' : ''} title="${t('moveDownBtn')}">
+            ${t('moveDownBtn')}
+          </button>
+          <button type="button" class="btn-delete-merge px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-200 text-xs font-bold transition-colors cursor-pointer" title="${t('deleteItem')}" aria-label="${t('deleteItem')}">
+            ✕
+          </button>
+        </div>
+      `;
+
+      card.querySelector('.btn-move-up').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (index > 0) {
+          const temp = state.mergePdfs[index - 1];
+          state.mergePdfs[index - 1] = state.mergePdfs[index];
+          state.mergePdfs[index] = temp;
+          renderMergePdfList();
+        }
+      });
+
+      card.querySelector('.btn-move-down').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (index < state.mergePdfs.length - 1) {
+          const temp = state.mergePdfs[index + 1];
+          state.mergePdfs[index + 1] = state.mergePdfs[index];
+          state.mergePdfs[index] = temp;
+          renderMergePdfList();
+        }
+      });
+
+      card.querySelector('.btn-delete-merge').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.mergePdfs = state.mergePdfs.filter((p) => p.id !== item.id);
+        updateMergePdfSectionVisibility();
+        renderMergePdfList();
+        renderMergePdfCount();
+      });
+
+      listEl.appendChild(card);
+    });
+
+    if (window.Sortable && !state.mergeSortableInstance) {
+      state.mergeSortableInstance = new window.Sortable(listEl, {
+        animation: 180,
+        ghostClass: 'opacity-40',
+        dragClass: 'shadow-2xl',
+        handle: '.merge-drag-handle',
+        onEnd: function (evt) {
+          if (evt.oldIndex !== evt.newIndex) {
+            const moved = state.mergePdfs.splice(evt.oldIndex, 1)[0];
+            state.mergePdfs.splice(evt.newIndex, 0, moved);
+            renderMergePdfList();
+          }
+        }
+      });
+    }
+  }
+
+  window.mergePdfFiles = async function () {
+    if (state.mergePdfs.length === 0) {
+      showToast(t('mergeNoPdfWarning'), true);
+      return;
+    }
+    if (state.isProcessing) return;
+    state.isProcessing = true;
+
+    const mergeBtn = document.getElementById('btn-merge-pdfs');
+    const progressBar = document.getElementById('merge-pdf-progress-bar');
+    const progressText = document.getElementById('merge-pdf-progress-text');
+    const progressContainer = document.getElementById('merge-pdf-progress-container');
+
+    if (mergeBtn) mergeBtn.disabled = true;
+    if (progressContainer) progressContainer.classList.remove('hidden');
+
+    try {
+      const PDFLib = window.PDFLib;
+      if (!PDFLib || !PDFLib.PDFDocument) {
+        throw new Error(t('errorPdfLibNotLoaded'));
+      }
+
+      const mergedPdf = await PDFLib.PDFDocument.create();
+      const totalFiles = state.mergePdfs.length;
+      let totalMergedPages = 0;
+
+      for (let i = 0; i < totalFiles; i++) {
+        const item = state.mergePdfs[i];
+        const percent = Math.round(((i + 1) / totalFiles) * 85);
+        if (progressBar) progressBar.style.width = percent + '%';
+        if (progressText) {
+          progressText.textContent = t('mergingPdfStep', { current: i + 1, total: totalFiles });
+        }
+
+        const srcPdf = await PDFLib.PDFDocument.load(item.arrayBuffer);
+        const copiedPages = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
+        copiedPages.forEach((page) => mergedPdf.addPage(page));
+        totalMergedPages += copiedPages.length;
+      }
+
+      if (progressBar) progressBar.style.width = '95%';
+      if (progressText) progressText.textContent = t('mergeSavingPdf');
+
+      const mergedBytes = await mergedPdf.save();
+      if (progressBar) progressBar.style.width = '100%';
+
+      const filenameInput = document.getElementById('merge-pdf-filename');
+      const fallbackName = `merged_document_${getTodayDateString()}.pdf`;
+      const rawName = sanitizeFilename(filenameInput ? filenameInput.value : '', fallbackName);
+      const filename = ensurePdfExtension(rawName);
+
+      const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+      if (window.saveAs) {
+        window.saveAs(blob, filename);
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+
+      showToast(t('mergeSuccessDownload', { pages: totalMergedPages }));
+    } catch (err) {
+      console.error(err);
+      showToast('Error: ' + (err.message || err), true);
+    } finally {
+      state.isProcessing = false;
+      if (mergeBtn) mergeBtn.disabled = false;
+      setTimeout(() => {
+        if (progressContainer) progressContainer.classList.add('hidden');
+        if (progressBar) progressBar.style.width = '0%';
+      }, 1000);
+    }
+  };
+
   // ── Initialization ─────────────────────────────────────────
   function initApp() {
+    // 0. Sync Dark / Light Mode toggle icon
+    updateDarkToggleIcon(document.documentElement.classList.contains('dark'));
+
     // 1. Check existing site language storage keys at the top of initialization
     const initialLang = getInitialLanguage();
     if (initialLang === 'en') {
@@ -1072,6 +1558,8 @@
 
     initImageDropZone();
     initPdfDropZone();
+    initMergePdfDropZone();
+    initTabKeyboardNav();
 
     // Event listeners for KO / EN toggles
     const btnKo = document.getElementById('lang-btn-ko');
@@ -1089,7 +1577,7 @@
       });
     }
 
-    // Cross-tab synchronization
+    // Cross-tab synchronization (language & theme)
     window.addEventListener('storage', (e) => {
       if (e.key === 'site_lang' || e.key === 'dh_lang' || e.key === 'lang' || e.key === 'selectedLang') {
         if (e.newValue) {
@@ -1098,6 +1586,11 @@
             switchLanguage(l);
           }
         }
+      }
+      if (e.key === 'dh_dark') {
+        const isDark = e.newValue !== 'false';
+        document.documentElement.classList.toggle('dark', isDark);
+        updateDarkToggleIcon(isDark);
       }
     });
 
