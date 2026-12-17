@@ -225,10 +225,10 @@
               <input type="radio" name="compression-preset" value="standard" checked onchange="onPresetChange('standard')" class="w-4 h-4 text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500" />
               <span class="font-bold text-sm text-white" data-i18n="presetStandardTitle">표준 / 권장 압축</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-700/60">~60%</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-700/60" data-i18n="presetStandardBadge">40~65% 절감</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetStandardDesc">
-            선명도를 유지하면서 최적의 용량 절약 효과를 제공합니다 (가장 균형 잡힌 기본값).
+            문서·도면의 텍스트와 치수 선명도를 유지하면서 균형 있게 용량을 줄입니다 (약 40~65% 절감 권장 기본값).
           </p>
         </label>
 
@@ -237,12 +237,12 @@
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
               <input type="radio" name="compression-preset" value="light" onchange="onPresetChange('light')" class="w-4 h-4 text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500" />
-              <span class="font-bold text-sm text-white" data-i18n="presetLightTitle">약한 압축 (초고화질)</span>
+              <span class="font-bold text-sm text-white" data-i18n="presetLightTitle">약한 압축 (초고화질·도면 권장)</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60">~80%</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60" data-i18n="presetLightBadge">초고화질</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetLightDesc">
-            초고화질 원본 해상도를 최대한 보존하며 미세한 불필요 메타데이터 위주로 절약합니다.
+            도면·설계도서·초고화질 문서의 작은 글씨와 선명도를 최대한 유지합니다 (최대 3400px · 고품질).
           </p>
         </label>
 
@@ -253,10 +253,10 @@
               <input type="radio" name="compression-preset" value="max" onchange="onPresetChange('max')" class="w-4 h-4 text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500" />
               <span class="font-bold text-sm text-white" data-i18n="presetMaxTitle">최대 압축 (최소 용량)</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-700/60">~40%</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-700/60" data-i18n="presetMaxBadge">75~85% 절감</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetMaxDesc">
-            이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위해 파일 크기를 극대화하여 줄입니다.
+            이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위한 강력한 압축입니다 (약 75~85% 절감).
           </p>
         </label>
       </div>
@@ -688,11 +688,14 @@
           presetTitle: '압축 강도 프리셋 선택',
           presetHint: '권장 설정: 표준 압축',
           presetStandardTitle: '표준 / 권장 압축',
-          presetStandardDesc: '선명도를 유지하면서 최적의 용량 절약 효과를 제공합니다 (가장 균형 잡힌 기본값).',
-          presetLightTitle: '약한 압축 (초고화질)',
-          presetLightDesc: '초고화질 원본 해상도를 최대한 보존하며 미세한 불필요 메타데이터 위주로 절약합니다.',
+          presetStandardBadge: '40~65% 절감',
+          presetStandardDesc: '문서·도면의 텍스트와 치수 선명도를 유지하면서 균형 있게 용량을 줄입니다 (약 40~65% 절감 권장 기본값).',
+          presetLightTitle: '약한 압축 (초고화질·도면 권장)',
+          presetLightBadge: '초고화질',
+          presetLightDesc: '도면·설계도서·초고화질 문서의 작은 글씨와 선명도를 최대한 유지합니다 (최대 3400px · 고품질).',
           presetMaxTitle: '최대 압축 (최소 용량)',
-          presetMaxDesc: '이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위해 파일 크기를 극대화하여 줄입니다.',
+          presetMaxBadge: '75~85% 절감',
+          presetMaxDesc: '이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위한 강력한 압축입니다 (약 75~85% 절감).',
           
           // PDF
           dropPdfTitle: 'PDF 문서를 여기에 끌어다 놓으세요',
@@ -796,11 +799,14 @@
           presetTitle: 'Compression Preset',
           presetHint: 'Recommended: Standard',
           presetStandardTitle: 'Standard / Recommended',
-          presetStandardDesc: 'Maintains crisp clarity while achieving optimal file size savings (balanced default).',
-          presetLightTitle: 'Light Compression (High Quality)',
-          presetLightDesc: 'Preserves maximum original resolution while stripping unnecessary metadata.',
+          presetStandardBadge: '40–65% Saved',
+          presetStandardDesc: 'Preserves crisp text and dimension clarity while achieving balanced file size savings (~40–65% reduction).',
+          presetLightTitle: 'Light (Ultra HD · CAD Drawings)',
+          presetLightBadge: 'Ultra HD',
+          presetLightDesc: 'Maximizes clarity for CAD drawings, blueprints, and fine text with ultra-high resolution (up to 3400px).',
           presetMaxTitle: 'Maximum Compression (Smallest Size)',
-          presetMaxDesc: 'Maximizes size reduction to bypass strict email attachments or portal upload limits.',
+          presetMaxBadge: '75–85% Saved',
+          presetMaxDesc: 'Strong compression designed to pass strict email attachment or portal upload limits (~75–85% reduction).',
           
           // PDF
           dropPdfTitle: 'Drag & drop your PDF file here',
@@ -901,25 +907,25 @@
 
       const PRESETS = {
         standard: {
-          pdfScale: 1.35,
-          pdfMaxDim: 1920,
-          pdfQuality: 0.62,
-          imgMaxDim: 2560,
-          imgQuality: 0.60
+          pdfScale: 1.75,
+          pdfMaxDim: 2700,
+          pdfQuality: 0.82,
+          imgMaxDim: 2800,
+          imgQuality: 0.82
         },
         light: {
-          pdfScale: 1.75,
-          pdfMaxDim: 2350,
-          pdfQuality: 0.80,
+          pdfScale: 2.2,
+          pdfMaxDim: 3400,
+          pdfQuality: 0.90,
           imgMaxDim: 3840,
-          imgQuality: 0.80
+          imgQuality: 0.90
         },
         max: {
-          pdfScale: 1.1,
-          pdfMaxDim: 1500,
-          pdfQuality: 0.42,
+          pdfScale: 1.35,
+          pdfMaxDim: 1920,
+          pdfQuality: 0.65,
           imgMaxDim: 1920,
-          imgQuality: 0.40
+          imgQuality: 0.65
         }
       };
 
@@ -1254,9 +1260,9 @@
           try {
             await yieldToMain();
             page = await pdfDoc.getPage(pageNum);
-            const retryMaxDim = Math.min(1200, Math.round(preset.pdfMaxDim * 0.65));
-            const retryScale = Math.max(0.5, preset.pdfScale * 0.65);
-            const retryQuality = Math.min(preset.pdfQuality, 0.45);
+            const retryMaxDim = Math.min(2000, Math.round(preset.pdfMaxDim * 0.65));
+            const retryScale = Math.max(0.75, preset.pdfScale * 0.65);
+            const retryQuality = Math.min(preset.pdfQuality, 0.65);
             const retryResult = await renderPageToJpegBytes(
               page,
               retryScale,
@@ -1543,11 +1549,12 @@
         }
         if (stopLabel) stopLabel.textContent = t('stopAndSaveBtn');
 
-        // Chunking & Batching Strategy
+        // Chunking & Batching Strategy (extra memory guard for 3000px+ ultra-HD large PDFs)
         const useChunking = totalTargetPages >= 100;
         const CHUNK_SIZE = 40;
         const totalChunks = useChunking ? Math.ceil(totalTargetPages / CHUNK_SIZE) : 1;
-        const batchSize = (pdfOriginalSize > 80 * 1024 * 1024 || totalTargetPages >= 150) ? 2 : 3;
+        const isHeavyJob = pdfOriginalSize > 80 * 1024 * 1024 || totalTargetPages >= 150;
+        const batchSize = (preset.pdfMaxDim >= 3000 && isHeavyJob) ? 1 : (isHeavyJob ? 2 : 3);
 
         if (useChunking && chunkBadge) {
           chunkBadge.classList.remove('hidden');
