@@ -239,10 +239,10 @@
               <input type="radio" name="compression-preset" value="light" onchange="onPresetChange('light')" class="w-4 h-4 text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500" />
               <span class="font-bold text-sm text-white" data-i18n="presetLightTitle">약한 압축 (초고화질·도면 권장)</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60" data-i18n="presetLightBadge">초고화질 5400px</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60" data-i18n="presetLightBadge">초고화질 3900px</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetLightDesc">
-            초고해상도(최대 5400px · 고품질)로 A1/A3 도면 확대 시에도 작은 글씨와 치수선을 선명하게 유지합니다. (200페이지 이상 대형 도면은 브라우저 메모리 보호를 위해 50~100페이지씩 범위 지정 압축을 권장합니다.)
+            고해상도(최대 3900px · 고품질)로 A1/A3 도면의 작은 글씨와 치수 선명도를 지키며 용량을 줄입니다. (200페이지 이상 대형 도면은 50~100페이지씩 범위 지정 압축 권장)
           </p>
         </label>
 
@@ -701,8 +701,8 @@
           presetStandardBadge: '45~65% 절감',
           presetStandardDesc: '고해상도(최대 3300px)로 문서·도면의 텍스트 선명도와 용량 절감의 균형을 맞춥니다 (약 45~65% 절감 권장).',
           presetLightTitle: '약한 압축 (초고화질·도면 권장)',
-          presetLightBadge: '초고화질 5400px',
-          presetLightDesc: '초고해상도(최대 5400px · 고품질)로 A1/A3 도면 확대 시에도 작은 글씨와 치수선을 선명하게 유지합니다. (200페이지 이상 대형 도면은 브라우저 메모리 보호를 위해 50~100페이지씩 범위 지정 압축을 권장합니다.)',
+          presetLightBadge: '초고화질 3900px',
+          presetLightDesc: '고해상도(최대 3900px · 고품질)로 A1/A3 도면의 작은 글씨와 치수 선명도를 지키며 용량을 줄입니다. (200페이지 이상 대형 도면은 50~100페이지씩 범위 지정 압축 권장)',
           presetMaxTitle: '최대 압축 (최소 용량)',
           presetMaxBadge: '75~85% 절감',
           presetMaxDesc: '이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위한 강력한 압축입니다 (약 75~85% 절감).',
@@ -723,8 +723,10 @@
           pdfMergingChunks: '압축된 청크 병합 및 최종 PDF 생성 중...',
           pdfSavingPartial: '현재까지 처리된 페이지 저장 중...',
           resultCompleteTitle: 'PDF 압축이 완료되었습니다!',
+          resultKeptOriginalTitle: '원본 화질 그대로 유지되었습니다',
           resultPartialTitle: '중간 저장이 완료되었습니다!',
           resultCompleteSub: '브라우저 메모리 안에서 성공적으로 용량을 최적화했습니다.',
+          resultKeptOriginalSub: '현재 프리셋에서는 용량이 줄어들지 않아 원본 파일을 그대로 보존했습니다.',
           resultLosslessSub: '벡터 도면과 텍스트 화질 저하 없이 무손실 구조 최적화를 완료했습니다.',
           resultPartialSub: '중단 시점까지 처리된 페이지를 안전하게 PDF로 저장했습니다.',
           statOriginalSize: '원본 파일 용량',
@@ -733,6 +735,8 @@
           downloadCompressedPdfBtn: '압축된 PDF 다운로드',
           pagesUnit: '{count} 페이지',
           savingsBadge: '{percent}% 절감',
+          keptOriginalBadge: '원본 유지',
+          keptOriginalNoticeMsg: 'ℹ️ 이미 효율적으로 최적화된 문서입니다. 현재 옵션에서는 용량이 줄어들지 않아 원본 화질 그대로 유지했습니다. 용량을 더 줄이시려면 [표준] 또는 [최대 압축]을 선택해 주세요.',
           rangeBoxTitle: '대용량 PDF 페이지 범위 지정 압축 (100페이지 이상)',
           rangeBoxDesc: '전체 페이지를 한 번에 압축하거나, 원하는 구간(예: 1~100p, 101~200p)만 나누어 더 빠르고 안전하게 압축할 수 있습니다.',
           rangeStartLabel: '시작 페이지',
@@ -818,8 +822,8 @@
           presetStandardBadge: '45–65% Saved',
           presetStandardDesc: 'High resolution (up to 3300px) balances crisp document & drawing text with strong savings (~45–65% reduction).',
           presetLightTitle: 'Light (Ultra HD · CAD Drawings)',
-          presetLightBadge: 'Ultra HD 5400px',
-          presetLightDesc: 'Ultra-high resolution (up to 5400px, quality 0.96) keeps fine A1/A3 CAD text & dimension lines razor-sharp even when zoomed in. (For 200+ page drawings, we recommend compressing in 50–100 page ranges to protect browser memory.)',
+          presetLightBadge: 'Ultra HD 3900px',
+          presetLightDesc: 'High resolution (up to 3900px, quality 0.89) preserves fine A1/A3 CAD text & dimensions while avoiding file bloat. (For 200+ page drawings, 50–100 page ranges are recommended.)',
           presetMaxTitle: 'Maximum Compression (Smallest Size)',
           presetMaxBadge: '75–85% Saved',
           presetMaxDesc: 'Strong compression designed to pass strict email attachment or portal upload limits (~75–85% reduction).',
@@ -840,8 +844,10 @@
           pdfMergingChunks: 'Merging compressed chunks into final PDF...',
           pdfSavingPartial: 'Saving processed pages so far...',
           resultCompleteTitle: 'PDF Compression Complete!',
+          resultKeptOriginalTitle: 'Original Quality Preserved',
           resultPartialTitle: 'Partial PDF Saved!',
           resultCompleteSub: 'Optimized safely inside your browser memory.',
+          resultKeptOriginalSub: 'File size did not decrease with this preset, so the original file was kept intact.',
           resultLosslessSub: 'Lossless structure optimization complete with 100% original vector & text quality preserved.',
           resultPartialSub: 'All pages processed before stopping were safely saved as a PDF.',
           statOriginalSize: 'Original File Size',
@@ -850,6 +856,8 @@
           downloadCompressedPdfBtn: 'Download Compressed PDF',
           pagesUnit: '{count} Pages',
           savingsBadge: '{percent}% Saved',
+          keptOriginalBadge: 'Original Kept',
+          keptOriginalNoticeMsg: 'ℹ️ This document is already efficiently optimized. Since the current option did not reduce file size, the original quality was preserved as-is. Select [Standard] or [Maximum Compression] to reduce the size further.',
           rangeBoxTitle: 'Large PDF Page Range Compression (100+ Pages)',
           rangeBoxDesc: 'Compress the entire document at once, or split into page ranges (e.g., 1-100p, 101-200p) for faster and safer processing.',
           rangeStartLabel: 'Start Page',
@@ -931,16 +939,16 @@
         standard: {
           pdfScale: 2.15,
           pdfMaxDim: 3300,
-          pdfQuality: 0.86,
+          pdfQuality: 0.84,
           imgMaxDim: 3200,
-          imgQuality: 0.86
+          imgQuality: 0.84
         },
         light: {
-          pdfScale: 3.5,
-          pdfMaxDim: 5400,
-          pdfQuality: 0.96,
-          imgMaxDim: 5400,
-          imgQuality: 0.96
+          pdfScale: 2.5,
+          pdfMaxDim: 3900,
+          pdfQuality: 0.89,
+          imgMaxDim: 3900,
+          imgQuality: 0.89
         },
         max: {
           pdfScale: 1.35,
@@ -1741,12 +1749,22 @@
             progressBar.style.width = '100%';
             progressPercent.textContent = '100%';
             const elapsedMs = performance.now() - startTime;
-            pdfCompressedBlob = new Blob([finalPdfBytes], { type: 'application/pdf' });
-            pdfCompressedSize = pdfCompressedBlob.size;
+            let candidateBlob = new Blob([finalPdfBytes], { type: 'application/pdf' });
             finalPdfBytes = null;
+
+            // Size-inversion guard: keep original file if full-range result didn't shrink
+            let keptOriginal = false;
+            if (isFullRange && candidateBlob.size >= pdfOriginalSize) {
+              candidateBlob = pdfFile;
+              keptOriginal = true;
+            }
+
+            pdfCompressedBlob = candidateBlob;
+            pdfCompressedSize = pdfCompressedBlob.size;
 
             pdfLastResultMeta = {
               isLossless: true,
+              keptOriginal,
               isPartial: false,
               startPage,
               endPage,
@@ -1932,12 +1950,24 @@
           }
 
           const elapsedMs = performance.now() - startTime;
-          pdfCompressedBlob = new Blob([finalPdfBytes], { type: 'application/pdf' });
-          pdfCompressedSize = pdfCompressedBlob.size;
+          const isPartial = pdfStopRequested && lastProcessedPage < endPage;
+          const isFullRangeRaster = !isPartial && startPage === 1 && endPage === pdfNumPages;
+          let candidateBlob = new Blob([finalPdfBytes], { type: 'application/pdf' });
           finalPdfBytes = null;
 
+          // Size-inversion guard: if compressed PDF is larger than or equal to original, keep original file
+          let keptOriginal = false;
+          if (isFullRangeRaster && candidateBlob.size >= pdfOriginalSize) {
+            candidateBlob = pdfFile;
+            keptOriginal = true;
+          }
+
+          pdfCompressedBlob = candidateBlob;
+          pdfCompressedSize = pdfCompressedBlob.size;
+
           pdfLastResultMeta = {
-            isPartial: pdfStopRequested && lastProcessedPage < endPage,
+            isPartial,
+            keptOriginal,
             startPage,
             endPage,
             lastProcessedPage,
@@ -1981,9 +2011,20 @@
         const subEl = document.getElementById('pdf-result-sub');
         const isPartial = pdfLastResultMeta && pdfLastResultMeta.isPartial;
         const isLossless = pdfLastResultMeta && pdfLastResultMeta.isLossless;
+        const keptOriginal = pdfLastResultMeta && pdfLastResultMeta.keptOriginal;
 
-        if (titleEl) titleEl.textContent = t(isPartial ? 'resultPartialTitle' : 'resultCompleteTitle');
-        if (subEl) subEl.textContent = t(isPartial ? 'resultPartialSub' : (isLossless ? 'resultLosslessSub' : 'resultCompleteSub'));
+        if (titleEl) {
+          titleEl.textContent = t(
+            keptOriginal ? 'resultKeptOriginalTitle' : (isPartial ? 'resultPartialTitle' : 'resultCompleteTitle')
+          );
+        }
+        if (subEl) {
+          subEl.textContent = t(
+            keptOriginal
+              ? 'resultKeptOriginalSub'
+              : (isPartial ? 'resultPartialSub' : (isLossless ? 'resultLosslessSub' : 'resultCompleteSub'))
+          );
+        }
 
         document.getElementById('pdf-stat-original').textContent = formatBytes(pdfOriginalSize);
         document.getElementById('pdf-stat-compressed').textContent = formatBytes(pdfCompressedSize);
@@ -1992,16 +2033,20 @@
         const savedPercent = pdfOriginalSize > 0 ? Math.round((savedBytes / pdfOriginalSize) * 100) : 0;
 
         document.getElementById('pdf-stat-saved').textContent = '-' + formatBytes(savedBytes);
-        document.getElementById('pdf-savings-percent').textContent = t('savingsBadge', { percent: savedPercent });
+        document.getElementById('pdf-savings-percent').textContent = keptOriginal
+          ? t('keptOriginalBadge')
+          : t('savingsBadge', { percent: savedPercent });
 
         const badgeEl = document.getElementById('pdf-savings-badge');
-        if (savedPercent > 0) {
+        if (keptOriginal) {
+          badgeEl.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm flex items-center gap-1.5';
+        } else if (savedPercent > 0) {
           badgeEl.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm flex items-center gap-1.5';
         } else {
           badgeEl.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 shadow-sm flex items-center gap-1.5';
         }
 
-        // Partial / Range / Warning Notice Box
+        // Partial / Range / Kept-Original / Warning Notice Box
         const noticeBox = document.getElementById('pdf-result-notice');
         const noticeTitle = document.getElementById('pdf-result-notice-title');
         const noticeLogs = document.getElementById('pdf-result-log-list');
@@ -2009,7 +2054,9 @@
           const meta = pdfLastResultMeta;
           const isSubRange = meta.startPage > 1 || meta.endPage < pdfNumPages;
           const notices = [];
-          if (meta.isPartial) {
+          if (meta.keptOriginal) {
+            notices.push(t('keptOriginalNoticeMsg'));
+          } else if (meta.isPartial) {
             notices.push(t('partialNoticeMsg', {
               total: meta.totalTargetPages,
               done: meta.completedPages,
@@ -2051,7 +2098,9 @@
         const base = nameParts.join('.');
         let suffix = `_compressed_${currentPresetKey}`;
         if (pdfLastResultMeta) {
-          if (pdfLastResultMeta.isLossless) {
+          if (pdfLastResultMeta.keptOriginal) {
+            suffix = `_original_kept`;
+          } else if (pdfLastResultMeta.isLossless) {
             if (pdfLastResultMeta.startPage > 1 || pdfLastResultMeta.endPage < pdfNumPages) {
               suffix = `_p${pdfLastResultMeta.startPage}-${pdfLastResultMeta.endPage}_lossless_optimized`;
             } else {
