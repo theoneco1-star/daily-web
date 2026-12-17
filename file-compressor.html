@@ -239,10 +239,10 @@
               <input type="radio" name="compression-preset" value="light" onchange="onPresetChange('light')" class="w-4 h-4 text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500" />
               <span class="font-bold text-sm text-white" data-i18n="presetLightTitle">약한 압축 (초고화질·도면 권장)</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60" data-i18n="presetLightBadge">초고화질</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60" data-i18n="presetLightBadge">무손실 벡터</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetLightDesc">
-            도면·설계도서·초고화질 문서의 작은 글씨와 선명도를 최대한 유지합니다 (최대 3400px · 고품질).
+            벡터 도면과 텍스트 원본 화질을 전혀 손상시키지 않고 구조만 최적화합니다 (화질 저하 없음).
           </p>
         </label>
 
@@ -691,8 +691,8 @@
           presetStandardBadge: '40~65% 절감',
           presetStandardDesc: '문서·도면의 텍스트와 치수 선명도를 유지하면서 균형 있게 용량을 줄입니다 (약 40~65% 절감 권장 기본값).',
           presetLightTitle: '약한 압축 (초고화질·도면 권장)',
-          presetLightBadge: '초고화질',
-          presetLightDesc: '도면·설계도서·초고화질 문서의 작은 글씨와 선명도를 최대한 유지합니다 (최대 3400px · 고품질).',
+          presetLightBadge: '무손실 벡터',
+          presetLightDesc: '벡터 도면과 텍스트 원본 화질을 전혀 손상시키지 않고 구조만 최적화합니다 (화질 저하 없음).',
           presetMaxTitle: '최대 압축 (최소 용량)',
           presetMaxBadge: '75~85% 절감',
           presetMaxDesc: '이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위한 강력한 압축입니다 (약 75~85% 절감).',
@@ -705,11 +705,16 @@
           startPdfCompressBtn: '선택한 설정으로 PDF 용량 압축 시작',
           recompressPdfBtn: '선택한 설정·범위로 다시 압축',
           pdfCompressing: 'PDF 페이지별 최적화 압축 중...',
+          pdfLosslessOptimizing: '벡터 원본 유지 무손실 구조 최적화 중...',
+          pdfLosslessStepLoad: '원본 PDF 벡터 구조 불러오는 중...',
+          pdfLosslessStepClean: '메타데이터 정리 및 벡터 페이지 최적화 중...',
+          pdfLosslessStepSave: 'Object Streams 무손실 압축 저장 중...',
           pdfMergingChunks: '압축된 청크 병합 및 최종 PDF 생성 중...',
           pdfSavingPartial: '현재까지 처리된 페이지 저장 중...',
           resultCompleteTitle: 'PDF 압축이 완료되었습니다!',
           resultPartialTitle: '중간 저장이 완료되었습니다!',
           resultCompleteSub: '브라우저 메모리 안에서 성공적으로 용량을 최적화했습니다.',
+          resultLosslessSub: '벡터 도면과 텍스트 화질 저하 없이 무손실 구조 최적화를 완료했습니다.',
           resultPartialSub: '중단 시점까지 처리된 페이지를 안전하게 PDF로 저장했습니다.',
           statOriginalSize: '원본 파일 용량',
           statCompressedSize: '압축 후 용량',
@@ -801,9 +806,9 @@
           presetStandardTitle: 'Standard / Recommended',
           presetStandardBadge: '40–65% Saved',
           presetStandardDesc: 'Preserves crisp text and dimension clarity while achieving balanced file size savings (~40–65% reduction).',
-          presetLightTitle: 'Light (Ultra HD · CAD Drawings)',
-          presetLightBadge: 'Ultra HD',
-          presetLightDesc: 'Maximizes clarity for CAD drawings, blueprints, and fine text with ultra-high resolution (up to 3400px).',
+          presetLightTitle: 'Light (Lossless Vector · CAD)',
+          presetLightBadge: 'Lossless Vector',
+          presetLightDesc: 'Optimizes PDF structure and strips metadata without rasterizing—100% original vector drawings and text (zero quality loss).',
           presetMaxTitle: 'Maximum Compression (Smallest Size)',
           presetMaxBadge: '75–85% Saved',
           presetMaxDesc: 'Strong compression designed to pass strict email attachment or portal upload limits (~75–85% reduction).',
@@ -816,11 +821,16 @@
           startPdfCompressBtn: 'Start PDF Compression with Selected Preset',
           recompressPdfBtn: 'Re-compress with Selected Preset / Range',
           pdfCompressing: 'Compressing and optimizing PDF pages...',
+          pdfLosslessOptimizing: 'Optimizing PDF structure (100% lossless vector)...',
+          pdfLosslessStepLoad: 'Loading original PDF vector structure...',
+          pdfLosslessStepClean: 'Stripping metadata & optimizing vector pages...',
+          pdfLosslessStepSave: 'Saving with lossless Object Streams compression...',
           pdfMergingChunks: 'Merging compressed chunks into final PDF...',
           pdfSavingPartial: 'Saving processed pages so far...',
           resultCompleteTitle: 'PDF Compression Complete!',
           resultPartialTitle: 'Partial PDF Saved!',
           resultCompleteSub: 'Optimized safely inside your browser memory.',
+          resultLosslessSub: 'Lossless structure optimization complete with 100% original vector & text quality preserved.',
           resultPartialSub: 'All pages processed before stopping were safely saved as a PDF.',
           statOriginalSize: 'Original File Size',
           statCompressedSize: 'Compressed Size',
@@ -907,13 +917,15 @@
 
       const PRESETS = {
         standard: {
+          pdfMode: 'raster',
           pdfScale: 1.75,
           pdfMaxDim: 2700,
-          pdfQuality: 0.82,
+          pdfQuality: 0.85,
           imgMaxDim: 2800,
-          imgQuality: 0.82
+          imgQuality: 0.85
         },
         light: {
+          pdfMode: 'lossless',
           pdfScale: 2.2,
           pdfMaxDim: 3400,
           pdfQuality: 0.90,
@@ -921,6 +933,7 @@
           imgQuality: 0.90
         },
         max: {
+          pdfMode: 'raster',
           pdfScale: 1.35,
           pdfMaxDim: 1920,
           pdfQuality: 0.65,
@@ -1589,10 +1602,157 @@
 
         const timerId = setInterval(updateTimerUI, 500);
 
+        const stripPdfMetadata = (doc) => {
+          const ops = [
+            () => doc.setTitle(''),
+            () => doc.setAuthor(''),
+            () => doc.setSubject(''),
+            () => doc.setKeywords([]),
+            () => doc.setProducer(''),
+            () => doc.setCreator('')
+          ];
+          for (const op of ops) {
+            try { op(); } catch (_) {}
+          }
+        };
+
         try {
           if (!window.PDFLib) {
             throw new Error('PDF-lib library not loaded');
           }
+
+          // ── LOSSLESS VECTOR-PRESERVING MODE ('light' preset) ───────────
+          if (preset.pdfMode === 'lossless') {
+            if (chunkBadge) chunkBadge.classList.add('hidden');
+            if (stopBtn) stopBtn.classList.add('hidden');
+            progressStatusText.textContent = t('pdfLosslessOptimizing');
+            progressBar.style.width = '15%';
+            progressPercent.textContent = '15%';
+            progressDetail.textContent = t('pdfLosslessStepLoad');
+            progressEta.textContent = t('progressEtaCalc');
+            await yieldToMain();
+
+            let rawBuf = await pdfFile.arrayBuffer();
+            let srcDoc = await window.PDFLib.PDFDocument.load(rawBuf, {
+              ignoreEncryption: true,
+              updateMetadata: false
+            });
+            rawBuf = null; // Release raw buffer immediately
+
+            if (!pdfFile) return;
+
+            progressBar.style.width = '40%';
+            progressPercent.textContent = '40%';
+            progressDetail.textContent = t('pdfLosslessStepClean');
+            await yieldToMain();
+
+            const isFullRange = (startPage === 1 && endPage === pdfNumPages);
+            // For huge (>150MB) full-range PDFs, optimize in-place to avoid doubling RAM
+            const useInPlace = isFullRange && pdfOriginalSize > 150 * 1024 * 1024;
+            let finalPdfBytes = null;
+
+            if (useInPlace) {
+              stripPdfMetadata(srcDoc);
+              progressBar.style.width = '75%';
+              progressPercent.textContent = '75%';
+              progressDetail.textContent = t('pdfLosslessStepSave');
+              await yieldToMain();
+
+              finalPdfBytes = await srcDoc.save({
+                useObjectStreams: true,
+                addDefaultPage: false,
+                objectsPerTick: 100
+              });
+              srcDoc = null;
+            } else {
+              let outDoc = null;
+              try {
+                outDoc = await window.PDFLib.PDFDocument.create();
+                const COPY_BATCH = 20;
+                const indices = [];
+                for (let p = startPage; p <= endPage; p++) indices.push(p - 1);
+
+                for (let i = 0; i < indices.length; i += COPY_BATCH) {
+                  const slice = indices.slice(i, i + COPY_BATCH);
+                  const copiedPages = await outDoc.copyPages(srcDoc, slice);
+                  for (let k = 0; k < copiedPages.length; k++) {
+                    outDoc.addPage(copiedPages[k]);
+                  }
+                  completedPages = Math.min(totalTargetPages, i + slice.length);
+                  const pct = 40 + Math.round((completedPages / totalTargetPages) * 40);
+                  progressBar.style.width = pct + '%';
+                  progressPercent.textContent = pct + '%';
+                  progressDetail.textContent = t('progressPageDetail', {
+                    done: completedPages,
+                    total: totalTargetPages,
+                    current: startPage + completedPages - 1
+                  });
+                  updateTimerUI();
+                  await yieldToMain();
+                }
+
+                stripPdfMetadata(outDoc);
+                srcDoc = null; // Free source doc before serializing output
+
+                progressBar.style.width = '85%';
+                progressPercent.textContent = '85%';
+                progressDetail.textContent = t('pdfLosslessStepSave');
+                await yieldToMain();
+
+                finalPdfBytes = await outDoc.save({
+                  useObjectStreams: true,
+                  addDefaultPage: false,
+                  objectsPerTick: 100
+                });
+                outDoc = null;
+              } catch (copyErr) {
+                console.warn('[PDF Compressor] Lossless copyPages failed, falling back to in-place:', copyErr);
+                outDoc = null;
+                if (!isFullRange || !srcDoc) throw copyErr;
+                stripPdfMetadata(srcDoc);
+                progressBar.style.width = '80%';
+                progressPercent.textContent = '80%';
+                progressDetail.textContent = t('pdfLosslessStepSave');
+                await yieldToMain();
+                finalPdfBytes = await srcDoc.save({
+                  useObjectStreams: true,
+                  addDefaultPage: false,
+                  objectsPerTick: 100
+                });
+                srcDoc = null;
+              }
+            }
+
+            if (!pdfFile) return;
+
+            progressBar.style.width = '100%';
+            progressPercent.textContent = '100%';
+            const elapsedMs = performance.now() - startTime;
+            pdfCompressedBlob = new Blob([finalPdfBytes], { type: 'application/pdf' });
+            pdfCompressedSize = pdfCompressedBlob.size;
+            finalPdfBytes = null;
+
+            pdfLastResultMeta = {
+              isLossless: true,
+              isPartial: false,
+              startPage,
+              endPage,
+              lastProcessedPage: endPage,
+              completedPages: totalTargetPages,
+              totalTargetPages,
+              elapsedMs,
+              warnings: []
+            };
+
+            progressBox.classList.add('hidden');
+            updatePdfResultUI();
+            updatePdfStartButtonText();
+            startBtn.classList.remove('hidden');
+            showToast(t('pdfCompressSuccess'));
+            return;
+          }
+
+          if (stopBtn) stopBtn.classList.remove('hidden');
 
           const completedChunks = [];
           let currentChunkDoc = await window.PDFLib.PDFDocument.create();
@@ -1807,9 +1967,10 @@
         const titleEl = document.getElementById('pdf-result-title');
         const subEl = document.getElementById('pdf-result-sub');
         const isPartial = pdfLastResultMeta && pdfLastResultMeta.isPartial;
+        const isLossless = pdfLastResultMeta && pdfLastResultMeta.isLossless;
 
         if (titleEl) titleEl.textContent = t(isPartial ? 'resultPartialTitle' : 'resultCompleteTitle');
-        if (subEl) subEl.textContent = t(isPartial ? 'resultPartialSub' : 'resultCompleteSub');
+        if (subEl) subEl.textContent = t(isPartial ? 'resultPartialSub' : (isLossless ? 'resultLosslessSub' : 'resultCompleteSub'));
 
         document.getElementById('pdf-stat-original').textContent = formatBytes(pdfOriginalSize);
         document.getElementById('pdf-stat-compressed').textContent = formatBytes(pdfCompressedSize);
@@ -1877,7 +2038,13 @@
         const base = nameParts.join('.');
         let suffix = `_compressed_${currentPresetKey}`;
         if (pdfLastResultMeta) {
-          if (pdfLastResultMeta.isPartial) {
+          if (pdfLastResultMeta.isLossless) {
+            if (pdfLastResultMeta.startPage > 1 || pdfLastResultMeta.endPage < pdfNumPages) {
+              suffix = `_p${pdfLastResultMeta.startPage}-${pdfLastResultMeta.endPage}_lossless_optimized`;
+            } else {
+              suffix = `_lossless_optimized`;
+            }
+          } else if (pdfLastResultMeta.isPartial) {
             suffix = `_partial_p${pdfLastResultMeta.startPage}-${pdfLastResultMeta.lastProcessedPage}_${currentPresetKey}`;
           } else if (pdfLastResultMeta.startPage > 1 || pdfLastResultMeta.endPage < pdfNumPages) {
             suffix = `_p${pdfLastResultMeta.startPage}-${pdfLastResultMeta.endPage}_compressed_${currentPresetKey}`;
