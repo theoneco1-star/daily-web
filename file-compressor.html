@@ -225,10 +225,10 @@
               <input type="radio" name="compression-preset" value="standard" checked onchange="onPresetChange('standard')" class="w-4 h-4 text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500" />
               <span class="font-bold text-sm text-white" data-i18n="presetStandardTitle">표준 / 권장 압축</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-700/60" data-i18n="presetStandardBadge">40~65% 절감</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-700/60" data-i18n="presetStandardBadge">45~65% 절감</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetStandardDesc">
-            문서·도면의 텍스트와 치수 선명도를 유지하면서 균형 있게 용량을 줄입니다 (약 40~65% 절감 권장 기본값).
+            고해상도(최대 3300px)로 문서·도면의 텍스트 선명도와 용량 절감의 균형을 맞춥니다 (약 45~65% 절감 권장).
           </p>
         </label>
 
@@ -239,10 +239,10 @@
               <input type="radio" name="compression-preset" value="light" onchange="onPresetChange('light')" class="w-4 h-4 text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500" />
               <span class="font-bold text-sm text-white" data-i18n="presetLightTitle">약한 압축 (초고화질·도면 권장)</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60" data-i18n="presetLightBadge">무손실 벡터</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-950 text-teal-300 border border-teal-700/60" data-i18n="presetLightBadge">30~45% 절감</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetLightDesc">
-            벡터 도면과 텍스트 원본 화질을 전혀 손상시키지 않고 구조만 최적화합니다 (화질 저하 없음).
+            초고해상도(최대 4100px)로 A1/A3 도면의 작은 글씨와 치수 선명도를 지키며 용량을 줄입니다 (약 30~45% 절감).
           </p>
         </label>
 
@@ -258,6 +258,16 @@
           <p class="text-xs text-slate-400 leading-relaxed mb-0" data-i18n="presetMaxDesc">
             이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위한 강력한 압축입니다 (약 75~85% 절감).
           </p>
+        </label>
+      </div>
+
+      <!-- Optional Lossless Structure Optimization Toggle (PDF Mode Only) -->
+      <div id="pdf-lossless-option-wrap" class="pt-3 border-t border-slate-800/80 flex items-center justify-between flex-wrap gap-2">
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+          <input type="checkbox" id="pdf-lossless-toggle" class="w-4 h-4 rounded text-teal-500 bg-slate-950 border-slate-700 focus:ring-teal-500 cursor-pointer" />
+          <span class="text-xs text-slate-300 group-hover:text-white transition-colors font-medium" data-i18n="losslessOptionLabel">
+            무손실 구조 최적화 (화질·벡터 100% 유지, 용량 절감 미미)
+          </span>
         </label>
       </div>
     </div>
@@ -688,14 +698,15 @@
           presetTitle: '압축 강도 프리셋 선택',
           presetHint: '권장 설정: 표준 압축',
           presetStandardTitle: '표준 / 권장 압축',
-          presetStandardBadge: '40~65% 절감',
-          presetStandardDesc: '문서·도면의 텍스트와 치수 선명도를 유지하면서 균형 있게 용량을 줄입니다 (약 40~65% 절감 권장 기본값).',
+          presetStandardBadge: '45~65% 절감',
+          presetStandardDesc: '고해상도(최대 3300px)로 문서·도면의 텍스트 선명도와 용량 절감의 균형을 맞춥니다 (약 45~65% 절감 권장).',
           presetLightTitle: '약한 압축 (초고화질·도면 권장)',
-          presetLightBadge: '무손실 벡터',
-          presetLightDesc: '벡터 도면과 텍스트 원본 화질을 전혀 손상시키지 않고 구조만 최적화합니다 (화질 저하 없음).',
+          presetLightBadge: '30~45% 절감',
+          presetLightDesc: '초고해상도(최대 4100px)로 A1/A3 도면의 작은 글씨와 치수 선명도를 지키며 용량을 줄입니다 (약 30~45% 절감).',
           presetMaxTitle: '최대 압축 (최소 용량)',
           presetMaxBadge: '75~85% 절감',
           presetMaxDesc: '이메일 첨부나 관공서·포털 업로드 용량 제한 통과를 위한 강력한 압축입니다 (약 75~85% 절감).',
+          losslessOptionLabel: '무손실 구조 최적화 (화질·벡터 100% 유지, 용량 절감 미미)',
           
           // PDF
           dropPdfTitle: 'PDF 문서를 여기에 끌어다 놓으세요',
@@ -804,14 +815,15 @@
           presetTitle: 'Compression Preset',
           presetHint: 'Recommended: Standard',
           presetStandardTitle: 'Standard / Recommended',
-          presetStandardBadge: '40–65% Saved',
-          presetStandardDesc: 'Preserves crisp text and dimension clarity while achieving balanced file size savings (~40–65% reduction).',
-          presetLightTitle: 'Light (Lossless Vector · CAD)',
-          presetLightBadge: 'Lossless Vector',
-          presetLightDesc: 'Optimizes PDF structure and strips metadata without rasterizing—100% original vector drawings and text (zero quality loss).',
+          presetStandardBadge: '45–65% Saved',
+          presetStandardDesc: 'High resolution (up to 3300px) balances crisp document & drawing text with strong savings (~45–65% reduction).',
+          presetLightTitle: 'Light (Ultra HD · CAD Drawings)',
+          presetLightBadge: '30–45% Saved',
+          presetLightDesc: 'Ultra-high resolution (up to 4100px) preserves fine A1/A3 CAD text & dimensions while reducing size (~30–45% reduction).',
           presetMaxTitle: 'Maximum Compression (Smallest Size)',
           presetMaxBadge: '75–85% Saved',
           presetMaxDesc: 'Strong compression designed to pass strict email attachment or portal upload limits (~75–85% reduction).',
+          losslessOptionLabel: 'Lossless structure optimization (100% original vector quality, minimal size reduction)',
           
           // PDF
           dropPdfTitle: 'Drag & drop your PDF file here',
@@ -917,23 +929,20 @@
 
       const PRESETS = {
         standard: {
-          pdfMode: 'raster',
-          pdfScale: 1.75,
-          pdfMaxDim: 2700,
-          pdfQuality: 0.85,
-          imgMaxDim: 2800,
-          imgQuality: 0.85
+          pdfScale: 2.15,
+          pdfMaxDim: 3300,
+          pdfQuality: 0.86,
+          imgMaxDim: 3200,
+          imgQuality: 0.86
         },
         light: {
-          pdfMode: 'lossless',
-          pdfScale: 2.2,
-          pdfMaxDim: 3400,
-          pdfQuality: 0.90,
-          imgMaxDim: 3840,
-          imgQuality: 0.90
+          pdfScale: 2.6,
+          pdfMaxDim: 4100,
+          pdfQuality: 0.91,
+          imgMaxDim: 4096,
+          imgQuality: 0.91
         },
         max: {
-          pdfMode: 'raster',
           pdfScale: 1.35,
           pdfMaxDim: 1920,
           pdfQuality: 0.65,
@@ -1065,16 +1074,19 @@
         const panelPdf = document.getElementById('panel-pdf');
         const panelImg = document.getElementById('panel-img');
 
+        const losslessWrap = document.getElementById('pdf-lossless-option-wrap');
         if (mode === 'pdf') {
           tabBtnPdf.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30';
           tabBtnImg.className = 'flex-1 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800';
           panelPdf.classList.remove('hidden');
           panelImg.classList.add('hidden');
+          if (losslessWrap) losslessWrap.classList.remove('hidden');
         } else {
           tabBtnImg.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-teal-600 text-white shadow-lg shadow-teal-600/30';
           tabBtnPdf.className = 'flex-1 py-3 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800';
           panelImg.classList.remove('hidden');
           panelPdf.classList.add('hidden');
+          if (losslessWrap) losslessWrap.classList.add('hidden');
         }
       };
 
@@ -1273,9 +1285,9 @@
           try {
             await yieldToMain();
             page = await pdfDoc.getPage(pageNum);
-            const retryMaxDim = Math.min(2000, Math.round(preset.pdfMaxDim * 0.65));
-            const retryScale = Math.max(0.75, preset.pdfScale * 0.65);
-            const retryQuality = Math.min(preset.pdfQuality, 0.65);
+            const retryMaxDim = Math.min(2400, Math.round(preset.pdfMaxDim * 0.65));
+            const retryScale = Math.max(0.8, preset.pdfScale * 0.65);
+            const retryQuality = Math.min(preset.pdfQuality, 0.70);
             const retryResult = await renderPageToJpegBytes(
               page,
               retryScale,
@@ -1564,7 +1576,7 @@
 
         // Chunking & Batching Strategy (extra memory guard for 3000px+ ultra-HD large PDFs)
         const useChunking = totalTargetPages >= 100;
-        const CHUNK_SIZE = 40;
+        const CHUNK_SIZE = preset.pdfMaxDim >= 3200 ? 30 : 40;
         const totalChunks = useChunking ? Math.ceil(totalTargetPages / CHUNK_SIZE) : 1;
         const isHeavyJob = pdfOriginalSize > 80 * 1024 * 1024 || totalTargetPages >= 150;
         const batchSize = (preset.pdfMaxDim >= 3000 && isHeavyJob) ? 1 : (isHeavyJob ? 2 : 3);
@@ -1621,8 +1633,9 @@
             throw new Error('PDF-lib library not loaded');
           }
 
-          // ── LOSSLESS VECTOR-PRESERVING MODE ('light' preset) ───────────
-          if (preset.pdfMode === 'lossless') {
+          // ── OPTIONAL LOSSLESS VECTOR-PRESERVING MODE (Checkbox) ────────
+          const isLosslessRequested = !!document.getElementById('pdf-lossless-toggle')?.checked;
+          if (isLosslessRequested) {
             if (chunkBadge) chunkBadge.classList.add('hidden');
             if (stopBtn) stopBtn.classList.add('hidden');
             progressStatusText.textContent = t('pdfLosslessOptimizing');
